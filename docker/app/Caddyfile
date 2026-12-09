@@ -1,0 +1,29 @@
+# FrankenPHP in classic mode: a fresh request lifecycle per request, as with PHP-FPM.
+# Plain HTTP inside the Compose network; ingress owns TLS, compression and access logs.
+{
+	auto_https off
+	admin off
+	frankenphp
+}
+
+:8080 {
+	root * /workspace/app/public
+	header X-Content-Type-Options nosniff
+
+	# Dotfiles stay private, except /.well-known: Laravel serves the OAuth metadata
+	# there that MCP clients such as Claude's connector read before signing in.
+	@hidden {
+		path_regexp hidden (^|/)\.
+		not path_regexp ^/\.well-known(/[^./][^/]*)*$
+	}
+	respond @hidden 404
+
+	# Never execute uploaded scripts; Laravel has one PHP entry point.
+	@otherPhp {
+		path *.php
+		not path /index.php
+	}
+	respond @otherPhp 404
+
+	php_server
+}

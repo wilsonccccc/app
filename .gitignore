@@ -1,0 +1,38 @@
+# Shared ignores. Each project also keeps its own .gitignore.
+
+/node_modules/
+.pnpm-store/
+
+# Local environment configuration (keep templates tracked)
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Generated API contract (exported during builds)
+/openapi.json
+
+# Runtime output
+*.log
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+.zed/
+.cursor/
+
+# Local tool configuration and indexes
+.codegraph/
+
+# Agent configs and runtime state are local; examples and skills are shared.
+# Copy examples to config.toml, settings.local.json, mcp.json or .mcp.json as needed.
+**/.codex/*
+!**/.codex/config.example.toml
+!**/.codex/skills/
+**/.claude/*
+!**/.claude/settings.example.json
+!**/.claude/skills/
+.mcp.json

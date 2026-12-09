@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" width="680" height="320" role="img" aria-labelledby="ig2-title ig2-desc" font-family="'Bricolage Grotesque', 'Outfit', system-ui, sans-serif">
+  <title id="ig2-title">The two Instagram API setups and what each one requires</title>
+  <desc id="ig2-desc">A comparison of the two Instagram API configurations Meta documents. Instagram API with Instagram Login requires an Instagram professional account, does not require a Facebook Page, calls graph.instagram.com and returns an Instagram User access token. Instagram API with Facebook Login for Business requires an Instagram professional account, does require a linked Facebook Page, calls graph.facebook.com and returns a Facebook User access token. Meta's own overview page prints the Facebook Page row as not required for the Instagram Login setup, and its changelog entry for 23 July 2024 states a Facebook Page will no longer be required.</desc>
+
+  <text x="0" y="20" font-size="16" font-weight="600" fill="#1a1714">Only one of Meta's two Instagram API setups needs a Facebook Page.</text>
+  <text x="0" y="40" font-size="13" fill="#847a70">The Page free route has existed since 23 July 2024.</text>
+  <g transform="translate(0,26)">
+    <text x="330" y="56" font-size="12.5" font-weight="600" fill="#ff5a36" text-anchor="middle">Instagram Login</text>
+    <text x="545" y="56" font-size="12.5" font-weight="600" fill="#847a70" text-anchor="middle">Facebook Login</text>
+    <line x1="0" y1="68" x2="660" y2="68" stroke="rgba(26,23,20,0.14)"/>
+
+    <text x="0" y="92" font-size="12.5" fill="#1a1714">Instagram professional account</text>
+    <text x="330" y="92" font-size="12.5" fill="#847a70" text-anchor="middle">Required</text>
+    <text x="545" y="92" font-size="12.5" fill="#847a70" text-anchor="middle">Required</text>
+
+    <text x="0" y="122" font-size="12.5" font-weight="600" fill="#1a1714">Linked Facebook Page</text>
+    <text x="330" y="122" font-size="12.5" font-weight="600" fill="#ff5a36" text-anchor="middle">Not required</text>
+    <text x="545" y="122" font-size="12.5" font-weight="600" fill="#1a1714" text-anchor="middle">Required</text>
+
+    <text x="0" y="152" font-size="12.5" fill="#1a1714">Host called</text>
+    <text x="330" y="152" font-size="12.5" fill="#847a70" text-anchor="middle">graph.instagram.com</text>
+    <text x="545" y="152" font-size="12.5" fill="#847a70" text-anchor="middle">graph.facebook.com</text>
+
+    <text x="0" y="182" font-size="12.5" fill="#1a1714">Token returned</text>
+    <text x="330" y="182" font-size="12.5" fill="#847a70" text-anchor="middle">Instagram User</text>
+    <text x="545" y="182" font-size="12.5" fill="#847a70" text-anchor="middle">Facebook User</text>
+
+    <line x1="0" y1="200" x2="660" y2="200" stroke="rgba(26,23,20,0.14)"/>
+    <text x="0" y="224" font-size="12.5" fill="#1a1714">Zilfu publishes to Instagram on the left hand route, and calls no Page endpoint on that path.</text>
+
+    <line x1="0" y1="248" x2="660" y2="248" stroke="rgba(26,23,20,0.14)"/>
+    <text x="0" y="272" font-size="12" fill="#847a70">Rows from Meta's Instagram Platform overview comparison table and the 23 July 2024</text>
+    <text x="0" y="290" font-size="12" fill="#847a70">changelog entry. Retrieved 2026-08-09.</text>
+  </g>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" width="680" height="340" role="img" aria-labelledby="sq-title sq-desc" font-family="'Bricolage Grotesque', 'Outfit', system-ui, sans-serif">
+  <title id="sq-title">United States monthly search demand for the generic timing question against the per-platform ones</title>
+  <desc id="sq-desc">Horizontal bars of United States monthly Google search volume. Best time to post on Instagram draws 90,500 searches a month and TikTok 49,500, against 8,100 for Facebook, 5,400 for LinkedIn, 2,900 for YouTube, 1,590 for X and Twitter combined, 390 for Pinterest, 260 for Threads, 210 for Bluesky and 90 for Snapchat. The generic question, best time to post on social media, draws 1,900. The per-platform questions together draw 158,940, roughly 84 times the generic one, and Instagram alone draws roughly 48 times it.</desc>
+
+  <text x="0" y="20" font-size="16" font-weight="600" fill="#1a1714">Almost nobody asks this question the way this page asks it</text>
+  <text x="0" y="40" font-size="13" fill="#847a70">United States searches per month for "best time to post on ...". Our own pull, 1 August 2026.</text>
+
+  <g font-size="12.5" fill="#4a413a">
+    <text x="0" y="74">Instagram</text>
+    <text x="0" y="100">TikTok</text>
+    <text x="0" y="126">Facebook</text>
+    <text x="0" y="152">LinkedIn</text>
+    <text x="0" y="178">YouTube</text>
+    <text x="0" y="204">X and Twitter</text>
+    <text x="0" y="230">Pinterest</text>
+    <text x="0" y="256">Threads</text>
+  </g>
+
+  <g fill="#ff5a36">
+    <rect x="112" y="62" width="470" height="15" rx="4"/>
+    <rect x="112" y="88" width="257" height="15" rx="4"/>
+    <rect x="112" y="114" width="42" height="15" rx="4"/>
+    <rect x="112" y="140" width="28" height="15" rx="4"/>
+    <rect x="112" y="166" width="15" height="15" rx="4"/>
+    <rect x="112" y="192" width="8" height="15" rx="4"/>
+    <rect x="112" y="218" width="3" height="15" rx="1.5"/>
+    <rect x="112" y="244" width="2" height="15" rx="1"/>
+  </g>
+  <g font-size="11.5" fill="#847a70">
+    <text x="592" y="74">90,500</text>
+    <text x="379" y="100">49,500</text>
+    <text x="164" y="126">8,100</text>
+    <text x="150" y="152">5,400</text>
+    <text x="137" y="178">2,900</text>
+    <text x="130" y="204">1,590</text>
+    <text x="125" y="230">390</text>
+    <text x="125" y="256">260</text>
+  </g>
+
+  <line x1="0" y1="276" x2="640" y2="276" stroke="rgba(26,23,20,0.08)" stroke-width="1"/>
+  <text x="0" y="298" font-size="12.5" fill="#1a1714" font-weight="600">"best time to post on social media"</text>
+  <rect x="292" y="286" width="10" height="15" rx="4" fill="#1a1714" opacity="0.35"/>
+  <text x="310" y="298" font-size="11.5" fill="#847a70">1,900</text>
+
+  <text x="0" y="326" font-size="12" fill="#847a70">All ten platform questions, including Bluesky and Snapchat which are too small to plot, come to 158,940 a month: about 84 times the generic one.</text>
+</svg>

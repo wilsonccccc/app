@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 262" width="680" height="262" role="img" aria-labelledby="isd-title isd-desc" font-family="'Bricolage Grotesque', 'Outfit', system-ui, sans-serif">
+  <title id="isd-title">Year-on-year decline for single-image Instagram posts, 2026</title>
+  <desc id="isd-desc">Horizontal bar chart of year-on-year decline for single-image Instagram posts. Reach fell twenty-one point nine six percent, interactions fell twenty-five point four one percent, and engagement fell forty-five point nine eight percent. Based on Metricool's study of 24,364,803 posts across 375,118 accounts, comparing January to February 2025 against January to February 2026.</desc>
+
+  <text x="0" y="20" font-size="16" font-weight="600" fill="#1a1714">The easiest format to automate is the one losing ground</text>
+  <text x="0" y="40" font-size="13" fill="#847a70">Year-on-year change for single-image posts. Every figure is a decline.</text>
+
+  <g transform="translate(0,14)">
+  <g font-size="13.5">
+    <text x="0" y="76" fill="#4a413a">Reach</text>
+    <rect x="200" y="64" width="171" height="17" rx="4" fill="#ff5a36"/>
+    <text x="379" y="76" font-size="13" font-weight="600" fill="#1a1714">&#8722;21.96%</text>
+
+    <text x="0" y="112" fill="#4a413a">Interactions</text>
+    <rect x="200" y="100" width="198" height="17" rx="4" fill="#ff5a36"/>
+    <text x="406" y="112" font-size="13" font-weight="600" fill="#1a1714">&#8722;25.41%</text>
+
+    <text x="0" y="148" fill="#4a413a">Engagement</text>
+    <rect x="200" y="136" width="359" height="17" rx="4" fill="#ff5a36"/>
+    <text x="567" y="148" font-size="13" font-weight="600" fill="#1a1714">&#8722;45.98%</text>
+  </g>
+
+  <text x="0" y="196" font-size="12.5" fill="#4a413a">Over the same period Reels drew more than 4x the interactions of a single image.</text>
+  <text x="0" y="228" font-size="12" fill="#847a70">Source: Metricool 2026 Instagram Study, 24,364,803 posts across 375,118 accounts, published 16 June 2026.</text>
+  </g>
+</svg>

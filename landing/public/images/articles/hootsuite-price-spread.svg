@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 350" width="680" height="350" role="img" aria-labelledby="hp-title hp-desc" font-family="'Bricolage Grotesque', 'Outfit', system-ui, sans-serif">
+  <title id="hp-title">Page one puts Hootsuite's entry price anywhere from ninety-nine dollars to eighteen thousand</title>
+  <desc id="hp-desc">A logarithmic scale from one hundred dollars to twenty thousand, plotting what each source says Hootsuite costs. Hootsuite's own plan cards render no figure at all. Hootsuite's own FAQ says ninety-nine dollars, and a footnote on the same page says prices are based on annual billing. Buffer says ninety-nine dollars per month. Post Planner says ninety-nine dollars a month. Statusbrew's table separates one hundred and forty-nine dollars monthly from ninety-nine dollars yearly, the only page-one source to distinguish the two. Agorapulse plots Hootsuite at eighteen thousand dollars in the same row as its own ninety-nine dollars a month, sourced to G2.</desc>
+
+  <text x="0" y="20" font-size="16" font-weight="600" fill="#1a1714">What page one says Hootsuite costs to start</text>
+  <text x="0" y="40" font-size="13" fill="#847a70">Entry-tier price as stated by each source. Logarithmic scale.</text>
+
+  <g transform="translate(0,26)">
+    <g stroke="rgba(26,23,20,0.10)" stroke-width="1">
+      <line x1="168.8" y1="46" x2="168.8" y2="238"/>
+      <line x1="356.2" y1="46" x2="356.2" y2="238"/>
+      <line x1="543.8" y1="46" x2="543.8" y2="238"/>
+    </g>
+    <g font-size="11" fill="#847a70" text-anchor="middle">
+      <text x="168.8" y="256">$100</text>
+      <text x="356.2" y="256">$1,000</text>
+      <text x="543.8" y="256">$10,000</text>
+    </g>
+
+    <g font-size="12.5" fill="#1a1714">
+      <text x="140" y="62" text-anchor="end">Hootsuite plan cards</text>
+      <text x="140" y="94" text-anchor="end">Hootsuite FAQ</text>
+      <text x="140" y="126" text-anchor="end">Buffer</text>
+      <text x="140" y="158" text-anchor="end">Post Planner</text>
+      <text x="140" y="190" text-anchor="end">Statusbrew</text>
+      <text x="140" y="222" text-anchor="end">Agorapulse</text>
+    </g>
+
+    <text x="152" y="62" font-size="12" fill="#847a70" font-style="italic">no figure rendered</text>
+
+    <circle cx="167.9" cy="90" r="6" fill="#1a1714" opacity="0.75"/>
+    <text x="182" y="94" font-size="11.5" fill="#847a70">$99, annual basis stated in a footnote</text>
+
+    <circle cx="167.9" cy="122" r="6" fill="#ff5a36" opacity="0.8"/>
+    <text x="182" y="126" font-size="11.5" fill="#847a70">$99 "per user per month"</text>
+
+    <circle cx="167.9" cy="154" r="6" fill="#ff5a36" opacity="0.8"/>
+    <text x="182" y="158" font-size="11.5" fill="#847a70">$99/month</text>
+
+    <line x1="167.9" y1="186" x2="201.2" y2="186" stroke="#ff5a36" stroke-width="2" opacity="0.55"/>
+    <circle cx="167.9" cy="186" r="5" fill="none" stroke="#ff5a36" stroke-width="2"/>
+    <circle cx="201.2" cy="186" r="6" fill="#ff5a36" opacity="0.8"/>
+    <text x="215" y="190" font-size="11.5" fill="#847a70">$149 monthly, $99 yearly, the only source splitting them</text>
+
+    <circle cx="591.6" cy="218" r="6" fill="#ff5a36" opacity="0.8"/>
+    <text x="578" y="222" font-size="11.5" fill="#847a70" text-anchor="end">$18,000, cited to G2, beside its own "$99/mo"</text>
+
+    <line x1="0" y1="278" x2="628" y2="278" stroke="rgba(26,23,20,0.14)" stroke-width="1"/>
+    <text x="0" y="302" font-size="12" fill="#847a70">Hootsuite's plan cards render the string "per month per user/mo" with no number. The only figures on that page sit in an FAQ answer.</text>
+  </g>
+</svg>

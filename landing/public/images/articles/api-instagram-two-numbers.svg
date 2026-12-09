@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 344" width="680" height="344" role="img" aria-labelledby="i2-title i2-desc" font-family="'Bricolage Grotesque', 'Outfit', system-ui, sans-serif">
+  <title id="i2-title">Meta states two different Instagram publishing limits on the same documentation page</title>
+  <desc id="i2-desc">Two side-by-side cards quoting Meta's Instagram content publishing page. The left card quotes the Rate Limit section saying accounts are limited to one hundred API-published posts within a twenty-four hour moving period, and notes that bundle.social enforces one hundred on its Business tier. The right card quotes the carousel Limitations section saying accounts are limited to fifty published posts within a twenty-four hour period, and notes that Ayrshare's help centre tells developers fifty. Both sections carry the identical clause that a carousel counts as one post.</desc>
+
+  <text x="0" y="20" font-size="16" font-weight="600" fill="#1a1714">Meta publishes two Instagram limits, and vendors picked different ones.</text>
+  <text x="0" y="40" font-size="13" fill="#847a70">Quoted from the same page of Meta's Instagram content publishing documentation.</text>
+
+  <g transform="translate(0,26)">
+    <rect x="0" y="66" width="332" height="182" rx="10" fill="none" stroke="rgba(26,23,20,0.14)"/>
+    <text x="20" y="112" font-size="34" font-weight="700" fill="#ff5a36">100</text>
+    <text x="66" y="112" font-size="13" fill="#847a70">posts / 24 h</text>
+    <text x="20" y="142" font-size="11.5" fill="#1a1714">“Instagram accounts are limited to 100</text>
+    <text x="20" y="158" font-size="11.5" fill="#1a1714">API-published posts within a 24-hour</text>
+    <text x="20" y="174" font-size="11.5" fill="#1a1714">moving period.”</text>
+    <text x="20" y="204" font-size="11.5" font-weight="600" fill="#847a70">Under the heading  Rate Limit</text>
+    <line x1="20" y1="216" x2="312" y2="216" stroke="rgba(26,23,20,0.14)"/>
+    <text x="20" y="234" font-size="11.5" fill="#1a1714">bundle.social enforces 100 on Business</text>
+    <rect x="348" y="66" width="332" height="182" rx="10" fill="none" stroke="rgba(26,23,20,0.14)"/>
+    <text x="368" y="112" font-size="34" font-weight="700" fill="#ff5a36">50</text>
+    <text x="402" y="112" font-size="13" fill="#847a70">posts / 24 h</text>
+    <text x="368" y="142" font-size="11.5" fill="#1a1714">“Accounts are limited to 50 published</text>
+    <text x="368" y="158" font-size="11.5" fill="#1a1714">posts within a 24-hour period.”</text>
+    <text x="368" y="204" font-size="11.5" font-weight="600" fill="#847a70">Under the heading  Limitations</text>
+    <line x1="368" y1="216" x2="660" y2="216" stroke="rgba(26,23,20,0.14)"/>
+    <text x="368" y="234" font-size="11.5" fill="#1a1714">Ayrshare’s help centre tells developers 50</text>
+    <text x="340" y="60" font-size="11.5" font-weight="600" fill="#847a70" text-anchor="middle">ONE META PAGE, TWO ANSWERS</text>
+    <text x="340" y="162" font-size="14" font-weight="700" fill="#847a70" text-anchor="middle">vs</text>
+    <text x="0" y="294" font-size="12" fill="#847a70">Both sections carry the same clause: publishing a carousel counts as a single post.</text>
+    <text x="0" y="312" font-size="12" fill="#847a70">So the carousel is not what separates the two numbers.</text>
+  </g>
+</svg>

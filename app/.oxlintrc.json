@@ -1,0 +1,56 @@
+{
+  "$schema": "../node_modules/oxlint/configuration_schema.json",
+  "extends": ["../.oxlintrc.json"],
+  "ignorePatterns": ["public/", "storage/", "bootstrap/", "vendor/", "resources/views/"],
+  "rules": {
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": ["@/features/*/**"],
+            "message": "Import features via their public API (@/features/<name>), not deep paths."
+          }
+        ]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["resources/js/shared/**", "resources/js/components/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/features/*", "@/features/*/**", "@/pages/*", "@/pages/*/**"],
+                "message": "Shared code must not depend on features or pages."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["resources/js/features/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/features/*", "@/features/*/**"],
+                "message": "Features must not import other features (use relative imports within a feature; promote shared code to @/shared)."
+              },
+              {
+                "group": ["@/pages/*", "@/pages/*/**"],
+                "message": "Features must not import pages."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

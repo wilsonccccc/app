@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 372" width="680" height="372" role="img" aria-labelledby="mb-title mb-desc" font-family="'Bricolage Grotesque', 'Outfit', system-ui, sans-serif">
+  <title id="mb-title">A Metricool brand holds one profile per network, so a client with two Instagram accounts consumes two brands</title>
+  <desc id="mb-desc">Two columns comparing what an agency expects to pay for against what Metricool counts. On the left, one client running two Instagram accounts, one Facebook Page and one LinkedIn page reads as a single client. On the right, Metricool splits it into two brands, because a brand can hold only one profile per network: brand one takes the first Instagram plus the Facebook Page plus LinkedIn, and brand two exists solely to hold the second Instagram account. Scaled to five such clients, the agency counts five clients while Metricool counts ten brands, which moves the bill from the five-brand tier at twenty dollars a month to the ten-brand tier at thirty-six dollars a month.</desc>
+
+  <text x="0" y="20" font-size="16" font-weight="600" fill="#1a1714">One client, two brands, because of one extra Instagram</text>
+  <text x="0" y="40" font-size="13" fill="#847a70">A Metricool brand holds at most one profile per network.</text>
+
+  <g transform="translate(0,24)">
+    <text x="0" y="46" font-size="11" font-weight="600" fill="#847a70">WHAT THE AGENCY HAS</text>
+    <text x="360" y="46" font-size="11" font-weight="600" fill="#847a70">WHAT METRICOOL COUNTS</text>
+
+    <rect x="0" y="58" width="300" height="118" rx="8" fill="none" stroke="rgba(26,23,20,0.18)" stroke-width="1"/>
+    <text x="16" y="82" font-size="13" font-weight="600" fill="#1a1714">Client A</text>
+    <g font-size="12.5" fill="#1a1714">
+      <text x="16" y="106">Instagram, main</text>
+      <text x="16" y="128">Instagram, second account</text>
+      <text x="16" y="150">Facebook Page</text>
+      <text x="16" y="168">LinkedIn Page</text>
+    </g>
+    <text x="16" y="196" font-size="12" fill="#847a70">reads as 1 client</text>
+
+    <path d="M312 118 L348 118" stroke="rgba(26,23,20,0.35)" stroke-width="1.5"/>
+    <path d="M342 113 L349 118 L342 123 Z" fill="rgba(26,23,20,0.35)"/>
+
+    <rect x="360" y="58" width="252" height="76" rx="8" fill="#ff5a36" opacity="0.09"/>
+    <rect x="360" y="58" width="252" height="76" rx="8" fill="none" stroke="#ff5a36" stroke-width="1.2"/>
+    <text x="376" y="80" font-size="13" font-weight="600" fill="#1a1714">Brand 1</text>
+    <text x="376" y="102" font-size="12.5" fill="#1a1714">Instagram + Facebook + LinkedIn</text>
+    <text x="376" y="122" font-size="11.5" fill="#847a70">one profile per network, filled</text>
+
+    <rect x="360" y="144" width="252" height="60" rx="8" fill="#ff5a36" opacity="0.09"/>
+    <rect x="360" y="144" width="252" height="60" rx="8" fill="none" stroke="#ff5a36" stroke-width="1.2"/>
+    <text x="376" y="166" font-size="13" font-weight="600" fill="#1a1714">Brand 2</text>
+    <text x="376" y="188" font-size="12.5" fill="#1a1714">the second Instagram, alone</text>
+
+    <line x1="0" y1="226" x2="612" y2="226" stroke="rgba(26,23,20,0.14)" stroke-width="1"/>
+
+    <text x="0" y="252" font-size="13" font-weight="600" fill="#1a1714">Scaled to five clients like this one</text>
+    <g font-size="12.5" fill="#1a1714">
+      <text x="0" y="276">The agency counts <tspan font-weight="600">5 clients</tspan>. Metricool counts <tspan font-weight="600">10 brands</tspan>.</text>
+      <text x="0" y="298">That is the 10-brand tier at <tspan font-weight="600">$36 a month</tspan>, not the 5-brand tier at <tspan font-weight="600">$20</tspan>.</text>
+    </g>
+
+    <text x="0" y="330" font-size="12" fill="#847a70">Rates are Metricool's annual-billed prices. The count that decides your tier is profiles per network, not clients.</text>
+  </g>
+</svg>

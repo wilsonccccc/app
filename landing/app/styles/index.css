@@ -1,0 +1,38 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@import "@zilfu/ui/styles.css";
+
+@source "../../../packages/telemetry/src";
+
+@source "../../../packages/ui/src";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen antialiased;
+  }
+
+  :where(a, summary):focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@theme {
+  --animate-line-in: line-in 300ms ease-out both;
+
+  @keyframes line-in {
+    from {
+      opacity: 0;
+      transform: translateX(-0.25rem);
+    }
+  }
+}

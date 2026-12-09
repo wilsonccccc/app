@@ -1,0 +1,31 @@
+# This Dockerfile uses the repository root as its context. Keep the allowlist narrow.
+# Allowlist: a negated directory re-includes its whole subtree, so never negate a
+# parent (e.g. !app/) or everything under it leaks into the context.
+**
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!openapi.json
+!scripts/api-spec.mjs
+!app/public/openapi.json
+!landing/package.json
+!landing/react-router.config.ts
+!landing/tsconfig.json
+!landing/vite.config.ts
+!landing/app
+!landing/content
+!landing/public
+!landing/resources
+!landing/scripts
+!packages/ui/package.json
+!packages/ui/src
+!packages/telemetry/package.json
+!packages/telemetry/consent.json
+!packages/telemetry/src
+
+# Never send local configuration or generated dependencies to the builder.
+**/.env*
+**/.DS_Store
+**/node_modules
+**/.react-router
+**/build

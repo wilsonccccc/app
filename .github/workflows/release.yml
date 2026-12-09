@@ -1,0 +1,82 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: release-main
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    uses: ./.github/workflows/app-ci.yml
+
+  release:
+    needs: [tests]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      # npm trusted publishing: GitHub's OIDC token replaces NPM_TOKEN.
+      id-token: write
+    env:
+      HUSKY: "0"
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.30.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Validate public application URL
+        env:
+          APP_URL: ${{ vars.APP_URL }}
+        run: |
+          [[ "$APP_URL" =~ ^https://[^[:space:]]+$ ]] || { echo 'Set repository variable APP_URL to the public HTTPS application URL'; exit 1; }
+      - uses: ./.github/actions/export-api-spec
+        with:
+          app-url: ${{ vars.APP_URL }}
+      - name: Release shared version
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APP_URL: ${{ vars.APP_URL }}
+          API_SPEC_PREGENERATED: "1"
+        run: pnpm release
+      - name: Read released version
+        id: version
+        run: |
+          tag=$(git tag --points-at HEAD --list 'v*' | head -n 1)
+          echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
+      - name: Share the release API contract with image builds
+        if: steps.version.outputs.version != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-spec-${{ steps.version.outputs.version }}
+          path: |
+            openapi.json
+            app/public/openapi.json
+          if-no-files-found: error
+
+  images:
+    needs: release
+    if: needs.release.outputs.version != ''
+    uses: ./.github/workflows/publish-images.yml
+    with:
+      version: ${{ needs.release.outputs.version }}
+    secrets: inherit
+    permissions:
+      contents: read
+      packages: write

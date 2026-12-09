@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 364" width="680" height="364" role="img" aria-labelledby="cap-title cap-desc" font-family="'Bricolage Grotesque', 'Outfit', system-ui, sans-serif">
+  <title id="cap-title">Five approval tools, four different things capped</title>
+  <desc id="cap-desc">A list of five social media approval tools and the unit each one caps when you add a reviewer. Hootsuite and Agorapulse cap the seat, so a reviewer costs a full user licence. Planable caps posts, at sixty or one hundred and fifty per workspace per month, and leaves users unlimited. Gain caps clients and team members, from six clients and three members up to thirty clients and twenty members, while reviewers are unlimited. Zilfu caps connected accounts from ten to three hundred; every plan includes unlimited members. Only the two per-seat tools make each added reviewer increase the bill.</desc>
+
+  <text x="0" y="20" font-size="16" font-weight="600" fill="#1a1714">Four units across five tools, and two make the reviewer the thing you pay for.</text>
+  <text x="0" y="40" font-size="13" fill="#847a70">What each tool caps, quoted from its own pricing page.</text>
+  <g transform="translate(0,26)">
+    <text x="0" y="64" font-size="12.5" font-weight="600" fill="#1a1714">Hootsuite</text>
+    <text x="150" y="64" font-size="12.5" font-weight="600" fill="#ff5a36">caps the seat</text>
+    <text x="150" y="80" font-size="11.5" fill="#847a70">plans "sold per user (or “seat”)"</text>
+    <line x1="0" y1="94" x2="660" y2="94" stroke="rgba(26,23,20,0.14)"/>
+    <text x="0" y="114" font-size="12.5" font-weight="600" fill="#1a1714">Agorapulse</text>
+    <text x="150" y="114" font-size="12.5" font-weight="600" fill="#ff5a36">caps the seat</text>
+    <text x="150" y="130" font-size="11.5" fill="#847a70">priced “per user /month”</text>
+    <line x1="0" y1="144" x2="660" y2="144" stroke="rgba(26,23,20,0.14)"/>
+    <text x="0" y="164" font-size="12.5" font-weight="600" fill="#1a1714">Planable</text>
+    <text x="150" y="164" font-size="12.5" font-weight="600" fill="#1a1714">caps the posts</text>
+    <text x="150" y="180" font-size="11.5" fill="#847a70">60 or 150 a workspace, users unlimited</text>
+    <line x1="0" y1="194" x2="660" y2="194" stroke="rgba(26,23,20,0.14)"/>
+    <text x="0" y="214" font-size="12.5" font-weight="600" fill="#1a1714">Gain</text>
+    <text x="150" y="214" font-size="12.5" font-weight="600" fill="#1a1714">caps the clients</text>
+    <text x="150" y="230" font-size="11.5" fill="#847a70">6 to 30 clients, 3 to 20 team members</text>
+    <line x1="0" y1="244" x2="660" y2="244" stroke="rgba(26,23,20,0.14)"/>
+    <text x="0" y="264" font-size="12.5" font-weight="600" fill="#1a1714">Zilfu</text>
+    <text x="150" y="264" font-size="12.5" font-weight="600" fill="#1a1714">caps the accounts</text>
+    <text x="150" y="280" font-size="11.5" fill="#847a70">10–300 accounts; unlimited team members</text>
+    <line x1="0" y1="294" x2="660" y2="294" stroke="rgba(26,23,20,0.14)"/>
+    <text x="0" y="328" font-size="12" fill="#847a70">Per seat, per workspace, per client and per account are different units and do not divide.</text>
+  </g>
+</svg>

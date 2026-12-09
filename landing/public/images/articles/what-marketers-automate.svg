@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 292" width="680" height="292" role="img" aria-labelledby="wa-title wa-desc" font-family="'Bricolage Grotesque', 'Outfit', system-ui, sans-serif">
+  <title id="wa-title">Where B2B marketers apply AI and automation, 2025</title>
+  <desc id="wa-desc">Horizontal bar chart. Content creation 89 percent, creative assets 53 percent, SEO 41 percent, social media scheduling and automated posting 38 percent, email marketing 36 percent. Source: Content Marketing Institute and MarketingProfs, survey of 1,015 B2B marketers.</desc>
+
+  <text x="0" y="20" font-size="16" font-weight="600" fill="#1a1714">Where marketers actually apply automation</text>
+  <text x="0" y="40" font-size="13" fill="#847a70">Scheduling is the fourth most common use, well behind content creation.</text>
+
+  <g transform="translate(0,14)">
+  <g font-size="13.5">
+    <text x="0" y="76" fill="#4a413a">Content creation</text>
+    <rect x="215" y="64" width="410" height="17" rx="4" fill="#ff5a36"/>
+    <text x="633" y="76" font-size="13" font-weight="600" fill="#1a1714">89%</text>
+
+    <text x="0" y="112" fill="#4a413a">Creative assets</text>
+    <rect x="215" y="100" width="244" height="17" rx="4" fill="#ff5a36"/>
+    <text x="467" y="112" font-size="13" font-weight="600" fill="#1a1714">53%</text>
+
+    <text x="0" y="148" fill="#4a413a">SEO</text>
+    <rect x="215" y="136" width="189" height="17" rx="4" fill="#ff5a36"/>
+    <text x="412" y="148" font-size="13" font-weight="600" fill="#1a1714">41%</text>
+
+    <text x="0" y="184" fill="#4a413a">Social scheduling and posting</text>
+    <rect x="215" y="172" width="175" height="17" rx="4" fill="#ff5a36"/>
+    <text x="398" y="184" font-size="13" font-weight="600" fill="#1a1714">38%</text>
+
+    <text x="0" y="220" fill="#4a413a">Email marketing</text>
+    <rect x="215" y="208" width="166" height="17" rx="4" fill="#ff5a36"/>
+    <text x="389" y="220" font-size="13" font-weight="600" fill="#1a1714">36%</text>
+  </g>
+
+  <text x="0" y="272" font-size="12" fill="#847a70">Source: Content Marketing Institute and MarketingProfs, 1,015 B2B marketers surveyed June to August 2025.</text>
+  </g>
+</svg>

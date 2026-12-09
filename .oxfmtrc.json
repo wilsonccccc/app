@@ -1,0 +1,65 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "endOfLine": "lf",
+  "ignorePatterns": [
+    "**/.agents/skills/**",
+    "**/.claude/**",
+    "**/.codex/**",
+    "app/AGENTS.md",
+    "app/CLAUDE.md",
+    "openapi.json",
+    "app/public/**",
+    "app/vendor/**",
+    "app/storage/**",
+    "app/bootstrap/**",
+    "app/resources/views/**",
+    "app/composer.json",
+    "app/composer.lock",
+    "app/boost.json",
+    "packages/sdk/src/generated/**",
+    "**/dist/**",
+    "landing/build/**"
+  ],
+  "printWidth": 100,
+  "semi": true,
+  "singleQuote": false,
+  "sortImports": {
+    "groups": [
+      "builtin",
+      "external",
+      ["internal", "subpath"],
+      ["parent", "sibling", "index"],
+      "style",
+      "unknown"
+    ],
+    "newlinesBetween": false
+  },
+  "tabWidth": 2,
+  "trailingComma": "all",
+  "overrides": [
+    {
+      "files": ["app/**"],
+      "options": {
+        "sortTailwindcss": {
+          "stylesheet": "./app/resources/css/app.css"
+        }
+      }
+    },
+    {
+      "files": ["landing/**"],
+      "options": {
+        "sortTailwindcss": {
+          "stylesheet": "./landing/app/styles/index.css"
+        }
+      }
+    },
+    {
+      "files": ["packages/ui/**"],
+      "options": {
+        "sortTailwindcss": {
+          "stylesheet": "./landing/app/styles/index.css"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "cookieName": "cookie_consent",
+  "version": 3,
+  "categories": ["analytics"],
+  "maxAgeSeconds": 31536000
+}

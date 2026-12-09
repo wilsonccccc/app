@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 270" width="680" height="270" role="img">
+<title>What a white-labeled dashboard costs</title>
+<desc>Horizontal bars showing the cheapest plan on each vendor whose white-labeling covers the dashboard clients log into: Cloud Campaign Studio 199 dollars, SocialPilot Ultimate 200 dollars, Sendible Elite 299 dollars plus an unpublished add-on fee, and Metricool with no published price.</desc>
+<text x="0" y="20" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#111827">What a white-labeled dashboard costs</text>
+<text x="0" y="40" font-family="system-ui, sans-serif" font-size="12" fill="#6b7280">Cheapest plan whose white-labeling covers the dashboard clients log into. Vendor pricing pages, 8 Aug 2026.</text>
+<g transform="translate(0,26)">
+<text x="0" y="45" font-family="system-ui, sans-serif" font-size="12" fill="#374151">Cloud Campaign Studio</text>
+<rect x="190" y="30" width="266" height="22" fill="#4f46e5" rx="3"/>
+<text x="464" y="45" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#111827">$199</text>
+<text x="0" y="79" font-family="system-ui, sans-serif" font-size="12" fill="#374151">SocialPilot Ultimate</text>
+<rect x="190" y="64" width="268" height="22" fill="#4f46e5" rx="3"/>
+<text x="466" y="79" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#111827">$200</text>
+<text x="0" y="113" font-family="system-ui, sans-serif" font-size="12" fill="#374151">Sendible Elite</text>
+<rect x="190" y="98" width="400" height="22" fill="#4f46e5" rx="3"/>
+<text x="598" y="113" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#111827">$299+</text>
+<text x="0" y="147" font-family="system-ui, sans-serif" font-size="12" fill="#374151">Metricool</text>
+<rect x="190" y="132" width="120" height="22" fill="none" stroke="#9ca3af" stroke-width="1" stroke-dasharray="4 3" rx="3"/>
+<text x="198" y="147" font-family="system-ui, sans-serif" font-size="11" fill="#6b7280">no published price</text>
+</g>
+<text x="0" y="214" font-family="system-ui, sans-serif" font-size="11" fill="#6b7280">Sendible's white-labeling is an add-on fee on top of the plan, and the fee is not published.</text>
+<text x="0" y="232" font-family="system-ui, sans-serif" font-size="11" fill="#6b7280">SocialPilot's cheaper $100 tier brands reports only, so it is not a dashboard price and is not shown here.</text>
+<text x="0" y="250" font-family="system-ui, sans-serif" font-size="11" fill="#6b7280">Zilfu is absent deliberately: it sells branded reports, not a dashboard, so a $0 bar would compare two different things.</text>
+</svg>

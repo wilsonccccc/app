@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 350" width="680" height="350" role="img" aria-labelledby="pw-title pw-desc" font-family="'Bricolage Grotesque', 'Outfit', system-ui, sans-serif">
+  <title id="pw-title">Four of the page-one results for best time to post on Pinterest trace to one CoSchedule dataset</title>
+  <desc id="pw-desc">A flow diagram. A single box on the left reads CoSchedule, proprietary research conducted mid-2022, no sample size stated. Four curved connectors run from it to four boxes on the right: QuickFrame at rank 2, Pin Generator at rank 6, Outfy at rank 7, and Social Champ at rank 8. Below, two unconnected boxes show Sprout Social and Tailwind, which publish their own Pinterest datasets and reach different conclusions.</desc>
+
+  <text x="0" y="20" font-size="16" font-weight="600" fill="#1a1714">Where the 8pm answer actually comes from</text>
+  <text x="0" y="40" font-size="13" fill="#847a70">Page-one results for "best time to post on Pinterest", traced upstream.</text>
+
+  <g transform="translate(0,14)">
+  <rect x="0" y="106" width="196" height="62" rx="8" fill="#ff5a36" opacity="0.14"/>
+  <text x="14" y="130" font-size="13" font-weight="600" fill="#1a1714">CoSchedule</text>
+  <text x="14" y="148" font-size="11" fill="#847a70">"proprietary research"</text>
+  <text x="14" y="162" font-size="11" fill="#847a70">conducted mid-2022, no sample</text>
+
+  <g fill="none" stroke="#ff5a36" stroke-width="1.5" opacity="0.5">
+    <path d="M196 137 C 250 137, 250 76, 304 76"/>
+    <path d="M196 137 C 250 137, 250 113, 304 113"/>
+    <path d="M196 137 C 250 137, 250 161, 304 161"/>
+    <path d="M196 137 C 250 137, 250 198, 304 198"/>
+  </g>
+
+  <g>
+    <rect x="304" y="60" width="336" height="32" rx="6" fill="#ff5a36" opacity="0.08"/>
+    <rect x="304" y="97" width="336" height="32" rx="6" fill="#ff5a36" opacity="0.08"/>
+    <rect x="304" y="145" width="336" height="32" rx="6" fill="#ff5a36" opacity="0.08"/>
+    <rect x="304" y="182" width="336" height="32" rx="6" fill="#ff5a36" opacity="0.08"/>
+  </g>
+
+  <g font-size="12.5" fill="#1a1714">
+    <text x="318" y="80">QuickFrame</text>
+    <text x="318" y="117">Pin Generator</text>
+    <text x="318" y="165">Outfy</text>
+    <text x="318" y="202">Social Champ</text>
+  </g>
+  <g font-size="11" fill="#847a70" text-anchor="end">
+    <text x="626" y="80">rank 2 &#183; credits CoSchedule, never links it</text>
+    <text x="626" y="117">rank 6 &#183; same hours, same order</text>
+    <text x="626" y="165">rank 7 &#183; "50,000+ Outfy users"</text>
+    <text x="626" y="202">rank 8 &#183; "200K+ posts", no method</text>
+  </g>
+
+  <line x1="0" y1="240" x2="640" y2="240" stroke="rgba(26,23,20,0.08)" stroke-width="1"/>
+  <text x="0" y="262" font-size="11.5" fill="#847a70">Not connected to it, and disagreeing with it:</text>
+
+  <g>
+    <rect x="0" y="272" width="312" height="30" rx="6" fill="#847a70" opacity="0.1"/>
+    <rect x="328" y="272" width="312" height="30" rx="6" fill="#847a70" opacity="0.1"/>
+  </g>
+  <g font-size="12" fill="#1a1714">
+    <text x="14" y="291">Sprout Social &#183; 2B engagements &#183; says 10am</text>
+    <text x="342" y="291">Tailwind &#183; 1.2M Pins &#183; says no best time</text>
+  </g>
+
+  <text x="0" y="330" font-size="12" fill="#847a70">Four results, one dataset. Counting them as four sources is what manufactures the consensus.</text>
+  </g>
+</svg>

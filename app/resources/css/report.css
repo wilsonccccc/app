@@ -1,0 +1,396 @@
+@import "tailwindcss";
+
+/*
+ * The shared report is the one page in the app that gets printed. Everything
+ * here is sized in absolute units rather than viewport units for that reason:
+ * a client's "Save as PDF" has no viewport, and a layout built on svh collapses
+ * in the print pipeline.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --report-accent: #4f46e5;
+  --report-bg: #f6f6f7;
+  --report-surface: #ffffff;
+  --report-text: #18181b;
+  --report-muted: #71717a;
+  --report-border: #e4e4e7;
+}
+
+html {
+  background-color: var(--report-bg);
+}
+
+body {
+  margin: 0;
+  background-color: var(--report-bg);
+  color: var(--report-text);
+  font-family:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.report {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+/* ── Header ── */
+
+.report-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid var(--report-accent);
+}
+
+.report-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+/* Square, because LogoUploader stores it square — the box never has to guess. */
+.report-logo {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.report-brand-name {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.report-title {
+  margin: 0.15rem 0 0;
+  font-size: 1.5rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+.report-meta {
+  text-align: right;
+  font-size: 0.8rem;
+  color: var(--report-muted);
+  white-space: nowrap;
+}
+
+.report-meta strong {
+  display: block;
+  color: var(--report-text);
+  font-size: 0.9rem;
+}
+
+/* ── Sections ── */
+
+.report-section {
+  margin-top: 2rem;
+  background: var(--report-surface);
+  border: 1px solid var(--report-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  break-inside: avoid;
+}
+
+.report-account {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+}
+
+.report-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  object-fit: cover;
+  background: var(--report-bg);
+}
+
+.report-account-name {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 620;
+}
+
+.report-account-handle {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--report-muted);
+  text-transform: capitalize;
+}
+
+/* ── KPI tiles ── */
+
+.report-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+}
+
+.report-kpi {
+  border: 1px solid var(--report-border);
+  border-radius: 10px;
+  padding: 0.85rem 0.9rem;
+  break-inside: avoid;
+}
+
+.report-kpi-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--report-muted);
+  margin: 0 0 0.35rem;
+}
+
+.report-kpi-value {
+  font-size: 1.6rem;
+  font-weight: 640;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+
+.report-kpi-value.is-unavailable {
+  color: var(--report-muted);
+  font-weight: 500;
+}
+
+.report-kpi-change {
+  font-size: 0.75rem;
+  margin: 0.3rem 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.report-kpi-change.is-up {
+  color: #15803d;
+}
+
+.report-kpi-change.is-down {
+  color: #b91c1c;
+}
+
+.report-kpi-change.is-flat {
+  color: var(--report-muted);
+}
+
+.report-kpi-note {
+  font-size: 0.72rem;
+  color: var(--report-muted);
+  margin: 0.3rem 0 0;
+}
+
+/* ── Chart ── */
+
+.report-chart {
+  margin-top: 1.5rem;
+}
+
+.report-chart svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.report-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 0.6rem;
+  font-size: 0.78rem;
+}
+
+.report-chart-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.report-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.report-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--report-muted);
+  margin-top: 0.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Tables ── */
+
+.report-table-wrap {
+  margin-top: 1.5rem;
+  overflow-x: auto;
+}
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.report-table th,
+.report-table td {
+  text-align: right;
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid var(--report-border);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.report-table th:first-child,
+.report-table td:first-child {
+  text-align: left;
+  white-space: normal;
+  min-width: 220px;
+  font-variant-numeric: normal;
+}
+
+.report-table thead th {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--report-muted);
+  font-weight: 600;
+  border-bottom-width: 2px;
+}
+
+.report-table td.is-blank {
+  color: var(--report-muted);
+}
+
+.report-post-date {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--report-muted);
+  margin-top: 0.15rem;
+}
+
+.report-post-excerpt {
+  display: block;
+}
+
+.report-post-excerpt a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.report-post-excerpt a:hover {
+  text-decoration: underline;
+}
+
+/* ── Notes ── */
+
+.report-note {
+  font-size: 0.78rem;
+  color: var(--report-muted);
+  margin: 1rem 0 0;
+}
+
+.report-callout {
+  margin-top: 1rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid #fde68a;
+  background: #fffbeb;
+  color: #854d0e;
+  font-size: 0.8rem;
+}
+
+.report-empty {
+  color: var(--report-muted);
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+/* ── Footer ── */
+
+.report-footer {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--report-border);
+  font-size: 0.78rem;
+  color: var(--report-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.report-footer a {
+  color: inherit;
+}
+
+.report-print {
+  appearance: none;
+  border: 1px solid var(--report-border);
+  background: var(--report-surface);
+  color: var(--report-text);
+  border-radius: 8px;
+  padding: 0.4rem 0.8rem;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.report-print:hover {
+  border-color: var(--report-accent);
+  color: var(--report-accent);
+}
+
+/* ── Print ── */
+
+@page {
+  margin: 14mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff;
+  }
+
+  .report {
+    max-width: none;
+    padding: 0;
+  }
+
+  .report-section {
+    border-color: #d4d4d8;
+    box-shadow: none;
+    page-break-inside: avoid;
+  }
+
+  .report-print {
+    display: none;
+  }
+
+  .report-table-wrap {
+    overflow-x: visible;
+  }
+
+  a[href]::after {
+    content: "";
+  }
+}

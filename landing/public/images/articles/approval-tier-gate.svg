@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 404" width="680" height="404" role="img" aria-labelledby="tier-title tier-desc" font-family="'Bricolage Grotesque', 'Outfit', system-ui, sans-serif">
+  <title id="tier-title">Which plan tier unlocks approval, by vendor</title>
+  <desc id="tier-desc">Five vendors and the plan tier at which approval becomes available. Gain includes it on every plan. Zilfu includes a single decision stage and unlimited reviewer members on every plan, starting with Pro. Planable includes optional approval on entry-level Basic and gates the required version to Pro. Its ladder runs optional to required to multi-level. Agorapulse puts simple approval on Professional and multi-step on its Custom tier. Hootsuite lists review and approve under Advanced. Two of the five gate approval behind a higher tier than their entry plan.</desc>
+
+  <text x="0" y="20" font-size="16" font-weight="600" fill="#1a1714">Two of five gate approval outright. A third gates the version that blocks you.</text>
+  <text x="0" y="40" font-size="13" fill="#847a70">The tier at which approval becomes available, per vendor.</text>
+  <g transform="translate(0,26)">
+    <text x="0" y="66" font-size="12.5" font-weight="600" fill="#1a1714">Gain</text>
+    <rect x="150" y="53" width="0" height="6" rx="3" fill="#1a1714" stroke="#1a1714" stroke-width="0" opacity="0.3"/>
+    <text x="150" y="72" font-size="12.5" font-weight="600" fill="#1a1714">every plan</text>
+    <text x="150" y="88" font-size="11.5" fill="#847a70">unlimited reviewers and workflows</text>
+    <text x="0" y="118" font-size="12.5" font-weight="600" fill="#1a1714">Zilfu</text>
+    <rect x="150" y="105" width="0" height="6" rx="3" fill="#ff5a36" stroke="#ff5a36" stroke-width="0" opacity="0.85"/>
+    <text x="150" y="124" font-size="12.5" font-weight="600" fill="#ff5a36">every plan, from Pro</text>
+    <text x="150" y="140" font-size="11.5" fill="#847a70">single-stage, unlimited reviewers on paid plans</text>
+    <text x="0" y="170" font-size="12.5" font-weight="600" fill="#1a1714">Planable</text>
+    <rect x="150" y="157" width="96" height="6" rx="3" fill="none" stroke="#ff5a36" stroke-width="1.2" opacity="0.85"/>
+    <text x="150" y="176" font-size="12.5" font-weight="600" fill="#ff5a36">Basic has it, Pro gates it</text>
+    <text x="150" y="192" font-size="11.5" fill="#847a70">optional on entry, required one step up</text>
+    <text x="0" y="222" font-size="12.5" font-weight="600" fill="#1a1714">Agorapulse</text>
+    <rect x="150" y="209" width="96" height="6" rx="3" fill="#ff5a36" stroke="#ff5a36" stroke-width="0" opacity="0.85"/>
+    <text x="150" y="228" font-size="12.5" font-weight="600" fill="#ff5a36">Professional</text>
+    <text x="150" y="244" font-size="11.5" fill="#847a70">one step above entry, multi-step on Custom</text>
+    <text x="0" y="274" font-size="12.5" font-weight="600" fill="#1a1714">Hootsuite</text>
+    <rect x="150" y="261" width="192" height="6" rx="3" fill="#ff5a36" stroke="#ff5a36" stroke-width="0" opacity="0.85"/>
+    <text x="150" y="280" font-size="12.5" font-weight="600" fill="#ff5a36">Advanced</text>
+    <text x="150" y="296" font-size="11.5" fill="#847a70">two steps above entry, “Review and approve content”</text>
+    <text x="0" y="342" font-size="12" fill="#847a70">Bar length is 96px per pricing tier above the entry plan.</text>
+    <text x="0" y="360" font-size="12" fill="#847a70">Planable is hollow: it gates the required version, not the feature. Vendor pricing pages, 2026-08-08.</text>
+  </g>
+</svg>

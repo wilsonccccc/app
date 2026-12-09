@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 364" width="680" height="364" role="img" aria-labelledby="cl-title cl-desc" font-family="'Bricolage Grotesque', 'Outfit', system-ui, sans-serif">
+  <title id="cl-title">Caption character limits by social network, 2026</title>
+  <desc id="cl-desc">Horizontal bar chart. Facebook 5,000 characters, LinkedIn 3,000, Instagram 2,200, TikTok 2,200, Pinterest 500, Threads 500, X 280. Source: Buffer Help Center, retrieved 30 July 2026.</desc>
+
+  <text x="0" y="20" font-size="16" font-weight="600" fill="#1a1714">Caption character limits by network, 2026</text>
+  <text x="0" y="40" font-size="13" fill="#847a70">The same caption cannot fit all seven: the spread is roughly 18&#215;.</text>
+
+  <g transform="translate(0,14)">
+  <g font-size="13.5">
+    <!-- Facebook 5000 -->
+    <text x="0" y="76" fill="#4a413a">Facebook</text>
+    <rect x="92" y="64" width="470" height="17" rx="4" fill="#ff5a36"/>
+    <text x="570" y="76" font-size="13" font-weight="600" fill="#1a1714">5,000</text>
+
+    <!-- LinkedIn 3000 -->
+    <text x="0" y="112" fill="#4a413a">LinkedIn</text>
+    <rect x="92" y="100" width="282" height="17" rx="4" fill="#ff5a36"/>
+    <text x="382" y="112" font-size="13" font-weight="600" fill="#1a1714">3,000</text>
+
+    <!-- Instagram 2200 -->
+    <text x="0" y="148" fill="#4a413a">Instagram</text>
+    <rect x="92" y="136" width="207" height="17" rx="4" fill="#ff5a36"/>
+    <text x="307" y="148" font-size="13" font-weight="600" fill="#1a1714">2,200</text>
+
+    <!-- TikTok 2200 -->
+    <text x="0" y="184" fill="#4a413a">TikTok</text>
+    <rect x="92" y="172" width="207" height="17" rx="4" fill="#ff5a36"/>
+    <text x="307" y="184" font-size="13" font-weight="600" fill="#1a1714">2,200</text>
+
+    <!-- Pinterest 500 -->
+    <text x="0" y="220" fill="#4a413a">Pinterest</text>
+    <rect x="92" y="208" width="47" height="17" rx="4" fill="#ff5a36"/>
+    <text x="147" y="220" font-size="13" font-weight="600" fill="#1a1714">500</text>
+
+    <!-- Threads 500 -->
+    <text x="0" y="256" fill="#4a413a">Threads</text>
+    <rect x="92" y="244" width="47" height="17" rx="4" fill="#ff5a36"/>
+    <text x="147" y="256" font-size="13" font-weight="600" fill="#1a1714">500</text>
+
+    <!-- X 280 -->
+    <text x="0" y="292" fill="#4a413a">X (Twitter)</text>
+    <rect x="92" y="280" width="26" height="17" rx="4" fill="#ff5a36"/>
+    <text x="126" y="292" font-size="13" font-weight="600" fill="#1a1714">280</text>
+  </g>
+
+  <text x="0" y="344" font-size="12" fill="#847a70">Source: Buffer Help Center, &#8220;Character limits for each social network&#8221;, retrieved 30 July 2026.</text>
+  </g>
+</svg>

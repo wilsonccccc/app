@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 268" width="680" height="268" role="img" aria-labelledby="ipf-title ipf-desc" font-family="'Bricolage Grotesque', 'Outfit', system-ui, sans-serif">
+  <title id="ipf-title">Where scheduling actually happens when you automate an Instagram post</title>
+  <desc id="ipf-desc">A four-step flow diagram. Step one sits outside Meta: your tool holds the post and waits for the target minute, which is the only place scheduling exists. The remaining three steps are Meta's Content Publishing API and all run immediately: a POST to the media endpoint creates a container, the container status is polled until it reads FINISHED, and a POST to the media publish endpoint puts the post live. Meta recommends polling once per minute for no more than five minutes, and an unpublished container expires after twenty-four hours.</desc>
+
+  <text x="0" y="20" font-size="16" font-weight="600" fill="#1a1714">Scheduling happens in step one, and step one is not Meta's</text>
+  <text x="0" y="40" font-size="13" fill="#847a70">Everything inside Meta's API runs immediately. There is no publish-time parameter.</text>
+
+  <g transform="translate(0,20)">
+    <rect x="0" y="56" width="148" height="62" rx="8" fill="none" stroke="#1a1714" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="12" y="80" font-size="13" font-weight="600" fill="#1a1714">Your tool waits</text>
+    <text x="12" y="98" font-size="12" fill="#847a70">holds the post</text>
+    <text x="12" y="112" font-size="12" fill="#847a70">until the minute</text>
+
+    <path d="M156 87 L171 87" stroke="#847a70" stroke-width="1.5"/>
+    <path d="M177 87 L169 83 L169 91 Z" fill="#847a70"/>
+
+    <rect x="177" y="56" width="148" height="62" rx="8" fill="#ff5a36"/>
+    <text x="189" y="80" font-size="13" font-weight="600" fill="#ffffff">POST /media</text>
+    <text x="189" y="98" font-size="12" fill="#ffffff" opacity="0.9">creates a</text>
+    <text x="189" y="112" font-size="12" fill="#ffffff" opacity="0.9">container</text>
+
+    <path d="M333 87 L348 87" stroke="#847a70" stroke-width="1.5"/>
+    <path d="M354 87 L346 83 L346 91 Z" fill="#847a70"/>
+
+    <rect x="354" y="56" width="148" height="62" rx="8" fill="#ff5a36"/>
+    <text x="366" y="80" font-size="13" font-weight="600" fill="#ffffff">Poll status</text>
+    <text x="366" y="98" font-size="12" fill="#ffffff" opacity="0.9">until it reads</text>
+    <text x="366" y="112" font-size="12" fill="#ffffff" opacity="0.9">FINISHED</text>
+
+    <path d="M510 87 L525 87" stroke="#847a70" stroke-width="1.5"/>
+    <path d="M531 87 L523 83 L523 91 Z" fill="#847a70"/>
+
+    <rect x="531" y="56" width="148" height="62" rx="8" fill="#ff5a36"/>
+    <text x="543" y="80" font-size="13" font-weight="600" fill="#ffffff">POST</text>
+    <text x="543" y="96" font-size="13" font-weight="600" fill="#ffffff">/media_publish</text>
+    <text x="543" y="112" font-size="12" fill="#ffffff" opacity="0.9">it is live</text>
+
+    <path d="M177 130 L177 138 L679 138 L679 130" fill="none" stroke="rgba(26,23,20,0.28)"/>
+    <text x="428" y="156" font-size="12.5" fill="#4a413a" text-anchor="middle">Meta's API. All of it immediate.</text>
+
+    <text x="0" y="130" font-size="12" fill="#847a70">outside Meta</text>
+
+    <text x="0" y="186" font-size="12.5" fill="#4a413a">Poll &#8220;once per minute, for no more than 5 minutes&#8221;. An unpublished container expires after 24 hours.</text>
+    <text x="0" y="212" font-size="12" fill="#847a70">Source: Meta, Instagram Platform content publishing documentation, retrieved 16 August 2026.</text>
+  </g>
+</svg>

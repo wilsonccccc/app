@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.log
+*.tsbuildinfo
+*.tgz
+.DS_Store
+.env
+.env.local
+.env.*.local
+
+# CodeGraph index (local, rebuilt on demand)
+/.codegraph

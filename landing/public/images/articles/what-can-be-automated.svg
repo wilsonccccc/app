@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 306" width="680" height="306" role="img" aria-labelledby="ca-title ca-desc" font-family="'Bricolage Grotesque', 'Outfit', system-ui, sans-serif">
+  <title id="ca-title">What social media automation reliably handles, and what it does not</title>
+  <desc id="ca-desc">Two columns. Reliably automated: publishing to feeds, recurring weekly schedules, fan-out across networks, first comment, analytics collection, approval routing. Still manual: deciding what to post, adapting a post per network, replying in comments and DMs, Stories on most tools, judgement in a crisis.</desc>
+
+  <text x="0" y="20" font-size="16" font-weight="600" fill="#1a1714">What automation reliably handles, and what it does not</text>
+  <text x="0" y="40" font-size="13" fill="#847a70">The dividing line is judgement: mechanics automate, decisions do not.</text>
+
+  <g transform="translate(0,14)">
+  <text x="0" y="76" font-size="12" font-weight="700" letter-spacing="0.08em" fill="#847a70">RELIABLY AUTOMATED</text>
+  <text x="360" y="76" font-size="12" font-weight="700" letter-spacing="0.08em" fill="#847a70">STILL MANUAL</text>
+
+  <g font-size="13.5" fill="#4a413a">
+    <text x="20" y="106">Publishing to feeds</text>
+    <text x="20" y="134">Recurring weekly schedules</text>
+    <text x="20" y="162">Fan-out across networks</text>
+    <text x="20" y="190">First comment</text>
+    <text x="20" y="218">Analytics collection</text>
+    <text x="20" y="246">Approval routing</text>
+
+    <text x="380" y="106">Deciding what to post</text>
+    <text x="380" y="134">Adapting a post per network</text>
+    <text x="380" y="162">Replying in comments and DMs</text>
+    <text x="380" y="190">Stories, on most tools</text>
+    <text x="380" y="218">Judgement in a crisis</text>
+  </g>
+
+  <g fill="#ff5a36" font-size="13" font-weight="700">
+    <text x="0" y="106">+</text>
+    <text x="0" y="134">+</text>
+    <text x="0" y="162">+</text>
+    <text x="0" y="190">+</text>
+    <text x="0" y="218">+</text>
+    <text x="0" y="246">+</text>
+  </g>
+  <g fill="#847a70" font-size="13" font-weight="700">
+    <text x="360" y="106">&#8722;</text>
+    <text x="360" y="134">&#8722;</text>
+    <text x="360" y="162">&#8722;</text>
+    <text x="360" y="190">&#8722;</text>
+    <text x="360" y="218">&#8722;</text>
+  </g>
+
+  <line x1="344" y1="86" x2="344" y2="256" stroke="rgba(26,23,20,0.1)" stroke-width="1"/>
+
+  <text x="0" y="286" font-size="12" fill="#847a70">Stories publishing varies by tool and by what each network's API allows.</text>
+  </g>
+</svg>

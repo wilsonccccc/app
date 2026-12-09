@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360" width="680" height="360" role="img" aria-labelledby="sd-title sd-desc" font-family="'Bricolage Grotesque', 'Outfit', system-ui, sans-serif">
+  <title id="sd-title">Which of the eleven ranking pages publish a sample size and a data collection window</title>
+  <desc id="sd-desc">Eleven pages that answer this question, checked for two things. Six publish a first-party sample size: Buffer, Sprout Social, CoSchedule, SocialPilot, Hootsuite and Metricool. Only two publish the date range their data was collected over: Buffer, at January 2024 to December 2025, and Sprout Social, at 27 November 2025 to 27 February 2026. Later quotes four sample sizes and attributes none of them. Small Business Expo, Tailor Brands, Adobe and ECPR Texas publish neither a sample size nor a collection window.</desc>
+
+  <text x="0" y="20" font-size="16" font-weight="600" fill="#1a1714">Six of eleven show a sample. Two show when they collected it.</text>
+  <text x="0" y="40" font-size="13" fill="#847a70">Every page that answers this question on page one of Google, plus the three biggest studies they draw on.</text>
+
+  <g font-size="11.5" fill="#847a70" text-anchor="middle">
+    <text x="420" y="72">Sample size</text>
+    <text x="560" y="72">Collection dates</text>
+  </g>
+  <line x1="0" y1="80" x2="640" y2="80" stroke="rgba(26,23,20,0.08)" stroke-width="1"/>
+
+  <g font-size="12.5" fill="#4a413a">
+    <text x="0" y="102">Buffer</text>
+    <text x="0" y="128">Sprout Social</text>
+    <text x="0" y="154">CoSchedule</text>
+    <text x="0" y="180">SocialPilot</text>
+    <text x="0" y="206">Hootsuite</text>
+    <text x="0" y="232">Metricool</text>
+    <text x="0" y="258">Later</text>
+    <text x="0" y="284">Tailor Brands</text>
+    <text x="0" y="310">Adobe</text>
+  </g>
+  <g font-size="10.5" fill="#847a70">
+    <text x="112" y="102">52M posts, Jan 2024 to Dec 2025</text>
+    <text x="112" y="128">2B engagements, Nov 2025 to Feb 2026</text>
+    <text x="112" y="154">37,219,512 messages</text>
+    <text x="112" y="180">7M posts, 50,000 accounts</text>
+    <text x="112" y="206">1M posts, 118 countries</text>
+    <text x="112" y="232">per platform only, no total</text>
+    <text x="112" y="258">quotes four samples, names no one</text>
+    <text x="112" y="284">charts uploaded February 2022</text>
+    <text x="112" y="310">cites vendors that shut in 2019</text>
+  </g>
+
+  <g fill="#ff5a36">
+    <circle cx="420" cy="98" r="7"/>
+    <circle cx="560" cy="98" r="7"/>
+    <circle cx="420" cy="124" r="7"/>
+    <circle cx="560" cy="124" r="7"/>
+    <circle cx="420" cy="150" r="7"/>
+    <circle cx="420" cy="176" r="7"/>
+    <circle cx="420" cy="202" r="7"/>
+    <circle cx="420" cy="228" r="7"/>
+  </g>
+  <g stroke="rgba(26,23,20,0.18)" stroke-width="1.4">
+    <line x1="555" y1="145" x2="565" y2="155"/><line x1="565" y1="145" x2="555" y2="155"/>
+    <line x1="555" y1="171" x2="565" y2="181"/><line x1="565" y1="171" x2="555" y2="181"/>
+    <line x1="555" y1="197" x2="565" y2="207"/><line x1="565" y1="197" x2="555" y2="207"/>
+    <line x1="555" y1="223" x2="565" y2="233"/><line x1="565" y1="223" x2="555" y2="233"/>
+    <line x1="415" y1="249" x2="425" y2="259"/><line x1="425" y1="249" x2="415" y2="259"/>
+    <line x1="555" y1="249" x2="565" y2="259"/><line x1="565" y1="249" x2="555" y2="259"/>
+    <line x1="415" y1="275" x2="425" y2="285"/><line x1="425" y1="275" x2="415" y2="285"/>
+    <line x1="555" y1="275" x2="565" y2="285"/><line x1="565" y1="275" x2="555" y2="285"/>
+    <line x1="415" y1="301" x2="425" y2="311"/><line x1="425" y1="301" x2="415" y2="311"/>
+    <line x1="555" y1="301" x2="565" y2="311"/><line x1="565" y1="301" x2="555" y2="311"/>
+  </g>
+
+  <text x="0" y="344" font-size="12" fill="#847a70">Two more pages on page one, Small Business Expo and ECPR Texas, publish neither and are left off for space.</text>
+</svg>

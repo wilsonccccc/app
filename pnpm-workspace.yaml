@@ -1,0 +1,15 @@
+packages:
+  - app
+  - landing
+  - packages/*
+
+linkWorkspacePackages: true
+
+catalog:
+  react: 19.3.1
+  react-dom: 19.3.1
+  "@types/react": 19.3.0
+  "@types/react-dom": 19.3.0
+
+onlyBuiltDependencies:
+  - "@sentry/cli"

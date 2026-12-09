@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 392" width="680" height="392" role="img" aria-labelledby="ah-title ah-desc" font-family="'Bricolage Grotesque', 'Outfit', system-ui, sans-serif">
+  <title id="ah-title">At 100 customers connecting three networks each, Ayrshare costs $1,228 a month against $100 for bundle.social</title>
+  <desc id="ah-desc">Horizontal bars showing the published monthly cost of serving 100 customers who each connect three social networks, which is 100 profiles in Ayrshare's unit and 300 connected accounts in everyone else's. Ayrshare costs $1,228, a figure returned by its own pricing calculator. Zernio costs $518 across 300 metered accounts. Zilfu costs $179 on its Scale tier, but only where an agency connects the accounts itself, because its API cannot connect an account an end customer owns. Upload-Post costs about $172, being the $118 Advanced plan plus a 25-profile add-on billed at $650 a year. bundle.social costs $100 on Pro, which leaves connected accounts unlimited and meters posts instead. Three of the nine tools compared publish no rate that reaches this size: Postiz, Blotato and Outstand.</desc>
+
+  <text x="0" y="20" font-size="16" font-weight="600" fill="#1a1714">The same 100 customers, priced five ways</text>
+  <text x="0" y="40" font-size="13" fill="#847a70">Monthly cost for 100 customers on 3 networks each: 100 profiles, or 300 connected accounts.</text>
+
+  <g transform="translate(0,26)">
+    <g font-size="11" fill="#847a70">
+      <text x="190" y="42" text-anchor="middle">$0</text>
+      <text x="273" y="42" text-anchor="middle">$250</text>
+      <text x="355" y="42" text-anchor="middle">$500</text>
+      <text x="438" y="42" text-anchor="middle">$750</text>
+      <text x="521" y="42" text-anchor="middle">$1,000</text>
+      <text x="604" y="42" text-anchor="middle">$1,250</text>
+    </g>
+    <g stroke="rgba(26,23,20,0.10)" stroke-width="1">
+      <line x1="273" y1="48" x2="273" y2="248"/>
+      <line x1="355" y1="48" x2="355" y2="248"/>
+      <line x1="438" y1="48" x2="438" y2="248"/>
+      <line x1="521" y1="48" x2="521" y2="248"/>
+      <line x1="604" y1="48" x2="604" y2="248"/>
+    </g>
+    <line x1="190" y1="48" x2="190" y2="248" stroke="rgba(26,23,20,0.28)" stroke-width="1"/>
+
+    <g font-size="12.5" fill="#1a1714">
+      <text x="182" y="72" text-anchor="end">Ayrshare</text>
+      <text x="182" y="108" text-anchor="end">Zernio</text>
+      <text x="182" y="144" text-anchor="end">Zilfu</text>
+      <text x="182" y="180" text-anchor="end">Upload-Post</text>
+      <text x="182" y="216" text-anchor="end">bundle.social</text>
+    </g>
+    <g font-size="10" fill="#847a70">
+      <text x="182" y="85" text-anchor="end">100 profiles</text>
+      <text x="182" y="121" text-anchor="end">300 accounts</text>
+      <text x="182" y="157" text-anchor="end">300 accounts, agency-connected</text>
+      <text x="182" y="193" text-anchor="end">100 profiles</text>
+      <text x="182" y="229" text-anchor="end">accounts unlimited</text>
+    </g>
+
+    <rect x="190" y="60" width="406" height="20" rx="3" fill="#ff5a36" opacity="0.75"/>
+    <g fill="#1a1714" opacity="0.28">
+      <rect x="190" y="96" width="171" height="20" rx="3"/>
+      <rect x="190" y="132" width="59" height="20" rx="3"/>
+      <rect x="190" y="168" width="57" height="20" rx="3"/>
+      <rect x="190" y="204" width="33" height="20" rx="3"/>
+    </g>
+
+    <g font-size="11.5" font-weight="600" fill="#847a70">
+      <text x="604" y="74">$1,228</text>
+      <text x="369" y="110">$518</text>
+      <text x="257" y="146">$179</text>
+      <text x="255" y="182">$172</text>
+      <text x="231" y="218">$100</text>
+    </g>
+
+    <text x="0" y="276" font-size="12" fill="#847a70">Ayrshare's figure is its own calculator's: $599 for the first 30 profiles, then 70 more at $8.99.</text>
+    <text x="0" y="294" font-size="12" fill="#847a70">Zilfu's $179 holds only where an agency connects the accounts itself. Its API cannot connect an</text>
+    <text x="0" y="312" font-size="12" fill="#847a70">account a customer owns, so it does not price this scenario for a self-serve SaaS product at all.</text>
+    <text x="0" y="330" font-size="12" fill="#847a70">Three of the nine tools publish no rate card reaching this size: Postiz stops at 100 channels,</text>
+    <text x="0" y="348" font-size="12" fill="#847a70">Blotato at 40 accounts, and Outstand publishes no base price beside its per-post rate.</text>
+  </g>
+</svg>

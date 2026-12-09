@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 334" width="680" height="334" role="img" aria-labelledby="ir-title ir-desc" font-family="'Bricolage Grotesque', 'Outfit', system-ui, sans-serif">
+  <title id="ir-title">Buffer's published best times for each day on X, against the day ranking it gives on the same page</title>
+  <desc id="ir-desc">Seven day rows on a 7am to 12pm scale showing Buffer's three ranked slots per day. Monday, Thursday and Sunday share the row 9am, 10am, 8am. Tuesday, Friday and Saturday share the row 9am, 10am, 11am. Wednesday alone differs at 10am, 9am, 11am. Buffer ranks Wednesday the best day, Tuesday second, Friday second-worst and Saturday the worst, even though Tuesday, Friday and Saturday publish identical rows.</desc>
+
+  <text x="0" y="20" font-size="16" font-weight="600" fill="#1a1714">Three identical rows, three opposite verdicts</text>
+  <text x="0" y="40" font-size="13" fill="#6b6259">Buffer's published slots per day, against its own day ranking.</text>
+
+  <g transform="translate(0,14)">
+  <g font-size="11" fill="#6b6259" text-anchor="middle">
+    <text x="224" y="64">8am</text>
+    <text x="318" y="64">9am</text>
+    <text x="412" y="64">10am</text>
+    <text x="506" y="64">11am</text>
+  </g>
+  <line x1="130" y1="74" x2="530" y2="74" stroke="rgba(26,23,20,0.08)" stroke-width="1"/>
+
+  <g fill="rgba(255,90,54,0.07)">
+    <rect x="120" y="110" width="420" height="24" rx="4"/>
+    <rect x="120" y="194" width="420" height="24" rx="4"/>
+    <rect x="120" y="222" width="420" height="24" rx="4"/>
+  </g>
+
+  <g font-size="13" fill="#4a413a">
+    <text x="0" y="94">Monday</text>
+    <text x="0" y="122">Tuesday</text>
+    <text x="0" y="150">Wednesday</text>
+    <text x="0" y="178">Thursday</text>
+    <text x="0" y="206">Friday</text>
+    <text x="0" y="234">Saturday</text>
+    <text x="0" y="262">Sunday</text>
+  </g>
+
+  <g fill="#ff5a36">
+    <circle cx="318" cy="90" r="7"/><circle cx="412" cy="90" r="5" opacity="0.7"/><circle cx="224" cy="90" r="3.5" opacity="0.5"/>
+    <circle cx="318" cy="118" r="7"/><circle cx="412" cy="118" r="5" opacity="0.7"/><circle cx="506" cy="118" r="3.5" opacity="0.5"/>
+    <circle cx="412" cy="146" r="7"/><circle cx="318" cy="146" r="5" opacity="0.7"/><circle cx="506" cy="146" r="3.5" opacity="0.5"/>
+    <circle cx="318" cy="174" r="7"/><circle cx="412" cy="174" r="5" opacity="0.7"/><circle cx="224" cy="174" r="3.5" opacity="0.5"/>
+    <circle cx="318" cy="202" r="7"/><circle cx="412" cy="202" r="5" opacity="0.7"/><circle cx="506" cy="202" r="3.5" opacity="0.5"/>
+    <circle cx="318" cy="230" r="7"/><circle cx="412" cy="230" r="5" opacity="0.7"/><circle cx="506" cy="230" r="3.5" opacity="0.5"/>
+    <circle cx="318" cy="258" r="7"/><circle cx="412" cy="258" r="5" opacity="0.7"/><circle cx="224" cy="258" r="3.5" opacity="0.5"/>
+  </g>
+
+  <g font-size="11.5" fill="#6b6259">
+    <text x="552" y="122" font-weight="600" fill="#1a1714">2nd best</text>
+    <text x="552" y="150" font-weight="600" fill="#1a1714">best day</text>
+    <text x="552" y="178">3rd</text>
+    <text x="552" y="206" font-weight="600" fill="#1a1714">2nd worst</text>
+    <text x="552" y="234" font-weight="600" fill="#1a1714">worst</text>
+  </g>
+
+  <text x="0" y="314" font-size="12" fill="#6b6259">Tuesday, Friday and Saturday publish the same three slots. Buffer ranks them 2nd, 2nd-worst and worst.</text>
+  </g>
+</svg>

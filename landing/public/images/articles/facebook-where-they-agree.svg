@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 324" width="680" height="324" role="img" aria-labelledby="ag-title ag-desc" font-family="'Bricolage Grotesque', 'Outfit', system-ui, sans-serif">
+  <title id="ag-title">Buffer's three best Facebook slots per day plotted against Sprout Social's recommended window</title>
+  <desc id="ag-desc">Grid of the seven days against a 6am to 10pm hour scale. Shaded blocks mark Sprout Social's recommended window: Monday noon, Tuesday and Wednesday noon to 8pm, Thursday noon to 2pm and 8pm, Friday midday. Saturday and Sunday have no shaded block. Dots mark Buffer's three best slots for each day. Only two dots fall inside a shaded block: Tuesday at 7pm, which is Buffer's second choice that day, and Wednesday at 6pm, its third.</desc>
+
+  <text x="0" y="20" font-size="16" font-weight="600" fill="#1a1714">Where the two datasets actually agree</text>
+  <text x="0" y="40" font-size="13" fill="#847a70">Two slots out of twenty-one, and neither is Buffer's top pick.</text>
+
+  <g transform="translate(452,0)">
+    <rect x="0" y="29" width="18" height="10" rx="3" fill="#ff5a36" opacity="0.18"/>
+    <text x="24" y="38" font-size="11.5" fill="#847a70">Sprout window</text>
+    <circle cx="133" cy="34" r="5" fill="#ff5a36"/>
+    <text x="144" y="38" font-size="11.5" fill="#847a70">Buffer top 3</text>
+  </g>
+
+  <g transform="translate(0,14)">
+  <g font-size="11" fill="#847a70" text-anchor="middle">
+    <text x="112" y="64">6am</text>
+    <text x="214" y="64">9am</text>
+    <text x="316" y="64">12pm</text>
+    <text x="418" y="64">3pm</text>
+    <text x="520" y="64">6pm</text>
+    <text x="622" y="64">9pm</text>
+  </g>
+
+  <g font-size="13" fill="#4a413a">
+    <text x="0" y="90">Monday</text>
+    <text x="0" y="116">Tuesday</text>
+    <text x="0" y="142">Wednesday</text>
+    <text x="0" y="168">Thursday</text>
+    <text x="0" y="194">Friday</text>
+    <text x="0" y="220">Saturday</text>
+    <text x="0" y="246">Sunday</text>
+  </g>
+
+  <g fill="rgba(26,23,20,0.04)">
+    <rect x="95" y="74" width="577" height="22" rx="4"/>
+    <rect x="95" y="100" width="577" height="22" rx="4"/>
+    <rect x="95" y="126" width="577" height="22" rx="4"/>
+    <rect x="95" y="152" width="577" height="22" rx="4"/>
+    <rect x="95" y="178" width="577" height="22" rx="4"/>
+    <rect x="95" y="204" width="577" height="22" rx="4"/>
+    <rect x="95" y="230" width="577" height="22" rx="4"/>
+  </g>
+
+  <g fill="#ff5a36" opacity="0.18">
+    <rect x="299" y="74" width="33" height="22" rx="4"/>
+    <rect x="299" y="100" width="271" height="22" rx="4"/>
+    <rect x="299" y="126" width="271" height="22" rx="4"/>
+    <rect x="299" y="152" width="67" height="22" rx="4"/>
+    <rect x="571" y="152" width="33" height="22" rx="4"/>
+    <rect x="299" y="178" width="33" height="22" rx="4"/>
+  </g>
+
+  <g fill="#ff5a36">
+    <circle cx="553.5" cy="85" r="5"/>
+    <circle cx="621.5" cy="85" r="5"/>
+    <circle cx="655.5" cy="85" r="5"/>
+    <circle cx="145.5" cy="111" r="5"/>
+    <circle cx="179.5" cy="111" r="5"/>
+    <circle cx="553.5" cy="111" r="6.5"/>
+    <circle cx="179.5" cy="137" r="5"/>
+    <circle cx="213.5" cy="137" r="5"/>
+    <circle cx="519.5" cy="137" r="6.5"/>
+    <circle cx="179.5" cy="163" r="5"/>
+    <circle cx="213.5" cy="163" r="5"/>
+    <circle cx="247.5" cy="163" r="5"/>
+    <circle cx="111.5" cy="189" r="5"/>
+    <circle cx="145.5" cy="189" r="5"/>
+    <circle cx="179.5" cy="189" r="5"/>
+    <circle cx="111.5" cy="215" r="5"/>
+    <circle cx="621.5" cy="215" r="5"/>
+    <circle cx="655.5" cy="215" r="5"/>
+    <circle cx="179.5" cy="241" r="5"/>
+    <circle cx="213.5" cy="241" r="5"/>
+    <circle cx="247.5" cy="241" r="5"/>
+  </g>
+
+  <text x="0" y="304" font-size="12" fill="#847a70">The only common ground: Tuesday 7pm and Wednesday 6pm.</text>
+  </g>
+</svg>

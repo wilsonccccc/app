@@ -1,0 +1,17 @@
+# Ingress only terminates TLS and routes by hostname; app and landing serve
+# their own files. Caddy replaces client-supplied X-Forwarded-* headers, which
+# is what lets the app trust them (TRUSTED_PROXIES in docker-compose.yml).
+(upstream) {
+	encode zstd gzip
+	log
+}
+
+{$SITE_ADDRESS::80} {
+	import upstream
+	reverse_proxy app:8080
+}
+
+{$LANDING_ADDRESS::8081} {
+	import upstream
+	reverse_proxy landing:3000
+}

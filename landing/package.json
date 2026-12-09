@@ -1,0 +1,47 @@
+{
+  "name": "landing",
+  "version": "1.20.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "prebuild": "node ../scripts/api-spec.mjs --ensure",
+    "build": "react-router build && pnpm og",
+    "og": "node scripts/generate-og-images.mjs",
+    "predev": "node ../scripts/api-spec.mjs --ensure",
+    "dev": "NODE_USE_SYSTEM_CA=1 react-router dev",
+    "start": "react-router-serve ./build/server/index.js",
+    "pretypecheck": "node ../scripts/api-spec.mjs --ensure",
+    "typecheck": "react-router typegen && tsc"
+  },
+  "dependencies": {
+    "@react-router/node": "^8.4.0",
+    "@react-router/serve": "^8.4.0",
+    "@scalar/server-side-rendering": "0.1.60",
+    "@zilfu/telemetry": "workspace:*",
+    "@zilfu/ui": "workspace:*",
+    "gray-matter": "^4.0.3",
+    "isbot": "^5.1.36",
+    "lucide-react": "^0.577.0",
+    "markdown-it": "^15.0.3",
+    "markdown-it-anchor": "^10.0.0",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-icons": "^5.7.0",
+    "react-router": "^8.4.0",
+    "sitemap": "^9.0.1"
+  },
+  "devDependencies": {
+    "@react-router/dev": "^8.4.0",
+    "@resvg/resvg-js": "2.6.2",
+    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/vite": "^4.2.2",
+    "@types/node": "^22",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "satori": "0.29.0",
+    "tailwindcss": "^4.2.2",
+    "typescript": "^5.9.3",
+    "vite": "^8.0.3"
+  }
+}

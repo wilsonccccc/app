@@ -1,0 +1,43 @@
+{
+  "name": "@zilfu/cli",
+  "version": "1.20.0",
+  "description": "Official command-line interface for the Zilfu API",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zilfu/app.git",
+    "directory": "packages/cli"
+  },
+  "bin": {
+    "zilfu": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "node --import tsx src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "pnpm -w lint && pnpm typecheck && pnpm build"
+  },
+  "dependencies": {
+    "@zilfu/sdk": "^1.20.0",
+    "citty": "^0.2.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "tsup": "^8.5.0",
+    "tsx": "^4.22.3",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@10.30.0"
+}

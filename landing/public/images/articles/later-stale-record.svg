@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 336" width="680" height="336" role="img" aria-labelledby="ls-title ls-desc" font-family="'Bricolage Grotesque', 'Outfit', system-ui, sans-serif">
+  <title id="ls-title">Three things Later's pages settle, and a record that has not caught up</title>
+  <desc id="ls-desc">Three rows comparing what Later's own pages say now against what is still written elsewhere. On the free plan, Later's pricing page offers only a fourteen-day trial with no zero-cost tier, while the page-one list from OneUp Today still describes Later's free plan as workable but capped. On X, Later stopped supporting it in August 2025, yet Later's own pricing page still lists Twitter among the networks it auto-publishes to, in its Spanish-language FAQ. On YouTube, Later names it in every social set and lists YouTube Shorts among the post types it schedules, yet the page-one list from PostEverywhere tells readers Later never added YouTube.</desc>
+
+  <text x="0" y="20" font-size="16" font-weight="600" fill="#1a1714">Three things Later's pages settle, and a record that has not caught up</text>
+  <text x="0" y="40" font-size="13" fill="#847a70">What the product does now against what is still written down.</text>
+
+  <g transform="translate(0,24)">
+    <g font-size="11" font-weight="600" fill="#847a70">
+      <text x="0" y="48">WHAT LATER DOES NOW</text>
+      <text x="340" y="48">WHAT IS STILL WRITTEN</text>
+    </g>
+
+    <rect x="0" y="60" width="312" height="62" rx="8" fill="none" stroke="rgba(26,23,20,0.18)"/>
+    <text x="14" y="82" font-size="13" font-weight="600" fill="#1a1714">No free plan</text>
+    <text x="14" y="104" font-size="12" fill="#847a70">Its pricing page offers a 14-day trial only</text>
+
+    <rect x="340" y="60" width="288" height="62" rx="8" fill="#ff5a36" opacity="0.09"/>
+    <rect x="340" y="60" width="288" height="62" rx="8" fill="none" stroke="#ff5a36" stroke-width="1.2"/>
+    <text x="354" y="82" font-size="12.5" fill="#1a1714">OneUp Today: Later's free plan is</text>
+    <text x="354" y="102" font-size="12.5" fill="#1a1714">"workable but capped"</text>
+
+    <rect x="0" y="134" width="312" height="62" rx="8" fill="none" stroke="rgba(26,23,20,0.18)"/>
+    <text x="14" y="156" font-size="13" font-weight="600" fill="#1a1714">No X since August 2025</text>
+    <text x="14" y="178" font-size="12" fill="#847a70">Support ended, no new X accounts</text>
+
+    <rect x="340" y="134" width="288" height="62" rx="8" fill="#ff5a36" opacity="0.09"/>
+    <rect x="340" y="134" width="288" height="62" rx="8" fill="none" stroke="#ff5a36" stroke-width="1.2"/>
+    <text x="354" y="156" font-size="12.5" fill="#1a1714">Later's own pricing page still lists</text>
+    <text x="354" y="176" font-size="12.5" fill="#1a1714">"Twitter", in its Spanish FAQ</text>
+
+    <rect x="0" y="208" width="312" height="62" rx="8" fill="none" stroke="rgba(26,23,20,0.18)"/>
+    <text x="14" y="230" font-size="13" font-weight="600" fill="#1a1714">YouTube on every tier</text>
+    <text x="14" y="252" font-size="12" fill="#847a70">Named in the set, Shorts are schedulable</text>
+
+    <rect x="340" y="208" width="288" height="62" rx="8" fill="#ff5a36" opacity="0.09"/>
+    <rect x="340" y="208" width="288" height="62" rx="8" fill="none" stroke="#ff5a36" stroke-width="1.2"/>
+    <text x="354" y="230" font-size="12.5" fill="#1a1714">PostEverywhere: Later "never</text>
+    <text x="354" y="250" font-size="12.5" fill="#1a1714">added YouTube"</text>
+
+    <g stroke="rgba(26,23,20,0.3)" stroke-width="1.4">
+      <line x1="318" y1="91" x2="334" y2="91"/><line x1="318" y1="165" x2="334" y2="165"/><line x1="318" y1="239" x2="334" y2="239"/>
+    </g>
+
+    <text x="0" y="296" font-size="12" fill="#847a70">Checked against Later's own pages and the ten page-one lists, 1 August 2026. Right-hand cells are quoted.</text>
+  </g>
+</svg>

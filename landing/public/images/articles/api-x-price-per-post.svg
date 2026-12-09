@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 308" width="680" height="308" role="img" aria-labelledby="xp-title xp-desc" font-family="'Bricolage Grotesque', 'Outfit', system-ui, sans-serif">
+  <title id="xp-title">A link multiplies the cost of an X API post by more than thirteen</title>
+  <desc id="xp-desc">A bar chart of X's published write costs. Creating a plain post costs fifteen thousandths of a dollar per request. Creating the same post with a URL in it costs twenty cents per request, more than thirteen times as much. Below, the annual cost of posting once a day for a year: five dollars and forty-seven cents without links, seventy-three dollars with them.</desc>
+
+  <text x="0" y="20" font-size="16" font-weight="600" fill="#1a1714">A link costs 13 times more to post through the X API.</text>
+  <text x="0" y="40" font-size="13" fill="#847a70">X moved to pay-per-usage credits. Writes are billed per request.</text>
+
+  <g transform="translate(0,26)">
+    <text x="0" y="90" font-size="12.5" font-weight="600" fill="#1a1714">Post: Create</text>
+    <text x="0" y="106" font-size="11.5" fill="#847a70">a plain post</text>
+    <rect x="210" y="80" width="24.8" height="24" rx="4" fill="#1a1714" opacity="0.32"/>
+    <text x="242.8" y="97" font-size="13" font-weight="700" fill="#1a1714">$0.015</text>
+    <text x="0" y="142" font-size="12.5" font-weight="600" fill="#1a1714">Post: Create (with URL)</text>
+    <text x="0" y="158" font-size="11.5" fill="#847a70">the same post carrying a link</text>
+    <rect x="210" y="132" width="330.0" height="24" rx="4" fill="#ff5a36" opacity="0.85"/>
+    <text x="548.0" y="149" font-size="13" font-weight="700" fill="#ff5a36">$0.200</text>
+    <line x1="0" y1="180" x2="614" y2="180" stroke="rgba(26,23,20,0.14)"/>
+    <text x="0" y="206" font-size="12.5" font-weight="600" fill="#1a1714">One post a day for a year</text>
+    <text x="0" y="224" font-size="11.5" fill="#847a70">365 write requests, at X’s published per-request rates</text>
+    <text x="330" y="212" font-size="20" font-weight="700" fill="#847a70" text-anchor="end">$5.47</text>
+    <text x="342" y="212" font-size="11.5" fill="#847a70">plain</text>
+    <text x="530" y="212" font-size="20" font-weight="700" fill="#ff5a36" text-anchor="end">$73.00</text>
+    <text x="542" y="212" font-size="11.5" fill="#847a70">with links</text>
+    <text x="0" y="276" font-size="12" fill="#847a70">X credit rates, 1 August 2026. Reads are billed separately at $0.005 per post returned.</text>
+  </g>
+</svg>

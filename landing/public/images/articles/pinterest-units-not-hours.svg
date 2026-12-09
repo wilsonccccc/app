@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 322" width="680" height="322" role="img" aria-labelledby="pu-title pu-desc" font-family="'Bricolage Grotesque', 'Outfit', system-ui, sans-serif">
+  <title id="pu-title">Pinterest answers in cadence and season, never in a clock time</title>
+  <desc id="pu-desc">Six rows pairing a question with what Pinterest's own documentation answers. Posting cadence: create original content weekly. Seasonal lead time: plan the content calendar 45 to 60 days in advance. Native scheduling limit: up to 30 days ahead and 10 Pins queued. How long a Pin keeps earning: hours, days, months, or even years, with no set engagement window. Best hour of the day: no Pinterest-authored statement found. Best day of the week: no Pinterest-authored statement found. The last two rows are empty.</desc>
+
+  <text x="0" y="20" font-size="16" font-weight="600" fill="#1a1714">Pinterest answers in cadence, never in a clock time</text>
+  <text x="0" y="40" font-size="13" fill="#847a70">Every timing figure Pinterest publishes, as guidance or as a limit, and the two it never gives.</text>
+
+  <g transform="translate(0,14)">
+  <line x1="0" y1="62" x2="640" y2="62" stroke="rgba(26,23,20,0.08)" stroke-width="1"/>
+  <g font-size="11" fill="#847a70">
+    <text x="0" y="56">What you want to know</text>
+    <text x="286" y="56">What Pinterest actually publishes</text>
+  </g>
+
+  <g font-size="12.5" fill="#4a413a">
+    <text x="0" y="88">How often to post</text>
+    <text x="0" y="124">How far ahead to plan a season</text>
+    <text x="0" y="160">How far ahead you can schedule</text>
+    <text x="0" y="196">How long a Pin keeps earning</text>
+    <text x="0" y="240">The best hour of the day</text>
+    <text x="0" y="276">The best day of the week</text>
+  </g>
+
+  <g>
+    <rect x="286" y="72" width="200" height="22" rx="4" fill="#ff5a36" opacity="0.75"/>
+    <rect x="286" y="108" width="200" height="22" rx="4" fill="#ff5a36" opacity="0.75"/>
+    <rect x="286" y="144" width="200" height="22" rx="4" fill="#ff5a36" opacity="0.75"/>
+    <rect x="286" y="180" width="200" height="22" rx="4" fill="#ff5a36" opacity="0.75"/>
+    <rect x="286" y="224" width="200" height="22" rx="4" fill="none" stroke="rgba(26,23,20,0.16)" stroke-width="1" stroke-dasharray="4 4"/>
+    <rect x="286" y="260" width="200" height="22" rx="4" fill="none" stroke="rgba(26,23,20,0.16)" stroke-width="1" stroke-dasharray="4 4"/>
+  </g>
+
+  <g font-size="12" fill="#1a1714">
+    <text x="496" y="88">"weekly"</text>
+    <text x="496" y="124">45 to 60 days ahead</text>
+    <text x="496" y="160">30 days, 10 Pins queued</text>
+    <text x="496" y="196">"hours, days, months, or even years"</text>
+  </g>
+  <g font-size="12" fill="#847a70">
+    <text x="496" y="240">nothing</text>
+    <text x="496" y="276">nothing</text>
+  </g>
+
+  <line x1="0" y1="212" x2="640" y2="212" stroke="rgba(26,23,20,0.08)" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <text x="0" y="302" font-size="12" fill="#847a70">Pinterest's own list of what affects a Pin's distribution names language, location, season, holidays, formats and trends. Not the hour.</text>
+  </g>
+</svg>

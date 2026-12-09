@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" width="680" height="340" role="img" aria-labelledby="ts-title ts-desc" font-family="'Bricolage Grotesque', 'Outfit', system-ui, sans-serif">
+  <title id="ts-title">The two different Eastern Time schedules SocialPilot publishes on the same page</title>
+  <desc id="ts-desc">Two columns of posting times for each day of the week, both taken from the same SocialPilot page and both explicitly labelled Eastern Time. Monday reads 8am to 11am in one and 11am to 12pm in the other. Tuesday 8am and 10am against 9am and 2pm. Wednesday 9am and 3pm against 9am and 2pm. Thursday 8am and 3pm against 7am and 3pm. Friday 7am and 10am against 10am and 2pm. Saturday 8am and 8pm against 8am and 7pm. Sunday 8am to 3pm against 9am to 5pm. No day matches.</desc>
+
+  <text x="0" y="20" font-size="16" font-weight="600" fill="#1a1714">One page, two Eastern Time schedules</text>
+  <text x="0" y="40" font-size="13" fill="#6b6259">Both lists are labelled EST. They disagree on every day.</text>
+
+  <g transform="translate(0,14)">
+  <g font-size="12" fill="#6b6259">
+    <text x="150" y="72">Its main list</text>
+    <text x="380" y="72">Its "USA" list</text>
+  </g>
+  <line x1="0" y1="82" x2="600" y2="82" stroke="rgba(26,23,20,0.08)" stroke-width="1"/>
+  <line x1="360" y1="82" x2="360" y2="288" stroke="rgba(26,23,20,0.08)" stroke-width="1"/>
+
+  <g font-size="13" fill="#4a413a">
+    <text x="0" y="106">Monday</text>
+    <text x="0" y="134">Tuesday</text>
+    <text x="0" y="162">Wednesday</text>
+    <text x="0" y="190">Thursday</text>
+    <text x="0" y="218">Friday</text>
+    <text x="0" y="246">Saturday</text>
+    <text x="0" y="274">Sunday</text>
+  </g>
+
+  <g font-size="13" fill="#1a1714">
+    <text x="150" y="106">8am to 11am</text>
+    <text x="150" y="134">8am and 10am</text>
+    <text x="150" y="162">9am and 3pm</text>
+    <text x="150" y="190">8am and 3pm</text>
+    <text x="150" y="218">7am and 10am</text>
+    <text x="150" y="246">8am and 8pm</text>
+    <text x="150" y="274">8am to 3pm</text>
+  </g>
+
+  <g font-size="13" fill="#ff5a36">
+    <text x="380" y="106">11am to 12pm</text>
+    <text x="380" y="134">9am and 2pm</text>
+    <text x="380" y="162">9am and 2pm</text>
+    <text x="380" y="190">7am and 3pm</text>
+    <text x="380" y="218">10am and 2pm</text>
+    <text x="380" y="246">8am and 7pm</text>
+    <text x="380" y="274">9am to 5pm</text>
+  </g>
+
+  <text x="0" y="320" font-size="12" fill="#6b6259">Seven days, seven mismatches, one stated time zone.</text>
+  </g>
+</svg>

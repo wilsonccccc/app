@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" width="680" height="330" role="img" aria-labelledby="tw-title tw-desc" font-family="'Bricolage Grotesque', 'Outfit', system-ui, sans-serif">
+  <title id="tw-title">All twenty-one of Buffer's Threads slots fall between 6am and 1pm</title>
+  <desc id="tw-desc">Seven day rows on a 5am to 11pm axis showing Buffer's three recommended hours per day for Threads. A shaded band marks the 6am to 11am window Buffer calls optimal. Every one of the twenty-one slots falls between 6am and 1pm inclusive, and no afternoon or evening hour ranked in any day's top three. Three slots sit outside the shaded band and are outlined: Monday at noon, Monday at 1pm and Wednesday at noon. Monday and Wednesday are the two days whose top slot falls outside the stated window.</desc>
+
+  <text x="0" y="20" font-size="16" font-weight="600" fill="#1a1714">Buffer's Threads week never reaches the afternoon</text>
+  <text x="0" y="40" font-size="13" fill="#847a70">All 21 recommended slots, against the 6am&#8211;11am window Buffer calls optimal.</text>
+
+  <g transform="translate(0,14)">
+  <rect x="177.2" y="80" width="136.1" height="202" rx="6" fill="#ff5a36" opacity="0.09"/>
+  <text x="245.3" y="310" font-size="11" fill="#847a70" text-anchor="middle">Buffer's stated window</text>
+
+  <g font-size="11" fill="#847a70" text-anchor="middle">
+    <text x="150.0" y="64">5am</text>
+    <text x="231.7" y="64">8am</text>
+    <text x="313.3" y="64">11am</text>
+    <text x="395.0" y="64">2pm</text>
+    <text x="476.7" y="64">5pm</text>
+    <text x="558.3" y="64">8pm</text>
+    <text x="640.0" y="64">11pm</text>
+  </g>
+  <line x1="150" y1="74" x2="640" y2="74" stroke="rgba(26,23,20,0.08)" stroke-width="1"/>
+
+  <g font-size="13" fill="#4a413a">
+    <text x="0" y="98">Monday</text>
+    <text x="0" y="127">Tuesday</text>
+    <text x="0" y="156">Wednesday</text>
+    <text x="0" y="185">Thursday</text>
+    <text x="0" y="214">Friday</text>
+    <text x="0" y="243">Saturday</text>
+    <text x="0" y="272">Sunday</text>
+  </g>
+
+    <circle cx="340.6" cy="94" r="7" fill="#ff5a36" opacity="1" stroke="#1a1714" stroke-width="1.5"/>
+    <circle cx="258.9" cy="94" r="5" fill="#ff5a36" opacity="0.45"/>
+    <circle cx="367.8" cy="94" r="5" fill="#ff5a36" opacity="1" stroke="#1a1714" stroke-width="1.5"/>
+    <circle cx="286.1" cy="123" r="7" fill="#ff5a36" opacity="0.85"/>
+    <circle cx="258.9" cy="123" r="5" fill="#ff5a36" opacity="0.45"/>
+    <circle cx="313.3" cy="123" r="5" fill="#ff5a36" opacity="0.45"/>
+    <circle cx="340.6" cy="152" r="7" fill="#ff5a36" opacity="1" stroke="#1a1714" stroke-width="1.5"/>
+    <circle cx="258.9" cy="152" r="5" fill="#ff5a36" opacity="0.45"/>
+    <circle cx="286.1" cy="152" r="5" fill="#ff5a36" opacity="0.45"/>
+    <circle cx="258.9" cy="181" r="7" fill="#ff5a36" opacity="0.85"/>
+    <circle cx="286.1" cy="181" r="5" fill="#ff5a36" opacity="0.45"/>
+    <circle cx="313.3" cy="181" r="5" fill="#ff5a36" opacity="0.45"/>
+    <circle cx="286.1" cy="210" r="7" fill="#ff5a36" opacity="0.85"/>
+    <circle cx="258.9" cy="210" r="5" fill="#ff5a36" opacity="0.45"/>
+    <circle cx="313.3" cy="210" r="5" fill="#ff5a36" opacity="0.45"/>
+    <circle cx="286.1" cy="239" r="7" fill="#ff5a36" opacity="0.85"/>
+    <circle cx="313.3" cy="239" r="5" fill="#ff5a36" opacity="0.45"/>
+    <circle cx="231.7" cy="239" r="5" fill="#ff5a36" opacity="0.45"/>
+    <circle cx="313.3" cy="268" r="7" fill="#ff5a36" opacity="0.85"/>
+    <circle cx="177.2" cy="268" r="5" fill="#ff5a36" opacity="0.45"/>
+    <circle cx="204.4" cy="268" r="5" fill="#ff5a36" opacity="0.45"/>
+
+  <text x="0" y="304" font-size="12" fill="#847a70">Nothing after 1pm ranked in any day&#8217;s top three, so the table shows no evening numbers for a reader to weigh.</text>
+  </g>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" width="680" height="310" role="img" aria-labelledby="pq-title pq-desc" font-family="'Bricolage Grotesque', 'Outfit', system-ui, sans-serif">
+  <title id="pq-title">Where five sources put the best time to post on Pinterest, on one clock</title>
+  <desc id="pq-desc">A single 6am to 11pm axis with five rows. Sprout Social occupies a band from 10am to 1pm. Hootsuite marks a single point at 12pm. CoSchedule marks a single point at 8pm. Later occupies a band from 8pm to 11pm. Tailwind spans the whole axis, labelled no best time found. Sprout's band and Later's band are the same width and do not overlap at any hour.</desc>
+
+  <text x="0" y="20" font-size="16" font-weight="600" fill="#1a1714">One question, four answers, ten hours apart</text>
+  <text x="0" y="40" font-size="13" fill="#847a70">Four headline answers on a single clock, and one source that says there is no answer.</text>
+
+  <g transform="translate(0,14)">
+  <g font-size="11" fill="#847a70" text-anchor="middle">
+    <text x="170" y="64">6am</text>
+    <text x="281" y="64">10am</text>
+    <text x="336" y="64">12pm</text>
+    <text x="446" y="64">4pm</text>
+    <text x="557" y="64">8pm</text>
+    <text x="640" y="64">11pm</text>
+  </g>
+  <line x1="170" y1="74" x2="640" y2="74" stroke="rgba(26,23,20,0.08)" stroke-width="1"/>
+
+  <g font-size="13" fill="#4a413a">
+    <text x="0" y="94">Sprout Social</text>
+    <text x="0" y="130">Hootsuite</text>
+    <text x="0" y="166">CoSchedule</text>
+    <text x="0" y="202">Later</text>
+    <text x="0" y="238">Tailwind</text>
+  </g>
+
+  <g font-size="10.5" fill="#847a70">
+    <text x="0" y="107">2B engagements</text>
+    <text x="0" y="143">1M+ posts</text>
+    <text x="0" y="179">sample not stated</text>
+    <text x="0" y="215">sample not stated</text>
+    <text x="0" y="251">1.2M Pins</text>
+  </g>
+
+  <rect x="281" y="82" width="83" height="16" rx="4" fill="#ff5a36" opacity="0.75"/>
+  <circle cx="336" cy="126" r="7" fill="#ff5a36"/>
+  <circle cx="557" cy="162" r="7" fill="#ff5a36"/>
+  <rect x="557" y="194" width="83" height="16" rx="4" fill="#ff5a36" opacity="0.75"/>
+  <rect x="170" y="230" width="470" height="16" rx="4" fill="#847a70" opacity="0.16"/>
+
+  <g font-size="11.5" fill="#1a1714">
+    <text x="372" y="94">10am to 1pm</text>
+    <text x="348" y="130">12pm</text>
+    <text x="569" y="166">8pm</text>
+    <text x="549" y="206" text-anchor="end">8pm to 11pm</text>
+    <text x="405" y="242" text-anchor="middle" fill="#847a70">no best time found</text>
+  </g>
+
+  <text x="0" y="290" font-size="12" fill="#847a70">The two banded answers are the same width and share no hour. Tailwind measured the question itself.</text>
+  </g>
+</svg>

@@ -1,0 +1,168 @@
+name: App CI
+
+on:
+  workflow_call:
+  pull_request:
+    branches: [main]
+    paths:
+      - "app/**"
+      - "landing/**"
+      - "packages/telemetry/**"
+      - "packages/ui/**"
+      - "docker/**"
+      - "docker-compose.yml"
+      - "package.json"
+      - "pnpm-workspace.yaml"
+      - "pnpm-lock.yaml"
+      - ".oxfmtrc.json"
+      - ".oxlintrc.json"
+      - ".github/workflows/app-ci.yml"
+      - ".github/actions/export-api-spec/**"
+      - "scripts/api-spec.mjs"
+      - ".github/workflows/publish-images.yml"
+
+defaults:
+  run:
+    working-directory: app
+
+jobs:
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          extensions: mbstring, xml, dom, curl, sqlite3, pdo_sqlite
+          coverage: none
+
+      - run: composer install --no-progress --prefer-dist
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.30.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm run build
+
+      - run: cp .env.example .env && php artisan key:generate
+
+      # The MCP connector's Passport tests load the OAuth signing key, and
+      # storage/oauth-*.key is gitignored while PASSPORT_PRIVATE_KEY is blank in
+      # .env.example — so without this the runner has no key at all and every
+      # test touching that path dies on "Invalid key supplied".
+      - run: php artisan passport:keys --force
+
+      - name: Export the API contract for documentation tests
+        working-directory: .
+        env:
+          APP_URL: http://localhost
+        run: pnpm spec:export
+
+      - run: php artisan test --compact
+
+  pint:
+    name: Pint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          coverage: none
+
+      - run: composer install --no-progress --prefer-dist
+
+      - run: vendor/bin/pint --test
+
+  format:
+    name: Format
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.30.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm -w format:check
+
+  js:
+    name: JS
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.30.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm -w lint
+
+      - run: pnpm typecheck
+
+      - run: pnpm test
+
+      - run: pnpm --filter @zilfu/telemetry typecheck
+
+      - run: pnpm --filter @zilfu/telemetry test
+
+      - uses: ./.github/actions/export-api-spec
+        with:
+          app-url: https://app.zilfu.app
+
+      - run: pnpm --dir ../landing typecheck
+        env:
+          API_SPEC_PREGENERATED: "1"
+          VITE_APP_URL: https://app.zilfu.app
+
+      - run: pnpm --dir ../landing build
+        env:
+          API_SPEC_PREGENERATED: "1"
+          VITE_APP_URL: https://app.zilfu.app
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.30.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm run build

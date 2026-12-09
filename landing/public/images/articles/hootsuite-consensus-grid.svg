@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" width="680" height="340" role="img" aria-labelledby="hc-title hc-desc" font-family="'Bricolage Grotesque', 'Outfit', system-ui, sans-serif">
+  <title id="hc-title">Buffer is named by all eight Hootsuite-alternatives lists, the only unanimous pick in the category</title>
+  <desc id="hc-desc">A grid of the six most-named tools against the eight page-one Hootsuite-alternatives lists. Buffer is named by all eight, including by six competitors that rank themselves first and by Zapier, the one publisher with no scheduler to sell. Sprout Social and Agorapulse are named by seven of the eight. Sendible by five. Statusbrew, Later, Planable and eClincher by four each. On the Buffer and Metricool searches analysed separately, no tool appeared on every list.</desc>
+
+  <text x="0" y="20" font-size="16" font-weight="600" fill="#1a1714">One name survives every list, including its rivals' lists</text>
+  <text x="0" y="40" font-size="13" fill="#847a70">Which of the eight page-one lists name each tool.</text>
+
+  <g transform="translate(0,24)">
+    <g font-size="10" fill="#847a70">
+      <text x="196" y="46" text-anchor="middle">Plan</text>
+      <text x="248" y="46" text-anchor="middle">Buff</text>
+      <text x="300" y="46" text-anchor="middle">Next</text>
+      <text x="352" y="46" text-anchor="middle">Sync</text>
+      <text x="404" y="46" text-anchor="middle">Sprt</text>
+      <text x="456" y="46" text-anchor="middle">Post</text>
+      <text x="508" y="46" text-anchor="middle">Stat</text>
+      <text x="566" y="46" text-anchor="middle" font-weight="600" fill="#1a1714">Zapier</text>
+    </g>
+    <line x1="536" y1="36" x2="536" y2="240" stroke="rgba(26,23,20,0.28)" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="566" y="32" font-size="9.5" fill="#847a70" text-anchor="middle">no product</text>
+
+    <g font-size="12.5" fill="#1a1714">
+      <text x="164" y="70" text-anchor="end" font-weight="600">Buffer</text>
+      <text x="164" y="102" text-anchor="end">Sprout Social</text>
+      <text x="164" y="134" text-anchor="end">Agorapulse</text>
+      <text x="164" y="166" text-anchor="end">Sendible</text>
+      <text x="164" y="198" text-anchor="end">Statusbrew</text>
+      <text x="164" y="230" text-anchor="end">Later</text>
+    </g>
+
+    <g>
+      <rect x="172" y="56" width="392" height="20" rx="5" fill="#ff5a36" opacity="0.14"/>
+      <g fill="#ff5a36" opacity="0.8">
+        <rect x="176" y="56" width="40" height="20" rx="5"/>
+        <rect x="228" y="56" width="40" height="20" rx="5"/>
+        <rect x="280" y="56" width="40" height="20" rx="5"/>
+        <rect x="332" y="56" width="40" height="20" rx="5"/>
+        <rect x="384" y="56" width="40" height="20" rx="5"/>
+        <rect x="436" y="56" width="40" height="20" rx="5"/>
+        <rect x="488" y="56" width="40" height="20" rx="5"/>
+        <rect x="546" y="56" width="40" height="20" rx="5"/>
+      </g>
+      <g fill="#ff5a36" opacity="0.6">
+        <rect x="176" y="88" width="40" height="20" rx="5"/>
+        <rect x="228" y="88" width="40" height="20" rx="5"/>
+        <rect x="280" y="88" width="40" height="20" rx="5"/>
+        <rect x="332" y="88" width="40" height="20" rx="5"/>
+        <rect x="384" y="88" width="40" height="20" rx="5"/>
+        <rect x="436" y="88" width="40" height="20" rx="5"/>
+        <rect x="488" y="88" width="40" height="20" rx="5"/>
+        <rect x="176" y="120" width="40" height="20" rx="5"/>
+        <rect x="228" y="120" width="40" height="20" rx="5"/>
+        <rect x="280" y="120" width="40" height="20" rx="5"/>
+        <rect x="332" y="120" width="40" height="20" rx="5"/>
+        <rect x="384" y="120" width="40" height="20" rx="5"/>
+        <rect x="436" y="120" width="40" height="20" rx="5"/>
+        <rect x="488" y="120" width="40" height="20" rx="5"/>
+        <rect x="228" y="152" width="40" height="20" rx="5"/>
+        <rect x="280" y="152" width="40" height="20" rx="5"/>
+        <rect x="384" y="152" width="40" height="20" rx="5"/>
+        <rect x="436" y="152" width="40" height="20" rx="5"/>
+        <rect x="488" y="152" width="40" height="20" rx="5"/>
+        <rect x="176" y="184" width="40" height="20" rx="5"/>
+        <rect x="384" y="184" width="40" height="20" rx="5"/>
+        <rect x="436" y="184" width="40" height="20" rx="5"/>
+        <rect x="488" y="184" width="40" height="20" rx="5"/>
+        <rect x="176" y="216" width="40" height="20" rx="5"/>
+        <rect x="228" y="216" width="40" height="20" rx="5"/>
+        <rect x="384" y="216" width="40" height="20" rx="5"/>
+        <rect x="546" y="216" width="40" height="20" rx="5"/>
+      </g>
+      <g fill="none" stroke="rgba(26,23,20,0.12)">
+        <rect x="546" y="88" width="40" height="20" rx="5"/>
+        <rect x="546" y="120" width="40" height="20" rx="5"/>
+        <rect x="176" y="152" width="40" height="20" rx="5"/>
+        <rect x="332" y="152" width="40" height="20" rx="5"/>
+        <rect x="546" y="152" width="40" height="20" rx="5"/>
+        <rect x="228" y="184" width="40" height="20" rx="5"/>
+        <rect x="280" y="184" width="40" height="20" rx="5"/>
+        <rect x="332" y="184" width="40" height="20" rx="5"/>
+        <rect x="546" y="184" width="40" height="20" rx="5"/>
+        <rect x="280" y="216" width="40" height="20" rx="5"/>
+        <rect x="332" y="216" width="40" height="20" rx="5"/>
+        <rect x="436" y="216" width="40" height="20" rx="5"/>
+        <rect x="488" y="216" width="40" height="20" rx="5"/>
+      </g>
+    </g>
+
+    <g font-size="11.5" fill="#847a70">
+      <text x="600" y="70" font-weight="600" fill="#1a1714">8/8</text>
+      <text x="600" y="102">7/8</text>
+      <text x="600" y="134">7/8</text>
+      <text x="600" y="166">5/8</text>
+      <text x="600" y="198">4/8</text>
+      <text x="600" y="230">4/8</text>
+    </g>
+
+    <line x1="0" y1="252" x2="628" y2="252" stroke="rgba(26,23,20,0.14)" stroke-width="1"/>
+    <text x="0" y="278" font-size="12" fill="#847a70">Seven of the eight lists rank their own publisher first. Buffer is still on all eight, including Zapier's, which sells no scheduler.</text>
+    <text x="0" y="300" font-size="12" fill="#847a70">On the Buffer and Metricool searches, no tool cleared eight of ten or five of seven. This is the category's only unanimous name.</text>
+  </g>
+</svg>

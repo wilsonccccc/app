@@ -1,0 +1,4 @@
+# Copy to config.toml in this directory for local Codex use from app/.
+[mcp_servers.laravel-boost]
+command = "php"
+args = ["artisan", "boost:mcp"]

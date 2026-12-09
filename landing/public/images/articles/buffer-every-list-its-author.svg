@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 396" width="680" height="396" role="img" aria-labelledby="bl-title bl-desc" font-family="'Bricolage Grotesque', 'Outfit', system-ui, sans-serif">
+  <title id="bl-title">Nine of the ten Buffer-alternatives lists on page one are published by a scheduler, and every one of those nine ranks itself first</title>
+  <desc id="bl-desc">Ten ranked "best Buffer alternatives" listicles fetched from Google on 1 August 2026, each shown with the tool it places at number one. Planable ranks Planable. Blotato ranks Blotato. Postoria ranks Postoria. Apaya ranks Apaya. Distribution.ai ranks Distribution.ai. OneUp Today ranks OneUp Today. Zernio ranks Zernio. Post Planner ranks Post Planner. Social Champ ranks Social Champ. All nine of those publishers sell a scheduler. The tenth, Use Apify, is published by a web scraping company with no scheduler to sell, and it is the only list that ranks a third party first: Hootsuite.</desc>
+
+  <text x="0" y="20" font-size="16" font-weight="600" fill="#1a1714">Every list that has a horse in the race backs its own horse</text>
+  <text x="0" y="40" font-size="13" fill="#847a70">Page-one "best Buffer alternatives" listicles and the tool each ranks first.</text>
+
+  <g transform="translate(0,22)">
+    <text x="0" y="52" font-size="11" font-weight="600" fill="#847a70">PUBLISHER</text>
+    <text x="300" y="52" font-size="11" font-weight="600" fill="#847a70">RANKS #1</text>
+
+    <g font-size="12.5" fill="#1a1714">
+      <text x="0" y="76">planable.io</text>
+      <text x="0" y="104">blotato.com</text>
+      <text x="0" y="132">postoria.io</text>
+      <text x="0" y="160">apaya.com</text>
+      <text x="0" y="188">distribution.ai</text>
+      <text x="0" y="216">oneup.today</text>
+      <text x="0" y="244">zernio.com</text>
+      <text x="0" y="272">postplanner.com</text>
+      <text x="0" y="300">socialchamp.com</text>
+      <text x="0" y="334">use-apify.com</text>
+    </g>
+
+    <g stroke="rgba(26,23,20,0.14)" stroke-width="1" stroke-dasharray="2 3">
+      <line x1="150" y1="72" x2="292" y2="72"/>
+      <line x1="150" y1="100" x2="292" y2="100"/>
+      <line x1="150" y1="128" x2="292" y2="128"/>
+      <line x1="150" y1="156" x2="292" y2="156"/>
+      <line x1="150" y1="184" x2="292" y2="184"/>
+      <line x1="150" y1="212" x2="292" y2="212"/>
+      <line x1="150" y1="240" x2="292" y2="240"/>
+      <line x1="150" y1="268" x2="292" y2="268"/>
+      <line x1="150" y1="296" x2="292" y2="296"/>
+      <line x1="150" y1="330" x2="292" y2="330"/>
+    </g>
+
+    <g>
+      <rect x="300" y="62" width="132" height="22" rx="5" fill="#ff5a36" opacity="0.75"/>
+      <rect x="300" y="90" width="132" height="22" rx="5" fill="#ff5a36" opacity="0.75"/>
+      <rect x="300" y="118" width="132" height="22" rx="5" fill="#ff5a36" opacity="0.75"/>
+      <rect x="300" y="146" width="132" height="22" rx="5" fill="#ff5a36" opacity="0.75"/>
+      <rect x="300" y="174" width="132" height="22" rx="5" fill="#ff5a36" opacity="0.75"/>
+      <rect x="300" y="202" width="132" height="22" rx="5" fill="#ff5a36" opacity="0.75"/>
+      <rect x="300" y="230" width="132" height="22" rx="5" fill="#ff5a36" opacity="0.75"/>
+      <rect x="300" y="258" width="132" height="22" rx="5" fill="#ff5a36" opacity="0.75"/>
+      <rect x="300" y="286" width="132" height="22" rx="5" fill="#ff5a36" opacity="0.75"/>
+      <rect x="300" y="320" width="132" height="22" rx="5" fill="none" stroke="rgba(26,23,20,0.3)" stroke-width="1"/>
+    </g>
+
+    <g font-size="12.5" fill="#ffffff" font-weight="600">
+      <text x="310" y="77">Planable</text>
+      <text x="310" y="105">Blotato</text>
+      <text x="310" y="133">Postoria</text>
+      <text x="310" y="161">Apaya</text>
+      <text x="310" y="189">Distribution.ai</text>
+      <text x="310" y="217">OneUp Today</text>
+      <text x="310" y="245">Zernio</text>
+      <text x="310" y="273">Post Planner</text>
+      <text x="310" y="301">Social Champ</text>
+    </g>
+    <text x="310" y="335" font-size="12.5" fill="#1a1714" font-weight="600">Hootsuite</text>
+
+    <g font-size="11.5" fill="#847a70">
+      <text x="446" y="77">its own product</text>
+      <text x="446" y="105">its own product</text>
+      <text x="446" y="133">its own product</text>
+      <text x="446" y="161">its own product</text>
+      <text x="446" y="189">its own product</text>
+      <text x="446" y="217">its own product</text>
+      <text x="446" y="245">its own product</text>
+      <text x="446" y="273">its own product</text>
+      <text x="446" y="301">its own product</text>
+    </g>
+    <text x="446" y="335" font-size="11.5" fill="#1a1714">sells no scheduler</text>
+
+    <line x1="0" y1="311" x2="612" y2="311" stroke="rgba(26,23,20,0.18)" stroke-width="1"/>
+
+    <text x="0" y="361" font-size="12" fill="#847a70">Nine publishers sell a scheduler and nine rank their own. The one that sells none is the one that names somebody else.</text>
+  </g>
+</svg>

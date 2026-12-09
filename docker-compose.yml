@@ -1,0 +1,206 @@
+name: zilfu
+
+x-logging: &logging
+  driver: local
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-application: &application
+  image: ${IMAGE_PREFIX:-zilfu}-app:${TAG:-local}
+  build:
+    context: .
+    dockerfile: app/Dockerfile
+    target: runtime
+    args:
+      VITE_APP_NAME: ${VITE_APP_NAME:-Zilfu}
+      SENTRY_ORG: ${SENTRY_ORG:-}
+      SENTRY_PROJECT: ${SENTRY_PROJECT:-}
+      SENTRY_RELEASE: ${TAG:-}
+  restart: unless-stopped
+  init: true
+  logging: *logging
+  env_file:
+    - ${APP_ENV_FILE:-./app/.env.production}
+  environment:
+    APP_ENV: production
+    APP_DEBUG: "false"
+    APP_KEY: ${APP_KEY:?Set APP_KEY in app/.env.production}
+    DB_CONNECTION: pgsql
+    DB_HOST: postgres
+    DB_PORT: "5432"
+    DB_URL: ""
+    QUEUE_CONNECTION: database
+    DB_QUEUE_RETRY_AFTER: "630"
+    SESSION_DRIVER: database
+    CACHE_STORE: database
+    LOG_CHANNEL: ${LOG_CHANNEL:-stderr}
+    # Safe: only ingress reaches app, and Caddy overwrites client X-Forwarded-* headers.
+    TRUSTED_PROXIES: "*"
+    SENTRY_RELEASE: ${TAG:-local}
+  volumes:
+    - app_data:/workspace/app/storage/app
+  depends_on:
+    postgres:
+      condition: service_healthy
+
+services:
+  migrate:
+    <<: *application
+    command: ["php", "artisan", "migrate", "--force", "--no-interaction"]
+    restart: "no"
+    # Runs only through `docker compose run --rm migrate`.
+    profiles: ["deploy"]
+
+  app:
+    <<: *application
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:8080/up"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  ingress:
+    image: caddy:2.11.7-alpine
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+      LANDING_ADDRESS: ${LANDING_ADDRESS:-:8081}
+    ports:
+      - "${HTTP_BIND:-127.0.0.1:8080}:80"
+      - "${HTTPS_BIND:-127.0.0.1:8443}:443"
+      - "${LANDING_PREVIEW_BIND:-127.0.0.1:8081}:8081"
+    volumes:
+      - ./docker/ingress:/etc/caddy:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+      landing:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:2019/config/"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+  landing:
+    image: ${IMAGE_PREFIX:-zilfu}-landing:${TAG:-local}
+    build:
+      context: .
+      dockerfile: landing/Dockerfile
+      args:
+        VITE_APP_URL: ${APP_URL:?Set APP_URL in app/.env.production}
+        VITE_POSTHOG_KEY: ${POSTHOG_KEY:-}
+        VITE_POSTHOG_HOST: ${POSTHOG_HOST:-}
+        VITE_TELEMETRY_COOKIE_DOMAIN: ${TELEMETRY_COOKIE_DOMAIN:-}
+    restart: unless-stopped
+    init: true
+    logging: *logging
+    environment:
+      PRICING_API_URL: http://app:8080/api/pricing
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/favicon.ico').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  worker:
+    <<: *application
+    # Jobs may run for 600 seconds; retry_after and shutdown grace must exceed that.
+    command:
+      [
+        "php",
+        "artisan",
+        "queue:work",
+        "--queue=default",
+        "--sleep=3",
+        "--tries=3",
+        "--timeout=600",
+        "--memory=512",
+        "--max-time=3600",
+        "--no-interaction",
+      ]
+    stop_grace_period: 660s
+    profiles: ["background"]
+
+  publisher:
+    <<: *application
+    command:
+      [
+        "php",
+        "artisan",
+        "queue:work",
+        "--queue=publishing",
+        "--sleep=3",
+        "--tries=3",
+        "--timeout=600",
+        "--memory=512",
+        "--max-time=3600",
+        "--no-interaction",
+      ]
+    stop_grace_period: 660s
+    profiles: ["background"]
+
+  sync:
+    <<: *application
+    command:
+      [
+        "php",
+        "artisan",
+        "queue:work",
+        "--queue=sync",
+        "--sleep=3",
+        "--tries=3",
+        "--timeout=600",
+        "--memory=512",
+        "--max-time=3600",
+        "--no-interaction",
+      ]
+    stop_grace_period: 660s
+    profiles: ["background"]
+
+  scheduler:
+    <<: *application
+    command: ["php", "artisan", "schedule:work", "--no-interaction"]
+    stop_grace_period: 660s
+    # Run exactly one scheduler.
+    profiles: ["background"]
+
+  postgres:
+    # Pin independently from TAG so app releases never upgrade PostgreSQL.
+    image: ${IMAGE_PREFIX:-zilfu}-postgres:${INFRA_TAG:?Set INFRA_TAG to the PostgreSQL image version}
+    build:
+      context: ./docker/postgres
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:?Set DB_DATABASE in app/.env.production}
+      POSTGRES_USER: ${DB_USERNAME:?Set DB_USERNAME in app/.env.production}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in app/.env.production}
+      # pgBackRest connects as the app role, which may not be named postgres.
+      PGBACKREST_PG1_USER: ${DB_USERNAME:?Set DB_USERNAME in app/.env.production}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_data:
+  app_data:
+  caddy_data:
+  caddy_config:

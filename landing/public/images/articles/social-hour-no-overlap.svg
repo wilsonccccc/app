@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" role="img" aria-labelledby="sh-title sh-desc" font-family="'Bricolage Grotesque', 'Outfit', system-ui, sans-serif">
+  <title id="sh-title">The five cross-platform studies plotted on one clock, showing no hour shared by all of them</title>
+  <desc id="sh-desc">Five horizontal bars on a shared 6am to 10pm axis. Sprout Social spans 11am to 6pm, Small Business Expo spans 9am to 3pm, SocialPilot has three separate blocks at 7 to 9am, 1 to 3pm and 7 to 9pm, Hootsuite is a single point at 8am, and CoSchedule is a single point at 7pm. There is no hour that all five include. The widest agreement is 1pm to 3pm, shared by three of the five, marked with a vertical band. Hootsuite's 8am and CoSchedule's 7pm fall outside that band entirely.</desc>
+
+  <text x="0" y="20" font-size="16" font-weight="600" fill="#1a1714">Five studies, one clock, no shared hour</text>
+  <text x="0" y="40" font-size="13" fill="#847a70">Each study's stated overall best window. The intersection of all five is empty.</text>
+
+  <g font-size="11" fill="#847a70" text-anchor="middle">
+    <text x="170" y="70">6am</text>
+    <text x="248" y="70">9am</text>
+    <text x="326" y="70">12pm</text>
+    <text x="404" y="70">3pm</text>
+    <text x="482" y="70">6pm</text>
+    <text x="560" y="70">9pm</text>
+    <text x="612" y="70">11pm</text>
+  </g>
+  <rect x="352" y="78" width="52" height="140" fill="#ff5a36" opacity="0.1" rx="3"/>
+  <text x="378" y="234" font-size="10.5" fill="#847a70" text-anchor="middle">1pm-3pm, 3 of 5</text>
+  <line x1="170" y1="78" x2="638" y2="78" stroke="rgba(26,23,20,0.08)" stroke-width="1"/>
+
+  <g font-size="12.5" fill="#4a413a">
+    <text x="0" y="98">Sprout Social</text>
+    <text x="0" y="126">Small Business Expo</text>
+    <text x="0" y="154">SocialPilot</text>
+    <text x="0" y="182">Hootsuite</text>
+    <text x="0" y="210">CoSchedule</text>
+  </g>
+
+  <g fill="#ff5a36">
+    <rect x="300" y="88" width="182" height="13" rx="6.5"/>
+    <rect x="248" y="116" width="156" height="13" rx="6.5"/>
+    <rect x="196" y="144" width="52" height="13" rx="6.5"/>
+    <rect x="352" y="144" width="52" height="13" rx="6.5"/>
+    <rect x="508" y="144" width="52" height="13" rx="6.5"/>
+    <rect x="222" y="172" width="26" height="13" rx="6.5"/>
+    <rect x="508" y="200" width="26" height="13" rx="6.5"/>
+  </g>
+
+  <g font-size="10.5" fill="#847a70">
+    <text x="490" y="98">11am to 6pm</text>
+    <text x="412" y="126">9am to 3pm</text>
+    <text x="568" y="154">three blocks</text>
+    <text x="256" y="182">8am, one hour</text>
+    <text x="542" y="210">7pm, one hour</text>
+  </g>
+
+  <text x="0" y="270" font-size="12" fill="#847a70">Hootsuite's single answer sits five hours before Sprout's window opens. CoSchedule's sits an hour after it closes.</text>
+  <text x="0" y="288" font-size="12" fill="#847a70">Nothing is named by more than three of the five.</text>
+</svg>

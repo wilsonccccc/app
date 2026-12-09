@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 298" width="680" height="298" role="img" aria-labelledby="tc-title tc-desc" font-family="'Bricolage Grotesque', 'Outfit', system-ui, sans-serif">
+  <title id="tc-title">Converted to posts a day, the platform's cap is the lowest of the three</title>
+  <desc id="tc-desc">A horizontal bar chart on a logarithmic scale, with three daily ceilings on one Instagram account converted into posts a day. Zilfu's publish limiter allows thirty calls a minute, or forty-three thousand two hundred a day. Buffer's published twenty-four hour limit on its free plan is two hundred and fifty, with a three thousand call quota per thirty days behind it. Meta caps the account itself at fifty published posts a day. Meta's is the lowest in every case, but the headroom above it differs by a factor of one hundred and seventy between the two schedulers.</desc>
+
+  <text x="0" y="20" font-size="16" font-weight="600" fill="#1a1714">Meta's cap is the lowest. How much room sits above it is the variable.</text>
+  <text x="0" y="40" font-size="13" fill="#847a70">Daily ceilings on one Instagram account, all converted to posts a day.</text>
+
+  <g transform="translate(0,26)">
+    <line x1="328.0" y1="70" x2="328.0" y2="202" stroke="rgba(26,23,20,0.14)"/>
+    <text x="328.0" y="64" font-size="10.5" fill="#847a70" text-anchor="middle">10</text>
+    <line x1="406.0" y1="70" x2="406.0" y2="202" stroke="rgba(26,23,20,0.14)"/>
+    <text x="406.0" y="64" font-size="10.5" fill="#847a70" text-anchor="middle">100</text>
+    <line x1="484.0" y1="70" x2="484.0" y2="202" stroke="rgba(26,23,20,0.14)"/>
+    <text x="484.0" y="64" font-size="10.5" fill="#847a70" text-anchor="middle">1,000</text>
+    <line x1="562.0" y1="70" x2="562.0" y2="202" stroke="rgba(26,23,20,0.14)"/>
+    <text x="562.0" y="64" font-size="10.5" fill="#847a70" text-anchor="middle">10,000</text>
+    <line x1="640.0" y1="70" x2="640.0" y2="202" stroke="rgba(26,23,20,0.14)"/>
+    <text x="640.0" y="64" font-size="10.5" fill="#847a70" text-anchor="middle">100,000</text>
+    <text x="0" y="94" font-size="12.5" font-weight="600" fill="#1a1714">Zilfu, any plan</text>
+    <text x="0" y="110" font-size="11.5" fill="#847a70">30 publish calls a minute</text>
+    <rect x="250" y="84" width="361.6" height="22" rx="4" fill="#1a1714" opacity="0.28"/>
+    <text x="619.6" y="100" font-size="12" font-weight="600" fill="#1a1714">43,200</text>
+    <text x="0" y="138" font-size="12.5" font-weight="600" fill="#1a1714">Buffer, free plan</text>
+    <text x="0" y="154" font-size="11.5" fill="#847a70">its published 24-hour limit</text>
+    <rect x="250" y="128" width="187.0" height="22" rx="4" fill="#1a1714" opacity="0.28"/>
+    <text x="445.0" y="144" font-size="12" font-weight="600" fill="#1a1714">250</text>
+    <text x="0" y="182" font-size="12.5" font-weight="600" fill="#1a1714">Meta, one Instagram account</text>
+    <text x="0" y="198" font-size="11.5" fill="#847a70">its own published cap</text>
+    <rect x="250" y="172" width="132.5" height="22" rx="4" fill="#ff5a36" opacity="0.85"/>
+    <text x="390.5" y="188" font-size="12" font-weight="600" fill="#ff5a36">50</text>
+    <text x="250" y="222" font-size="11" fill="#847a70">Log scale. Each gridline is ten times the one before it.</text>
+    <text x="0" y="248" font-size="12" fill="#847a70">All three converted to posts a day. Buffer also caps Free at 3,000 calls</text>
+    <text x="0" y="266" font-size="12" fill="#847a70">per 30 days, which is 100 a day sustained.</text>
+  </g>
+</svg>

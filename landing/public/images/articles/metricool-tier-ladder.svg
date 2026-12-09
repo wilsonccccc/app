@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 386" width="680" height="386" role="img" aria-labelledby="mt-title mt-desc" font-family="'Bricolage Grotesque', 'Outfit', system-ui, sans-serif">
+  <title id="mt-title">Metricool ships its MCP server on the free plan while gating its REST API and approvals to Advanced</title>
+  <desc id="mt-desc">A grid of seven capabilities against Metricool's three published plans. Publishing and the MCP server are available on Free, Starter and Advanced. LinkedIn, unlimited analytics history and the X add-on start at Starter. Post approval workflows and the REST API start only at Advanced. The unusual row is the MCP server, which sits on the free plan while the REST API it is usually bundled with sits two tiers up.</desc>
+
+  <text x="0" y="20" font-size="16" font-weight="600" fill="#1a1714">The AI connector is free. The API it usually ships with is two tiers up.</text>
+  <text x="0" y="40" font-size="13" fill="#847a70">What unlocks on each Metricool plan, annual-billed entry price shown.</text>
+
+  <g transform="translate(0,26)">
+    <g font-size="11.5" font-weight="600" fill="#847a70">
+      <text x="392" y="46" text-anchor="middle">FREE</text>
+      <text x="486" y="46" text-anchor="middle">STARTER</text>
+      <text x="580" y="46" text-anchor="middle">ADVANCED</text>
+    </g>
+    <g font-size="10.5" fill="#847a70">
+      <text x="392" y="62" text-anchor="middle">$0</text>
+      <text x="486" y="62" text-anchor="middle">from $20</text>
+      <text x="580" y="62" text-anchor="middle">from $53</text>
+    </g>
+
+    <g font-size="12.5" fill="#1a1714">
+      <text x="0" y="92">Publishing and calendar</text>
+      <text x="0" y="126">MCP server for AI assistants</text>
+      <text x="0" y="160">LinkedIn</text>
+      <text x="0" y="194">Unlimited analytics history</text>
+      <text x="0" y="228">X, as a paid add-on</text>
+      <text x="0" y="262">Post approval workflows</text>
+      <text x="0" y="296">REST API</text>
+    </g>
+
+    <g>
+      <rect x="356" y="78" width="72" height="20" rx="5" fill="#ff5a36" opacity="0.75"/>
+      <rect x="450" y="78" width="72" height="20" rx="5" fill="#ff5a36" opacity="0.75"/>
+      <rect x="544" y="78" width="72" height="20" rx="5" fill="#ff5a36" opacity="0.75"/>
+
+      <rect x="356" y="112" width="72" height="20" rx="5" fill="#ff5a36" opacity="0.75"/>
+      <rect x="450" y="112" width="72" height="20" rx="5" fill="#ff5a36" opacity="0.75"/>
+      <rect x="544" y="112" width="72" height="20" rx="5" fill="#ff5a36" opacity="0.75"/>
+
+      <rect x="356" y="146" width="72" height="20" rx="5" fill="none" stroke="rgba(26,23,20,0.14)"/>
+      <rect x="450" y="146" width="72" height="20" rx="5" fill="#ff5a36" opacity="0.75"/>
+      <rect x="544" y="146" width="72" height="20" rx="5" fill="#ff5a36" opacity="0.75"/>
+
+      <rect x="356" y="180" width="72" height="20" rx="5" fill="none" stroke="rgba(26,23,20,0.14)"/>
+      <rect x="450" y="180" width="72" height="20" rx="5" fill="#ff5a36" opacity="0.75"/>
+      <rect x="544" y="180" width="72" height="20" rx="5" fill="#ff5a36" opacity="0.75"/>
+
+      <rect x="356" y="214" width="72" height="20" rx="5" fill="none" stroke="rgba(26,23,20,0.14)"/>
+      <rect x="450" y="214" width="72" height="20" rx="5" fill="#ff5a36" opacity="0.75"/>
+      <rect x="544" y="214" width="72" height="20" rx="5" fill="#ff5a36" opacity="0.75"/>
+
+      <rect x="356" y="248" width="72" height="20" rx="5" fill="none" stroke="rgba(26,23,20,0.14)"/>
+      <rect x="450" y="248" width="72" height="20" rx="5" fill="none" stroke="rgba(26,23,20,0.14)"/>
+      <rect x="544" y="248" width="72" height="20" rx="5" fill="#ff5a36" opacity="0.75"/>
+
+      <rect x="356" y="282" width="72" height="20" rx="5" fill="none" stroke="rgba(26,23,20,0.14)"/>
+      <rect x="450" y="282" width="72" height="20" rx="5" fill="none" stroke="rgba(26,23,20,0.14)"/>
+      <rect x="544" y="282" width="72" height="20" rx="5" fill="#ff5a36" opacity="0.75"/>
+    </g>
+
+    <rect x="348" y="106" width="276" height="32" rx="7" fill="none" stroke="#1a1714" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <text x="336" y="126" font-size="11" fill="#1a1714" text-anchor="end" font-weight="600">the odd one</text>
+
+    <text x="0" y="336" font-size="12" fill="#847a70">Metricool's own pricing page lists MCP as a Free feature and, two tiers up, describes the API as "Metricool API (Zapier, Make, and MCP)".</text>
+  </g>
+</svg>

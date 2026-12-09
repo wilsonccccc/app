@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" width="680" height="390" role="img" aria-labelledby="im-title im-desc" font-family="'Bricolage Grotesque', 'Outfit', system-ui, sans-serif">
+  <title id="im-title">Earliest recommended posting hour for each of Sprout Social's nine Facebook industries</title>
+  <desc id="im-desc">Bar chart on a 6am to 1pm axis. Each bar ends at the earliest hour Sprout Social recommends for that industry across all the days it lists. Software and technology 7am, hospitals and healthcare 8am, financial services 9am, food and beverage 9am, nonprofit and civic 9am, retail 9am, government 10am, schools and education 10am, travel and hospitality 10am. A vertical line marks noon, where Sprout's headline recommendation of noon to 8pm begins. All nine industries open before that line.</desc>
+
+  <text x="0" y="20" font-size="16" font-weight="600" fill="#1a1714">Sprout's own industry data starts in the morning</text>
+  <text x="0" y="40" font-size="13" fill="#847a70">Earliest hour recommended per industry, against its noon headline.</text>
+
+  <g transform="translate(0,14)">
+  <g font-size="11" fill="#847a70" text-anchor="middle">
+    <text x="130" y="64">6am</text>
+    <text x="264" y="64">8am</text>
+    <text x="398" y="64">10am</text>
+    <text x="533" y="64">12pm</text>
+    <text x="600" y="64">1pm</text>
+  </g>
+
+  <g font-size="13" fill="#4a413a">
+    <text x="0" y="94">Software</text>
+    <text x="0" y="122">Hospitals</text>
+    <text x="0" y="150">Financial</text>
+    <text x="0" y="178">Food</text>
+    <text x="0" y="206">Nonprofit</text>
+    <text x="0" y="234">Retail</text>
+    <text x="0" y="262">Government</text>
+    <text x="0" y="290">Education</text>
+    <text x="0" y="318">Travel</text>
+  </g>
+
+  <g fill="#ff5a36" opacity="0.8">
+    <rect x="130" y="83" width="67" height="14" rx="3"/>
+    <rect x="130" y="111" width="134" height="14" rx="3"/>
+    <rect x="130" y="139" width="201" height="14" rx="3"/>
+    <rect x="130" y="167" width="201" height="14" rx="3"/>
+    <rect x="130" y="195" width="201" height="14" rx="3"/>
+    <rect x="130" y="223" width="201" height="14" rx="3"/>
+    <rect x="130" y="251" width="269" height="14" rx="3"/>
+    <rect x="130" y="279" width="269" height="14" rx="3"/>
+    <rect x="130" y="307" width="269" height="14" rx="3"/>
+  </g>
+
+  <line x1="533" y1="76" x2="533" y2="330" stroke="#1a1714" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.55"/>
+  <text x="527" y="344" font-size="11.5" fill="#1a1714" text-anchor="end">Sprout's headline window starts here</text>
+
+  <g font-size="11.5" fill="#847a70">
+    <text x="205" y="95">7am</text>
+    <text x="272" y="123">8am</text>
+    <text x="339" y="151">9am</text>
+    <text x="339" y="179">9am</text>
+    <text x="339" y="207">9am</text>
+    <text x="339" y="235">9am</text>
+    <text x="407" y="263">10am</text>
+    <text x="407" y="291">10am</text>
+    <text x="407" y="319">10am</text>
+  </g>
+
+  <text x="0" y="370" font-size="12" fill="#847a70">Every one of the nine opens before the window its own headline recommends.</text>
+  </g>
+</svg>

@@ -1,0 +1,223 @@
+/*
+ * Shared bio page styles. Used by the public Blade page (via bio.css) and by
+ * the in-app live preview (imported from bio-preview.tsx). Colors, font, and
+ * button shape come from CSS variables set inline by the renderer.
+ */
+
+.bio-surface {
+  display: flex;
+  justify-content: center;
+  background-color: var(--bio-bg);
+  color: var(--bio-text);
+  font-family: var(--bio-font, "Inter", system-ui, -apple-system, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.bio-container {
+  width: 100%;
+  max-width: 480px;
+  padding: 3.5rem 1.25rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── Profile header ── */
+
+.bio-profile {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1rem;
+  width: 100%;
+  text-align: left;
+}
+
+.bio-avatar {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.bio-profile-info {
+  min-width: 0;
+}
+
+.bio-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.bio-description {
+  font-size: 0.8125rem;
+  margin: 0.175rem 0 0;
+  opacity: 0.55;
+  line-height: 1.45;
+}
+
+/* ── Blocks wrapper ── */
+
+.bio-blocks {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  margin-top: 1.5rem;
+}
+
+/* ── Links ── */
+
+.bio-link {
+  display: block;
+  width: 100%;
+  padding: 0.875rem 1.25rem;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.875rem;
+  text-align: center;
+  background-color: var(--bio-btn-bg);
+  color: var(--bio-btn-text);
+  border: var(--bio-btn-border, none);
+  border-radius: var(--bio-btn-radius);
+  transition:
+    transform 0.12s ease,
+    opacity 0.12s ease;
+}
+
+.bio-link:hover {
+  transform: scale(1.02);
+  opacity: 0.9;
+}
+
+.bio-link:active {
+  transform: scale(0.98);
+}
+
+/* ── Headers ── */
+
+.bio-header {
+  width: 100%;
+  text-align: center;
+  margin: 0;
+  padding: 0.75rem 0 0.125rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  font-size: 1.25rem;
+}
+
+.bio-header--h1 {
+  font-size: 1.25rem;
+}
+
+.bio-header--h2 {
+  font-size: 1.0625rem;
+}
+
+.bio-header--h3 {
+  font-size: 1rem;
+}
+
+/* ── Social icons ── */
+
+.bio-social-icons {
+  display: flex;
+  gap: 0.375rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 0.75rem 0;
+}
+
+.bio-social-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--bio-text);
+  opacity: 0.45;
+  transition: opacity 0.15s ease;
+  border-radius: 50%;
+}
+
+.bio-social-icon:hover {
+  opacity: 0.85;
+}
+
+.bio-social-icon svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+/* ── Images ── */
+
+.bio-image-link {
+  display: block;
+  width: 100%;
+  line-height: 0;
+}
+
+.bio-image {
+  display: block;
+  width: 100%;
+  border-radius: 0.75rem;
+}
+
+/* ── Embeds ── */
+
+.bio-embed {
+  width: 100%;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.bio-embed iframe {
+  width: 100%;
+  border: 0;
+}
+
+.bio-embed-video {
+  aspect-ratio: 16 / 9;
+}
+
+.bio-embed-video iframe {
+  height: 100%;
+}
+
+/* ── Text ── */
+
+.bio-text {
+  width: 100%;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  text-align: center;
+  opacity: 0.55;
+  padding: 0.25rem 0;
+  white-space: pre-line;
+}
+
+/* ── Footer ── */
+
+.bio-footer {
+  margin-top: 3rem;
+}
+
+.bio-footer a {
+  font-size: 0.6875rem;
+  color: var(--bio-text);
+  opacity: 0.25;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: opacity 0.15s ease;
+}
+
+.bio-footer a:hover {
+  opacity: 0.5;
+}

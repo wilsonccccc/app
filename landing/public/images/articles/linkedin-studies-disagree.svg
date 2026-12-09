@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 306" width="680" height="306" role="img" aria-labelledby="sd-title sd-desc" font-family="'Bricolage Grotesque', 'Outfit', system-ui, sans-serif">
+  <title id="sd-title">Five studies on the best time to post on LinkedIn, and the windows they recommend</title>
+  <desc id="sd-desc">Range chart on a 6am to 10pm axis. Buffer recommends 3pm to 8pm. Sprout Social recommends 11am to 5pm. Sprinklr recommends 10am to 2pm. Supergrow recommends 10am to noon. HubSpot, as cited on LinkedIn's own blog, recommends 9am to 6pm. No window is shared by all five: Buffer's range does not overlap Sprinklr's or Supergrow's. The other four converge on roughly 11am to noon.</desc>
+
+  <text x="0" y="20" font-size="16" font-weight="600" fill="#1a1714">Five studies, five different answers</text>
+  <text x="0" y="40" font-size="13" fill="#847a70">Recommended posting windows, plotted on the same clock.</text>
+
+  <g transform="translate(0,14)">
+  <g font-size="11" fill="#847a70" text-anchor="middle">
+    <text x="130" y="64">6am</text>
+    <text x="247" y="64">10am</text>
+    <text x="306" y="64">12pm</text>
+    <text x="365" y="64">2pm</text>
+    <text x="424" y="64">4pm</text>
+    <text x="482" y="64">6pm</text>
+    <text x="600" y="64">10pm</text>
+  </g>
+
+  <g font-size="13" fill="#4a413a">
+    <text x="0" y="90">Buffer</text>
+    <text x="0" y="126">Sprout Social</text>
+    <text x="0" y="162">Sprinklr</text>
+    <text x="0" y="198">Supergrow</text>
+    <text x="0" y="234">HubSpot, via LinkedIn</text>
+  </g>
+
+  <g>
+    <rect x="394" y="78" width="147" height="16" rx="4" fill="#ff5a36"/>
+    <rect x="277" y="114" width="176" height="16" rx="4" fill="#ff5a36" opacity="0.8"/>
+    <rect x="247" y="150" width="118" height="16" rx="4" fill="#ff5a36" opacity="0.8"/>
+    <rect x="247" y="186" width="59" height="16" rx="4" fill="#ff5a36" opacity="0.8"/>
+    <rect x="218" y="222" width="264" height="16" rx="4" fill="#ff5a36" opacity="0.8"/>
+  </g>
+
+  <g font-size="11.5" fill="#847a70">
+    <text x="549" y="90">3pm&#8211;8pm</text>
+    <text x="461" y="126">11am&#8211;5pm</text>
+    <text x="373" y="162">10am&#8211;2pm</text>
+    <text x="314" y="198">10am&#8211;12pm</text>
+    <text x="490" y="234">9am&#8211;6pm</text>
+  </g>
+
+  <text x="0" y="286" font-size="12" fill="#847a70">Buffer's window shares no hour with Sprinklr's or Supergrow's. The other four overlap only at 11am to noon.</text>
+  </g>
+</svg>

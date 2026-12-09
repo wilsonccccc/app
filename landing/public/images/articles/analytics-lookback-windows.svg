@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 364" width="680" height="364" role="img" aria-labelledby="lb-title lb-desc" font-family="'Bricolage Grotesque', 'Outfit', system-ui, sans-serif">
+  <title id="lb-title">Five networks limit analytics history five different ways</title>
+  <desc id="lb-desc">A horizontal bar chart of how much post history five social analytics APIs will serve, in days, as of 8 August 2026. Threads reaches back 798 days to its guaranteed floor of 1 June 2024, and that span grows every day. Its parameters accept dates from 13 April 2024, but Meta guarantees only from 1 June. Facebook Page Insights retains two years, 730 days. LinkedIn organization share statistics use a rolling 12 month query window, 365 days. Instagram stores user metrics for up to 90 days. X serves organic metrics only for posts created in the last 30 days. The five mechanisms are different in kind: a guaranteed floor, a retention period, a rolling query window, a storage limit and a post-age eligibility rule, so the bars are not five measurements of one quantity.</desc>
+
+  <text x="0" y="20" font-size="16" font-weight="600" fill="#1a1714">Five different mechanisms, so these bars are not one quantity.</text>
+  <text x="0" y="40" font-size="13" fill="#847a70">How much post history each API will serve, in days, as of 8 August 2026.</text>
+  <g transform="translate(0,26)">
+    <line x1="394.5" y1="62" x2="394.5" y2="292" stroke="rgba(26,23,20,0.14)"/>
+    <text x="394.5" y="56" font-size="10.5" fill="#847a70" text-anchor="middle">365</text>
+    <line x1="539.1" y1="62" x2="539.1" y2="292" stroke="rgba(26,23,20,0.14)"/>
+    <text x="539.1" y="56" font-size="10.5" fill="#847a70" text-anchor="middle">730</text>
+    <text x="0" y="86" font-size="12.5" font-weight="600" fill="#1a1714">Threads</text>
+    <text x="0" y="102" font-size="11.5" fill="#ff5a36">guaranteed floor, and it grows</text>
+    <rect x="250" y="74" width="316.0" height="22" rx="4" fill="#ff5a36" opacity="0.85"/>
+    <text x="574.0" y="90" font-size="12" font-weight="600" fill="#ff5a36">798 days</text>
+    <text x="0" y="132" font-size="12.5" font-weight="600" fill="#1a1714">Facebook Page Insights</text>
+    <text x="0" y="148" font-size="11.5" fill="#847a70">retention of stored insights</text>
+    <rect x="250" y="120" width="289.1" height="22" rx="4" fill="#1a1714" opacity="0.28"/>
+    <text x="547.1" y="136" font-size="12" font-weight="600" fill="#1a1714">730 days</text>
+    <text x="0" y="178" font-size="12.5" font-weight="600" fill="#1a1714">LinkedIn organization shares</text>
+    <text x="0" y="194" font-size="11.5" fill="#847a70">rolling query window</text>
+    <rect x="250" y="166" width="144.5" height="22" rx="4" fill="#1a1714" opacity="0.28"/>
+    <text x="402.5" y="182" font-size="12" font-weight="600" fill="#1a1714">365 days</text>
+    <text x="0" y="224" font-size="12.5" font-weight="600" fill="#1a1714">Instagram user metrics</text>
+    <text x="0" y="240" font-size="11.5" fill="#847a70">storage of user metrics</text>
+    <rect x="250" y="212" width="35.6" height="22" rx="4" fill="#1a1714" opacity="0.28"/>
+    <text x="293.6" y="228" font-size="12" font-weight="600" fill="#1a1714">90 days</text>
+    <text x="0" y="270" font-size="12.5" font-weight="600" fill="#1a1714">X organic metrics</text>
+    <text x="0" y="286" font-size="11.5" fill="#847a70">post-age eligibility rule</text>
+    <rect x="250" y="258" width="11.9" height="22" rx="4" fill="#1a1714" opacity="0.28"/>
+    <text x="269.9" y="274" font-size="12" font-weight="600" fill="#1a1714">30 days</text>
+    <text x="0" y="314" font-size="12" fill="#847a70">A guaranteed floor, a retention period, a rolling window, a storage limit and a post-age rule</text>
+    <text x="0" y="332" font-size="12" fill="#847a70">are different kinds of limit. Each figure is the vendor&#39;s own, retrieved 2026-08-08.</text>
+  </g>
+</svg>

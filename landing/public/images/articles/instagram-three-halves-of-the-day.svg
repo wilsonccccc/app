@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 238" width="680" height="238" role="img" aria-labelledby="th-title th-desc" font-family="'Bricolage Grotesque', 'Outfit', system-ui, sans-serif">
+  <title id="th-title">The dominant posting window each of the three Instagram studies recommends, on one 24-hour clock</title>
+  <desc id="th-desc">Timeline across a full 24-hour day. Later recommends 3am to 6am. Sprout Social's widest window is noon to 9pm. Buffer recommends 6pm to 11pm. Later's window shares no hour with either of the other two. Sprout and Buffer overlap from 6pm to 9pm.</desc>
+
+  <text x="0" y="20" font-size="16" font-weight="600" fill="#1a1714">Three studies, three different halves of the day</text>
+  <text x="0" y="40" font-size="13" fill="#847a70">The window each one recommends, on the same 24-hour clock.</text>
+
+  <g transform="translate(0,14)">
+  <g font-size="11" fill="#847a70" text-anchor="middle">
+    <text x="130" y="64">12am</text>
+    <text x="247" y="64">6am</text>
+    <text x="365" y="64">12pm</text>
+    <text x="482" y="64">6pm</text>
+    <text x="600" y="64">12am</text>
+  </g>
+  <line x1="130" y1="74" x2="600" y2="74" stroke="rgba(26,23,20,0.08)" stroke-width="1"/>
+
+  <g font-size="13" fill="#4a413a">
+    <text x="0" y="94">Later</text>
+    <text x="0" y="130">Sprout Social</text>
+    <text x="0" y="166">Buffer</text>
+  </g>
+
+  <g fill="#ff5a36">
+    <rect x="189" y="82" width="59" height="16" rx="4" opacity="0.8"/>
+    <rect x="365" y="118" width="176" height="16" rx="4" opacity="0.8"/>
+    <rect x="482" y="154" width="98" height="16" rx="4"/>
+  </g>
+
+  <g font-size="11.5" fill="#1a1714">
+    <text x="254" y="94">3am to 6am</text>
+    <text x="547" y="130">noon to 9pm</text>
+    <text x="586" y="166">6pm to 11pm</text>
+  </g>
+
+  <text x="0" y="218" font-size="12" fill="#847a70">Later shares no hour with either of the others. Sprout and Buffer overlap from 6pm to 9pm.</text>
+  </g>
+</svg>

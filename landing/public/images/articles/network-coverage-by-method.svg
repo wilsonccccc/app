@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 288" width="680" height="288" role="img" aria-labelledby="nc-title nc-desc" font-family="'Bricolage Grotesque', 'Outfit', system-ui, sans-serif">
+  <title id="nc-title">Which networks each posting method reaches</title>
+  <desc id="nc-desc">Coverage matrix across seven networks. Meta Business Suite reaches Facebook, Instagram and Threads only, three of seven. A social media scheduler reaches all seven. A direct API integration reaches all seven but must be built and maintained per network.</desc>
+
+  <text x="0" y="20" font-size="16" font-weight="600" fill="#1a1714">Which networks each method actually reaches</text>
+  <text x="0" y="40" font-size="13" fill="#847a70">Native tools stop inside one company's apps. Only a scheduler or your own code spans all seven.</text>
+
+  <g transform="translate(0,32)">
+  <!-- column headers -->
+  <g font-size="11" fill="#847a70" text-anchor="middle">
+    <text x="250" y="46">FB</text>
+    <text x="305" y="46">IG</text>
+    <text x="360" y="46">Threads</text>
+    <text x="415" y="46">X</text>
+    <text x="470" y="46">LinkedIn</text>
+    <text x="525" y="46">TikTok</text>
+    <text x="580" y="46">Pinterest</text>
+  </g>
+
+  <!-- Row 1: Meta Business Suite -->
+  <text x="0" y="82" font-size="13.5" fill="#4a413a">Meta Business Suite</text>
+  <text x="628" y="82" font-size="12.5" font-weight="600" fill="#847a70">3/7</text>
+  <g>
+    <circle cx="250" cy="77" r="8" fill="#ff5a36"/>
+    <circle cx="305" cy="77" r="8" fill="#ff5a36"/>
+    <circle cx="360" cy="77" r="8" fill="#ff5a36"/>
+    <circle cx="415" cy="77" r="8" fill="none" stroke="rgba(26,23,20,0.18)" stroke-width="1.5"/>
+    <circle cx="470" cy="77" r="8" fill="none" stroke="rgba(26,23,20,0.18)" stroke-width="1.5"/>
+    <circle cx="525" cy="77" r="8" fill="none" stroke="rgba(26,23,20,0.18)" stroke-width="1.5"/>
+    <circle cx="580" cy="77" r="8" fill="none" stroke="rgba(26,23,20,0.18)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Row 2: Social media scheduler -->
+  <text x="0" y="132" font-size="13.5" fill="#4a413a">Social media scheduler</text>
+  <text x="628" y="132" font-size="12.5" font-weight="600" fill="#1a1714">7/7</text>
+  <g fill="#ff5a36">
+    <circle cx="250" cy="127" r="8"/>
+    <circle cx="305" cy="127" r="8"/>
+    <circle cx="360" cy="127" r="8"/>
+    <circle cx="415" cy="127" r="8"/>
+    <circle cx="470" cy="127" r="8"/>
+    <circle cx="525" cy="127" r="8"/>
+    <circle cx="580" cy="127" r="8"/>
+  </g>
+
+  <!-- Row 3: Direct API -->
+  <text x="0" y="182" font-size="13.5" fill="#4a413a">Direct API</text>
+  <text x="0" y="198" font-size="11.5" fill="#847a70">(you build each one)</text>
+  <text x="628" y="182" font-size="12.5" font-weight="600" fill="#1a1714">7/7</text>
+  <g fill="#ff5a36" opacity="0.45">
+    <circle cx="250" cy="177" r="8"/>
+    <circle cx="305" cy="177" r="8"/>
+    <circle cx="360" cy="177" r="8"/>
+    <circle cx="415" cy="177" r="8"/>
+    <circle cx="470" cy="177" r="8"/>
+    <circle cx="525" cy="177" r="8"/>
+    <circle cx="580" cy="177" r="8"/>
+  </g>
+
+  <text x="0" y="250" font-size="12" fill="#847a70">Automation tools (Zapier, n8n, Make) vary by connector, so coverage depends on which apps you wire up.</text>
+  </g>
+</svg>

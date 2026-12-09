@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" role="img" aria-labelledby="sw-title sw-desc" font-family="'Bricolage Grotesque', 'Outfit', system-ui, sans-serif">
+  <title id="sw-title">Which days each cross-platform study names best, and which it names worst</title>
+  <desc id="sw-desc">A grid of five studies against the seven days of the week. Sprout Social names Tuesday and Wednesday best, Hootsuite names Wednesday, SocialPilot names Wednesday and Thursday, Small Business Expo names Wednesday and Thursday, and CoSchedule names Monday, Wednesday and Friday. Wednesday is the only day marked best by all five. CoSchedule separately names Tuesday, Thursday and Saturday its worst days, which puts Tuesday and Thursday in the best column for some studies and the worst column for another. Sprout names Sunday worst. No day except Wednesday is free of dissent.</desc>
+
+  <text x="0" y="20" font-size="16" font-weight="600" fill="#1a1714">Wednesday is the only day nobody argues with</text>
+  <text x="0" y="40" font-size="13" fill="#847a70">Best days (filled) and worst days (ringed) named by each cross-platform study.</text>
+
+  <g font-size="11.5" fill="#847a70" text-anchor="middle">
+    <text x="250" y="72">Mon</text>
+    <text x="310" y="72">Tue</text>
+    <text x="370" y="72">Wed</text>
+    <text x="430" y="72">Thu</text>
+    <text x="490" y="72">Fri</text>
+    <text x="550" y="72">Sat</text>
+    <text x="610" y="72">Sun</text>
+  </g>
+  <rect x="346" y="80" width="48" height="150" fill="#ff5a36" opacity="0.07" rx="4"/>
+  <line x1="228" y1="80" x2="640" y2="80" stroke="rgba(26,23,20,0.08)" stroke-width="1"/>
+
+  <g font-size="12.5" fill="#4a413a">
+    <text x="0" y="102">Sprout Social</text>
+    <text x="0" y="130">Hootsuite</text>
+    <text x="0" y="158">SocialPilot</text>
+    <text x="0" y="186">Small Business Expo</text>
+    <text x="0" y="214">CoSchedule</text>
+  </g>
+  <g font-size="10" fill="#847a70">
+    <text x="0" y="114">2B engagements</text>
+    <text x="0" y="142">1M posts</text>
+    <text x="0" y="170">7M posts</text>
+    <text x="0" y="198">no data of its own</text>
+    <text x="0" y="226">37.2M messages</text>
+  </g>
+
+  <g fill="#ff5a36">
+    <circle cx="310" cy="98" r="8"/>
+    <circle cx="370" cy="98" r="8"/>
+    <circle cx="370" cy="126" r="8"/>
+    <circle cx="370" cy="154" r="8"/>
+    <circle cx="430" cy="154" r="8"/>
+    <circle cx="370" cy="182" r="8"/>
+    <circle cx="430" cy="182" r="8"/>
+    <circle cx="250" cy="210" r="8"/>
+    <circle cx="370" cy="210" r="8"/>
+    <circle cx="490" cy="210" r="8"/>
+  </g>
+
+  <g fill="none" stroke="#847a70" stroke-width="1.6">
+    <circle cx="610" cy="98" r="8"/>
+    <circle cx="310" cy="210" r="8"/>
+    <circle cx="430" cy="210" r="8"/>
+    <circle cx="550" cy="210" r="8"/>
+  </g>
+
+  <g font-size="11" fill="#847a70" text-anchor="middle">
+    <text x="370" y="250" font-weight="600" fill="#1a1714">5 of 5</text>
+    <text x="310" y="250">best and worst</text>
+    <text x="430" y="250">best and worst</text>
+  </g>
+
+  <text x="0" y="284" font-size="12" fill="#847a70">CoSchedule calls Saturday, Tuesday and Thursday its worst days. Three other sources call Tuesday or Thursday best.</text>
+</svg>

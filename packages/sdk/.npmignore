@@ -1,0 +1,11 @@
+src/
+scripts/
+tests/
+openapi.json
+openapi-ts.config.ts
+tsup.config.ts
+tsconfig.json
+.gitignore
+.editorconfig
+*.tsbuildinfo
+.DS_Store

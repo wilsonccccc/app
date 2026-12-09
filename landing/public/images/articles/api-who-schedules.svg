@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 366" width="680" height="366" role="img" aria-labelledby="ws-title ws-desc" font-family="'Bricolage Grotesque', 'Outfit', system-ui, sans-serif">
+  <title id="ws-title">Only Facebook Pages lets you schedule a post through the platform's own API</title>
+  <desc id="ws-desc">A seven-row grid of the networks a scheduler publishes to. Facebook Pages accepts a scheduling parameter, scheduled_publish_time, between ten minutes and seventy-five days ahead. Instagram, Threads, TikTok, LinkedIn, X and Pinterest accept no future timestamp at all, so the queue has to live in the scheduling tool rather than on the platform.</desc>
+
+  <text x="0" y="20" font-size="16" font-weight="600" fill="#1a1714">Six of seven networks cannot schedule. That is what you are buying.</text>
+  <text x="0" y="40" font-size="13" fill="#847a70">Whether the platform's own publishing API accepts a future timestamp.</text>
+
+  <g transform="translate(0,26)">
+    <text x="470" y="46" font-size="11.5" font-weight="600" fill="#847a70" text-anchor="middle">SCHEDULES FOR YOU</text>
+    <text x="0" y="82" font-size="12.5" font-weight="600" fill="#1a1714">Facebook Pages</text>
+    <text x="118" y="82" font-size="11.5" fill="#847a70">scheduled_publish_time, 10 min to 75 days</text>
+    <rect x="434" y="67" width="72" height="20" rx="5" fill="#ff5a36" opacity="0.75"/>
+    <text x="470" y="81" font-size="11" font-weight="600" fill="#fff" text-anchor="middle">YES</text>
+    <text x="0" y="116" font-size="12.5" font-weight="600" fill="#1a1714">Instagram</text>
+    <text x="118" y="116" font-size="11.5" fill="#847a70">two-step container, then publish</text>
+    <rect x="434" y="101" width="72" height="20" rx="5" fill="none" stroke="rgba(26,23,20,0.14)"/>
+    <text x="470" y="115" font-size="11" fill="#847a70" text-anchor="middle">no</text>
+    <text x="0" y="150" font-size="12.5" font-weight="600" fill="#1a1714">Threads</text>
+    <text x="118" y="150" font-size="11.5" fill="#847a70">Meta tells your app to hold the queue</text>
+    <rect x="434" y="135" width="72" height="20" rx="5" fill="none" stroke="rgba(26,23,20,0.14)"/>
+    <text x="470" y="149" font-size="11" fill="#847a70" text-anchor="middle">no</text>
+    <text x="0" y="184" font-size="12.5" font-weight="600" fill="#1a1714">TikTok</text>
+    <text x="118" y="184" font-size="11.5" fill="#847a70">zero matches for “schedul” in the docs</text>
+    <rect x="434" y="169" width="72" height="20" rx="5" fill="none" stroke="rgba(26,23,20,0.14)"/>
+    <text x="470" y="183" font-size="11" fill="#847a70" text-anchor="middle">no</text>
+    <text x="0" y="218" font-size="12.5" font-weight="600" fill="#1a1714">LinkedIn</text>
+    <text x="118" y="218" font-size="11.5" fill="#847a70">PUBLISHED is the only state at creation</text>
+    <rect x="434" y="203" width="72" height="20" rx="5" fill="none" stroke="rgba(26,23,20,0.14)"/>
+    <text x="470" y="217" font-size="11" fill="#847a70" text-anchor="middle">no</text>
+    <text x="0" y="252" font-size="12.5" font-weight="600" fill="#1a1714">X</text>
+    <text x="118" y="252" font-size="11.5" fill="#847a70">16 properties on post creation, none a time</text>
+    <rect x="434" y="237" width="72" height="20" rx="5" fill="none" stroke="rgba(26,23,20,0.14)"/>
+    <text x="470" y="251" font-size="11" fill="#847a70" text-anchor="middle">no</text>
+    <text x="0" y="286" font-size="12.5" font-weight="600" fill="#1a1714">Pinterest</text>
+    <text x="118" y="286" font-size="11.5" fill="#847a70">1 of 189 paths schedules, and it is ads</text>
+    <rect x="434" y="271" width="72" height="20" rx="5" fill="none" stroke="rgba(26,23,20,0.14)"/>
+    <text x="470" y="285" font-size="11" fill="#847a70" text-anchor="middle">no</text>
+    <text x="0" y="334" font-size="12" fill="#847a70">Checked against each platform’s own reference or machine-readable specification, 1 August 2026.</text>
+  </g>
+</svg>
