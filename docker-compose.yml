@@ -95,14 +95,14 @@ services:
       dockerfile: landing/Dockerfile
       args:
         VITE_APP_URL: ${APP_URL:?Set APP_URL in app/.env.production}
-        VITE_POSTHOG_KEY: ${POSTHOG_KEY:-}
-        VITE_POSTHOG_HOST: ${POSTHOG_HOST:-}
-        VITE_TELEMETRY_COOKIE_DOMAIN: ${TELEMETRY_COOKIE_DOMAIN:-}
     restart: unless-stopped
     init: true
     logging: *logging
     environment:
       PRICING_API_URL: http://app:8080/api/pricing
+      POSTHOG_KEY: ${POSTHOG_KEY:-}
+      POSTHOG_HOST: ${POSTHOG_HOST:-}
+      TELEMETRY_COOKIE_DOMAIN: ${TELEMETRY_COOKIE_DOMAIN:-}
     healthcheck:
       test:
         [

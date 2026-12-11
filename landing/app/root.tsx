@@ -5,10 +5,22 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
+  useRouteLoaderData,
 } from "react-router";
 import { SiteTelemetry } from "~/components/telemetry";
+import { telemetryScript } from "~/lib/telemetry-config";
+import { telemetrySettings } from "~/lib/telemetry-config.server";
 import type { Route } from "./+types/root";
 import "./styles/index.css";
+
+export function loader() {
+  return { telemetry: telemetrySettings() };
+}
+
+// The settings only change with the server's environment, never between pages.
+export function shouldRevalidate() {
+  return false;
+}
 
 export const links: Route.LinksFunction = () => {
   return [
@@ -20,6 +32,8 @@ export const links: Route.LinksFunction = () => {
 };
 
 export function Layout({ children }: { children: React.ReactNode }) {
+  const data = useRouteLoaderData<typeof loader>("root");
+
   return (
     <html lang="en" className="dark scheme-dark">
       <head>
@@ -27,6 +41,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
         <Links />
+        {data && <script dangerouslySetInnerHTML={{ __html: telemetryScript(data.telemetry) }} />}
       </head>
       <body>
         {children}
