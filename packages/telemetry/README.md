@@ -55,15 +55,13 @@ The PostHog project's cookieless server hash setting must remain enabled.
 
 ## Deployment
 
-Both apps use the same PostHog project.
+Both apps use the same PostHog project and read the same variables at runtime, so no key is
+built into an image.
 
-- The app reads `POSTHOG_KEY`, `POSTHOG_HOST` and `TELEMETRY_COOKIE_DOMAIN` at runtime
-  (`app/config/telemetry.php`). Without a key, analytics and the consent banner stay off.
-- The landing site builds in `VITE_POSTHOG_KEY`, `VITE_POSTHOG_HOST` (the PostHog API host or a
-  reverse proxy, defaulting to `https://eu.i.posthog.com`) and `VITE_TELEMETRY_COOKIE_DOMAIN`
-  (defaulting to `zilfu.app`).
-
-Landing image publishing reads the GitHub repository variables `VITE_POSTHOG_KEY` and optionally
-`VITE_POSTHOG_HOST` and `VITE_TELEMETRY_COOKIE_DOMAIN`.
+- The app reads `POSTHOG_KEY`, `POSTHOG_HOST` and `TELEMETRY_COOKIE_DOMAIN` from
+  `app/config/telemetry.php`. Without a key, analytics and the consent banner stay off.
+- The landing site reads them on the server (`landing/app/lib/telemetry-config.server.ts`) and puts
+  them on each page. `POSTHOG_HOST` is the PostHog API host or a reverse proxy, defaulting to
+  `https://eu.i.posthog.com`; `TELEMETRY_COOKIE_DOMAIN` defaults to `zilfu.app`.
 
 Run `pnpm --filter @zilfu/telemetry test` and `pnpm --filter @zilfu/telemetry typecheck` for package checks.

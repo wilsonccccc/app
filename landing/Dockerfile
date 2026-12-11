@@ -45,10 +45,8 @@ COPY scripts/api-spec.mjs ./scripts/api-spec.mjs
 COPY landing/react-router.config.ts landing/tsconfig.json landing/vite.config.ts ./landing/
 
 # Vite embeds this public URL at build time; keep it after the dependency layers.
+# Telemetry keys are read at runtime (app/lib/telemetry-config.server.ts), never built in.
 ARG VITE_APP_URL
-ARG VITE_POSTHOG_KEY=
-ARG VITE_POSTHOG_HOST=
-ARG VITE_TELEMETRY_COOKIE_DOMAIN=zilfu.app
 WORKDIR /workspace/landing
 RUN API_SPEC_PREGENERATED=1 pnpm build
 
