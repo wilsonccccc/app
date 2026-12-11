@@ -3,7 +3,7 @@ title: Configuration
 description: The settings you need to run Zilfu on your own server, including storage, email, and sign-in.
 section: Self-hosting
 order: 810
-updated_at: 2026-12-04
+updated_at: 2026-12-11
 ---
 
 All settings live in `app/.env.production`. After a change, start Zilfu again so it reads them:
@@ -16,13 +16,12 @@ Settings that start with `VITE_` are built into the app. After changing one, run
 
 ## Required
 
-| Setting                                     | What it is                                                              |
-| ------------------------------------------- | ----------------------------------------------------------------------- |
-| `APP_KEY`                                   | Protects the connections to your social accounts. Never change it       |
-| `APP_URL`                                   | The public address, such as `https://social.example.com`                |
-| `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | The database. It is created with these values on the first start        |
-| `INFRA_TAG`                                 | The version of the database image. Use `local` if you build it yourself |
-| The `AWS_` settings                         | [Storage](#storage)                                                     |
+| Setting                                     | What it is                                                        |
+| ------------------------------------------- | ----------------------------------------------------------------- |
+| `APP_KEY`                                   | Protects the connections to your social accounts. Never change it |
+| `APP_URL`                                   | The public address, such as `https://social.example.com`          |
+| `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | The database. It is created with these values on the first start  |
+| The `AWS_` settings                         | [Storage](#storage)                                               |
 
 ## Public address
 

@@ -3,7 +3,7 @@ title: Self-hosting
 description: Run Zilfu on your own server with Docker, from a fresh copy of the code to your first sign-in.
 section: Self-hosting
 order: 800
-updated_at: 2026-12-04
+updated_at: 2026-12-11
 ---
 
 Zilfu is open source under the [AGPL-3.0 license](https://github.com/zilfu/app/blob/main/LICENSE), so you can run it on your own server for free. If you change the code and offer it to others as a service, you must share your changes.
@@ -52,7 +52,6 @@ LOG_CHANNEL=stderr
 LOG_LEVEL=info
 
 # Add these lines
-INFRA_TAG=local
 SITE_ADDRESS=social.example.com
 HTTP_BIND=0.0.0.0:80
 HTTPS_BIND=0.0.0.0:443
