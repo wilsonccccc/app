@@ -1,8 +1,10 @@
 <?php
 
 use App\Models\User;
+use Illuminate\Support\Facades\Exceptions;
 use Laravel\Passport\Client;
 use Laravel\Passport\Passport;
+use League\OAuth2\Server\Exception\OAuthServerException;
 
 it('tells an unauthenticated caller where to go and authorize', function () {
     $response = mcpCall()->assertUnauthorized();
@@ -115,6 +117,26 @@ it('refuses an OAuth access token without the MCP scope', function () {
     Passport::actingAs(User::factory()->create());
 
     mcpCall()->assertForbidden();
+});
+
+it('refuses a malformed token without reporting it as an error', function () {
+    /**
+     * Passport reports every bearer token it rejects. A client stuck on a bad
+     * token retries all day, and each retry became an error report.
+     */
+    Exceptions::fake();
+
+    mcpCall(['Authorization' => 'Bearer not-a-token'])->assertUnauthorized();
+
+    Exceptions::assertNotReported(OAuthServerException::class);
+});
+
+it('still reports an OAuth failure on our side', function () {
+    Exceptions::fake();
+
+    report(OAuthServerException::serverError('Signing key unreadable'));
+
+    Exceptions::assertReported(OAuthServerException::class);
 });
 
 it('knows the mcp:use scope without reading the route file', function () {

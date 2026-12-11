@@ -3,6 +3,7 @@
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use League\OAuth2\Server\Exception\OAuthServerException;
 use Sentry\Laravel\Integration;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -37,4 +38,11 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         Integration::handles($exceptions);
+
+        // Passport reports every bearer token it rejects before answering 401.
+        // A client stuck on a bad token retries all day, so only failures on
+        // our side (5xx) are worth an error report.
+        $exceptions->dontReportWhen(function (Throwable $e): bool {
+            return $e instanceof OAuthServerException && $e->getHttpStatusCode() < 500;
+        });
     })->create();
