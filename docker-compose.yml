@@ -7,7 +7,7 @@ x-logging: &logging
     max-file: "3"
 
 x-application: &application
-  image: ${IMAGE_PREFIX:-zilfu}-app:${TAG:-local}
+  image: ${IMAGE_PREFIX:-zilfu}/app:${TAG:-local}
   build:
     context: .
     dockerfile: app/Dockerfile
@@ -89,7 +89,7 @@ services:
       start_period: 5s
 
   landing:
-    image: ${IMAGE_PREFIX:-zilfu}-landing:${TAG:-local}
+    image: ${IMAGE_PREFIX:-zilfu}/landing:${TAG:-local}
     build:
       context: .
       dockerfile: landing/Dockerfile
@@ -180,7 +180,7 @@ services:
 
   postgres:
     # Pin independently from TAG so app releases never upgrade PostgreSQL.
-    image: ${IMAGE_PREFIX:-zilfu}-postgres:${INFRA_TAG:?Set INFRA_TAG to the PostgreSQL image version}
+    image: ${IMAGE_PREFIX:-zilfu}/postgres:${INFRA_TAG:?Set INFRA_TAG to the PostgreSQL image version}
     build:
       context: ./docker/postgres
     restart: unless-stopped

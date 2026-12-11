@@ -54,9 +54,9 @@ jobs:
       - name: Image name
         id: image
         env:
-          REPOSITORY: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
           SERVICE: ${{ matrix.service }}
-        run: echo "name=ghcr.io/${REPOSITORY,,}-$SERVICE" >> "$GITHUB_OUTPUT"
+        run: echo "name=ghcr.io/${OWNER,,}/$SERVICE" >> "$GITHUB_OUTPUT"
       # Each image gets only the build args it declares. The app reads its telemetry
       # keys at runtime, so one image serves every server.
       - name: Build arguments
