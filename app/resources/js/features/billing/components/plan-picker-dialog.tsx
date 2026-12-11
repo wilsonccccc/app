@@ -1,6 +1,7 @@
 import { usePage } from "@inertiajs/react";
 import { CheckoutProvider } from "@stripe/react-stripe-js/checkout";
-import { loadStripe } from "@stripe/stripe-js";
+// The plain entry point loads Stripe.js on every page, as soon as it is imported.
+import { loadStripe } from "@stripe/stripe-js/pure";
 import {
   Dialog,
   DialogContent,

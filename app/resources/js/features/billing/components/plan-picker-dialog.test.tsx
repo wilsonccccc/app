@@ -31,7 +31,7 @@ vi.mock("@/shared/hooks/use-timezones", () => {
     },
   };
 });
-vi.mock("@stripe/stripe-js", () => {
+vi.mock("@stripe/stripe-js/pure", () => {
   return {
     loadStripe: vi.fn(() => {
       return Promise.resolve(null);
