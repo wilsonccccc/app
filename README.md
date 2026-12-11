@@ -72,15 +72,15 @@ npm i @zilfu/sdk
 
 ## Repository
 
-| Path                  | What                                   |
-| --------------------- | -------------------------------------- |
-| `app/`                | Laravel + Inertia/React app            |
-| `landing/`            | Marketing site (React Router)          |
-| `packages/sdk/`       | `@zilfu/sdk` TypeScript SDK            |
-| `packages/cli/`       | `@zilfu/cli` command-line client       |
-| `packages/ui/`        | Shared UI components                   |
-| `packages/telemetry/` | Shared telemetry helpers               |
-| `docker/`             | Production images, ingress and backups |
+| Path                  | What                             |
+| --------------------- | -------------------------------- |
+| `app/`                | Laravel + Inertia/React app      |
+| `landing/`            | Marketing site (React Router)    |
+| `packages/sdk/`       | `@zilfu/sdk` TypeScript SDK      |
+| `packages/cli/`       | `@zilfu/cli` command-line client |
+| `packages/ui/`        | Shared UI components             |
+| `packages/telemetry/` | Shared telemetry helpers         |
+| `docker/`             | App server and ingress config    |
 
 ## License
 
