@@ -179,18 +179,14 @@ services:
     profiles: ["background"]
 
   postgres:
-    # Pin independently from TAG so app releases never upgrade PostgreSQL.
-    image: ${IMAGE_PREFIX:-zilfu}/postgres:${INFRA_TAG:?Set INFRA_TAG to the PostgreSQL image version}
-    build:
-      context: ./docker/postgres
+    # Bump within 18 only: a new major version needs a dump and restore.
+    image: postgres:18.3-trixie
     restart: unless-stopped
     logging: *logging
     environment:
       POSTGRES_DB: ${DB_DATABASE:?Set DB_DATABASE in app/.env.production}
       POSTGRES_USER: ${DB_USERNAME:?Set DB_USERNAME in app/.env.production}
       POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in app/.env.production}
-      # pgBackRest connects as the app role, which may not be named postgres.
-      PGBACKREST_PG1_USER: ${DB_USERNAME:?Set DB_USERNAME in app/.env.production}
     volumes:
       - postgres_data:/var/lib/postgresql
     healthcheck:

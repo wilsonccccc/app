@@ -7,6 +7,6 @@ import { exportApiSpec } from "./api-spec.mjs";
 exportApiSpec();
 execFileSync(
   "docker",
-  ["compose", "--env-file", "app/.env.production", "build", "app", "landing", "postgres"],
+  ["compose", "--env-file", "app/.env.production", "build", "app", "landing"],
   { cwd: fileURLToPath(new URL("../", import.meta.url)), stdio: "inherit" },
 );

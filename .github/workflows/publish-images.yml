@@ -30,17 +30,12 @@ jobs:
             context: .
             file: landing/Dockerfile
             target: runtime
-          - service: postgres
-            context: docker/postgres
-            file: docker/postgres/Dockerfile
-            target: ""
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           ref: v${{ inputs.version }}
           persist-credentials: false
       - name: Download the release API contract
-        if: matrix.service != 'postgres'
         uses: actions/download-artifact@v4
         with:
           name: api-spec-${{ inputs.version }}
