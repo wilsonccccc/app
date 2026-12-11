@@ -80,3 +80,12 @@ jobs:
     permissions:
       contents: read
       packages: write
+
+  self-hosting:
+    needs: [release, images]
+    uses: ./.github/workflows/self-hosting.yml
+    with:
+      version: ${{ needs.release.outputs.version }}
+    permissions:
+      contents: read
+      packages: read

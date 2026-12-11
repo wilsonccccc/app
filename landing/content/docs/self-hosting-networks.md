@@ -3,7 +3,7 @@ title: Connect networks
 description: Create the developer apps that let your own Zilfu server publish to each social network.
 section: Self-hosting
 order: 820
-updated_at: 2026-12-04
+updated_at: 2026-12-12
 ---
 
 Each network asks you to register an app before your server may publish. You do this once for each network, and you only need the networks you use.
@@ -20,11 +20,11 @@ For every network:
    ```
 
 3. Request the permissions listed below.
-4. Copy the app's id and secret into `app/.env.production`.
+4. Copy the app's id and secret into `.env`.
 5. Start Zilfu again:
 
    ```bash
-   docker compose --env-file app/.env.production --profile background up -d
+   docker compose up -d
    ```
 
 For example, for Instagram:

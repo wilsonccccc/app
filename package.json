@@ -9,7 +9,7 @@
     "release": "semantic-release",
     "release:dry-run": "semantic-release --dry-run",
     "spec:export": "node scripts/api-spec.mjs",
-    "build:images": "node --env-file=app/.env.production scripts/build-images.mjs",
+    "build:images": "node --env-file=.env scripts/build-images.mjs",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "format": "oxfmt",

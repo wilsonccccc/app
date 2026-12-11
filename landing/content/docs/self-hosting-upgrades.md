@@ -3,25 +3,24 @@ title: Upgrades and backups
 description: Update your own Zilfu server, back up its data, and find out why something does not work.
 section: Self-hosting
 order: 830
-updated_at: 2026-12-11
+updated_at: 2026-12-12
 ---
 
 ## Upgrade
 
-Every version is listed on the [releases page](https://github.com/zilfu/app/releases), with what changed. [Back up](#back-up) first, then run this in the Zilfu folder, with the version you want:
+Every version is listed on the [releases page](https://github.com/zilfu/app/releases), with what changed. [Back up](#back-up) first, then run this in your Zilfu folder:
 
 ```bash
-git fetch --tags
-git checkout v1.20.0
-
-pnpm install --frozen-lockfile
-(cd app && composer install)
-pnpm build:images
-
-docker compose --env-file app/.env.production run --rm migrate
-docker compose --env-file app/.env.production up -d
-docker compose --env-file app/.env.production --profile background up -d
+curl -fsSLO https://raw.githubusercontent.com/zilfu/app/main/docker-compose.yml
+docker compose pull
+docker compose up -d
 ```
+
+The first command gets the newest `docker-compose.yml`. Your `.env` stays as it is. Zilfu updates the database when it starts.
+
+To stay on one version, download the file of that version instead, by replacing `main` with it, such as `v1.21.0`. Then set `ZILFU_VERSION=1.21.0` in `.env`.
+
+If you [run changed code](/docs/self-hosting#run-changed-code), get the new code with `git pull` instead, then install, build and start again.
 
 Posts that are due while Zilfu is restarting go out as soon as it is back.
 
@@ -31,16 +30,16 @@ Posts that are due while Zilfu is restarting go out as soon as it is back.
 
 Back up three things:
 
-| What                  | Why                                                     |
-| --------------------- | ------------------------------------------------------- |
-| The database          | Posts, accounts, team, and analytics                    |
-| `app/.env.production` | Without `APP_KEY`, the saved connections cannot be read |
-| Your storage bucket   | Images and videos                                       |
+| What                | Why                                                     |
+| ------------------- | ------------------------------------------------------- |
+| The database        | Posts, accounts, team, and analytics                    |
+| `.env`              | Without `APP_KEY`, the saved connections cannot be read |
+| Your storage bucket | Images and videos                                       |
 
 To save the database to a file:
 
 ```bash
-docker compose --env-file app/.env.production exec -T postgres \
+docker compose exec -T postgres \
   sh -c 'pg_dump -U "$POSTGRES_USER" -Fc "$POSTGRES_DB"' > zilfu.dump
 ```
 
@@ -49,7 +48,7 @@ Keep the copy on another machine, and try to restore it once before you depend o
 ## Check that Zilfu is healthy
 
 ```bash
-docker compose --env-file app/.env.production --profile background ps
+docker compose ps
 ```
 
 You should see these parts running:
@@ -63,7 +62,6 @@ You should see these parts running:
 | `publisher` | Publishes posts                                 |
 | `worker`    | Sends email and webhooks                        |
 | `sync`      | Collects comments, analytics, and earlier posts |
-| `landing`   | The marketing and documentation pages           |
 
 For automatic checks, use `https://social.example.com/api/health`. It answers `200` when the app and the database work, and `503` when the database is down.
 
@@ -72,12 +70,12 @@ For automatic checks, use `https://social.example.com/api/health`. It answers `2
 Read the messages of one part:
 
 ```bash
-docker compose --env-file app/.env.production logs --tail 100 publisher
+docker compose logs --tail 100 publisher
 ```
 
 | What you see                              | Likely cause                                                                        |
 | ----------------------------------------- | ----------------------------------------------------------------------------------- |
-| Posts stay **Scheduled** after their time | `scheduler` or `publisher` is not running. Start them with `--profile background`   |
+| Posts stay **Scheduled** after their time | `scheduler` or `publisher` is not running. Start them with `docker compose up -d`   |
 | The app asks you to choose a plan         | Run [`plan:gift`](/docs/self-hosting#4-create-your-account) for that account        |
 | Uploads fail in the browser               | The CORS rule of your [bucket](/docs/self-hosting-configuration#storage) is missing |
 | A network cannot load your image          | `AWS_URL` is not public                                                             |

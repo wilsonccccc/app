@@ -1,0 +1,77 @@
+name: Self-hosting
+
+# Installs docker-compose.yml the way the docs describe and checks that every
+# part starts. Pull requests run the newest image; releases their own.
+on:
+  pull_request:
+    paths:
+      - docker-compose.yml
+      - app/.env.example
+      - .github/workflows/self-hosting.yml
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  start:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: read
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: ${{ inputs.version && format('v{0}', inputs.version) || '' }}
+          persist-credentials: false
+      # Needed while the image is private; harmless once it is public.
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install like the docs
+        run: |
+          mkdir "$RUNNER_TEMP/zilfu"
+          cp docker-compose.yml "$RUNNER_TEMP/zilfu/"
+          cp app/.env.example "$RUNNER_TEMP/zilfu/.env"
+          cd "$RUNNER_TEMP/zilfu"
+          set_env() {
+            if grep -q "^$1=" .env; then sed -i "s|^$1=.*|$1=$2|" .env; else echo "$1=$2" >> .env; fi
+          }
+          set_env APP_KEY "base64:$(openssl rand -base64 32)"
+          set_env APP_URL http://localhost
+          set_env DB_DATABASE zilfu
+          set_env DB_USERNAME zilfu
+          set_env DB_PASSWORD "$(openssl rand -hex 16)"
+          if [ -n "$VERSION" ]; then set_env ZILFU_VERSION "$VERSION"; fi
+          docker compose up -d
+      - name: Wait for the app
+        working-directory: ${{ runner.temp }}/zilfu
+        run: |
+          for _ in $(seq 100); do
+            curl -fsS http://localhost/api/health && exit 0
+            sleep 3
+          done
+          exit 1
+      - name: Check every part
+        working-directory: ${{ runner.temp }}/zilfu
+        run: |
+          test "$(docker compose ps --all --format '{{.ExitCode}}' migrate)" = 0
+          running=$(docker compose ps --status running --services)
+          for service in app ingress postgres worker publisher sync scheduler; do
+            grep -qx "$service" <<< "$running" || { echo "$service is not running" >&2; exit 1; }
+          done
+      - name: Show logs
+        if: failure()
+        working-directory: ${{ runner.temp }}/zilfu
+        run: |
+          docker compose ps --all
+          docker compose logs --tail 200

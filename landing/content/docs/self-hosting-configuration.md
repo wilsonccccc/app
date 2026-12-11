@@ -3,16 +3,14 @@ title: Configuration
 description: The settings you need to run Zilfu on your own server, including storage, email, and sign-in.
 section: Self-hosting
 order: 810
-updated_at: 2026-12-11
+updated_at: 2026-12-12
 ---
 
-All settings live in `app/.env.production`. After a change, start Zilfu again so it reads them:
+All settings live in `.env`, in your Zilfu folder. After a change, start Zilfu again so it reads them:
 
 ```bash
-docker compose --env-file app/.env.production --profile background up -d
+docker compose up -d
 ```
-
-Settings that start with `VITE_` are built into the app. After changing one, run `pnpm build:images` first.
 
 ## Required
 
@@ -25,15 +23,13 @@ Settings that start with `VITE_` are built into the app. After changing one, run
 
 ## Public address
 
-| Setting                 | Value                                                        |
-| ----------------------- | ------------------------------------------------------------ |
-| `SITE_ADDRESS`          | Your domain, without `https://`                              |
-| `HTTP_BIND`             | `0.0.0.0:80`                                                 |
-| `HTTPS_BIND`            | `0.0.0.0:443`                                                |
-| `SESSION_SECURE_COOKIE` | `true`                                                       |
-| `LANDING_ADDRESS`       | Optional. A domain for the marketing and documentation pages |
+| Setting                   | Value                                                                    |
+| ------------------------- | ------------------------------------------------------------------------ |
+| `SITE_ADDRESS`            | Your domain, without `https://`                                          |
+| `SESSION_SECURE_COOKIE`   | `true`                                                                   |
+| `HTTP_BIND`, `HTTPS_BIND` | Optional. The ports Zilfu listens on: `80` and `443` unless you set them |
 
-Without these, Zilfu is only reachable on the server itself, at `http://localhost:8080`. That is fine for a look around, but most networks only work with a public HTTPS address.
+Without `SITE_ADDRESS`, Zilfu answers on plain HTTP at port 80. That is fine for a look around, but most networks only work with a public HTTPS address. To keep Zilfu on the server itself, set `HTTP_BIND=127.0.0.1:8080` and open `http://localhost:8080`.
 
 ## Storage
 
@@ -87,6 +83,8 @@ MAIL_FROM_NAME=Zilfu
 | `SENTRY_LARAVEL_DSN`, `SENTRY_BROWSER_DSN`                        | Sends errors to your Sentry project                                                                                                    |
 | The `STRIPE_` settings                                            | Paid plans. You only need them if you sell access to others                                                                            |
 | `MEDIA_VIDEO_MAX_BYTES`, `MEDIA_IMAGE_MAX_BYTES`                  | Other size limits for media                                                                                                            |
+| `ZILFU_VERSION`                                                   | Runs one version, such as `1.21.0`, instead of the newest                                                                              |
+| `ZILFU_IMAGE`                                                     | Runs another image, such as [your own build](/docs/self-hosting#run-changed-code)                                                      |
 
 Leave the settings for PostHog, Crisp, and Resend segments empty. They belong to zilfu.app.
 
@@ -95,18 +93,19 @@ Leave the settings for PostHog, Crisp, and Resend segments empty. They belong to
 Assistants that use an API key work without any setup. The Claude connector signs in instead, and needs two keys:
 
 ```bash
-(cd app && php artisan passport:keys)
+openssl genrsa -out oauth-private.key 4096
+openssl rsa -in oauth-private.key -pubout -out oauth-public.key
 ```
 
-Copy the content of `app/storage/oauth-private.key` and `app/storage/oauth-public.key` into `PASSPORT_PRIVATE_KEY` and `PASSPORT_PUBLIC_KEY`, in quotes. If you change them later, Claude has to connect again.
+Copy the content of `oauth-private.key` and `oauth-public.key` into `PASSPORT_PRIVATE_KEY` and `PASSPORT_PUBLIC_KEY`, in quotes. Then delete the two files. If you change the keys later, Claude has to connect again.
 
 ## Become an administrator
 
 An administrator can open `/backoffice` to see users, give them access, and check incoming messages from networks. Look up your user number, then use it in the second command:
 
 ```bash
-docker compose --env-file app/.env.production exec app php artisan tinker \
+docker compose exec app php artisan tinker \
   --execute="echo App\Models\User::where('email', 'you@example.com')->value('id');"
 
-docker compose --env-file app/.env.production exec app php artisan app:admin 1
+docker compose exec app php artisan app:admin 1
 ```
