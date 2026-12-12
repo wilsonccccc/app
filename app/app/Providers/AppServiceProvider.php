@@ -299,6 +299,15 @@ class AppServiceProvider extends ServiceProvider
             return Limit::perMinute(30)->by('link-preview|'.$request->user()->id);
         });
 
+        /**
+         * A new invitation emails an address of the sender's choosing. The team
+         * quota caps how many can be pending, not how often one is sent and
+         * revoked, so this is what keeps the route from being a mail cannon.
+         */
+        RateLimiter::for('invite', function (Request $request) {
+            return Limit::perMinute(20)->by('invite|'.$request->user()->id);
+        });
+
         RateLimiter::for('invite-resend', function (Request $request) {
             $invitation = $request->route('invitation');
             $key = is_object($invitation) ? $invitation->id : $request->user()->id;
