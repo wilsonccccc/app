@@ -3,19 +3,22 @@
         "claude_code",
         "codex"
     ],
+    "cloud": false,
     "guidelines": true,
     "herd_mcp": false,
     "mcp": true,
     "nightwatch_mcp": false,
     "sail": false,
     "skills": [
+        "infer-conventions",
         "cashier-stripe-development",
+        "laravel-best-practices",
+        "testing-best-practices",
         "mcp-development",
         "passport-development",
         "pennant-development",
         "socialite-development",
-        "pest-testing",
-        "inertia-react-development",
-        "tailwindcss-development"
+        "tailwindcss-development",
+        "inertia-react-development"
     ]
 }

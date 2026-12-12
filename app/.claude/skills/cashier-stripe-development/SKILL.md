@@ -33,9 +33,9 @@ For deeper guidance on specific topics, read the relevant reference file before 
 ### Installation
 
 ```bash
-php artisan vendor:publish --tag=&quot;cashier-migrations&quot;
+php artisan vendor:publish --tag="cashier-migrations"
 php artisan migrate
-php artisan vendor:publish --tag=&quot;cashier-config&quot;
+php artisan vendor:publish --tag="cashier-config"
 ```
 
 ### Environment Variables
