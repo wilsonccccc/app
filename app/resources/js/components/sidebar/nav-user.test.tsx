@@ -61,7 +61,6 @@ async function openMenu({
         email: "ada@example.com",
         email_verified_at: null,
         is_admin: isAdmin,
-        is_app_owner: isAdmin,
       },
       spaces: [{ id: 1, name: "Space", is_owner: isOwner, role, permissions }],
     },
@@ -83,7 +82,7 @@ async function openMenu({
 
 /** The way in to /backoffice. It is the only entry point the section has, so
  * losing it from this menu makes the whole thing URL-only again. */
-it("offers the backoffice to the app owner", async () => {
+it("offers the backoffice to an administrator", async () => {
   await openMenu({ isAdmin: true });
 
   expect(screen.getByRole("menuitem", { name: "Backoffice" })).toHaveAttribute(

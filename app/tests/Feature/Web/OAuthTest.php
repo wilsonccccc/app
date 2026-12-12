@@ -398,11 +398,11 @@ it('connects a new X account', function () {
  * Leaving a platform's keys unset is how it is switched off, for everyone and
  * for reconnects too: there is no app for the provider to authorize against.
  */
-it('refuses connects and reconnects for a social whose keys are unset, even for the app owner', function () {
+it('refuses connects and reconnects for a social whose keys are unset, even for an administrator', function () {
     disableSocial('x');
 
-    foreach ([false, true] as $isAppOwner) {
-        $user = $isAppOwner ? User::factory()->appOwner()->create() : User::factory()->create();
+    foreach ([false, true] as $isAdmin) {
+        $user = $isAdmin ? User::factory()->admin()->create() : User::factory()->create();
         $space = Space::factory()->for($user)->create();
         $account = Account::factory()->for($space)->x()->create();
 

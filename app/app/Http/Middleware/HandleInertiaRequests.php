@@ -55,7 +55,6 @@ class HandleInertiaRequests extends Middleware
                     $request->user()->toArray(),
                     [
                         'is_admin' => $request->user()->isAdmin(),
-                        'is_app_owner' => $request->user()->isAppOwner(),
                     ]
                 ) : null,
                 'spaces' => function () use ($request) {

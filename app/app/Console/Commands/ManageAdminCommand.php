@@ -9,7 +9,7 @@ class ManageAdminCommand extends Command
 {
     protected $signature = 'app:admin {user : The ID of an existing user} {--revoke : Revoke administrator access}';
 
-    protected $description = 'Grant or revoke administrator and app-owner access for an existing user';
+    protected $description = 'Grant or revoke administrator access for an existing user';
 
     public function handle(): int
     {

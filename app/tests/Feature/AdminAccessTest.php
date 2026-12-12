@@ -8,15 +8,13 @@ it('does not grant privileges through signup fields or an administrator-looking 
         'email' => 'owner@example.com',
         'password' => 'password123',
         'is_admin' => true,
-        'is_app_owner' => true,
     ])->assertRedirect('/paywall');
 
     $user = User::where('email', 'owner@example.com')->sole();
     $target = User::factory()->create();
 
     expect($user->email_verified_at)->toBeNull()
-        ->and($user->isAdmin())->toBeFalse()
-        ->and($user->isAppOwner())->toBeFalse();
+        ->and($user->isAdmin())->toBeFalse();
 
     $this->get('/backoffice')->assertForbidden();
     $this->post("/backoffice/users/{$target->id}/impersonate")->assertForbidden();
@@ -32,8 +30,7 @@ it('prevents mass assignment of administrator access', function () {
         'is_admin' => true,
     ]);
 
-    expect($user->fresh()->isAdmin())->toBeFalse()
-        ->and($user->fresh()->isAppOwner())->toBeFalse();
+    expect($user->fresh()->isAdmin())->toBeFalse();
 });
 
 it('keeps privileges attached to the user record when email addresses change', function () {
@@ -42,9 +39,7 @@ it('keeps privileges attached to the user record when email addresses change', f
     $other = User::factory()->create(['email' => 'owner@example.com']);
 
     expect($admin->fresh()->isAdmin())->toBeTrue()
-        ->and($admin->fresh()->isAppOwner())->toBeTrue()
-        ->and($other->isAdmin())->toBeFalse()
-        ->and($other->isAppOwner())->toBeFalse();
+        ->and($other->isAdmin())->toBeFalse();
 
     $this->actingAs($admin->fresh())
         ->get('/backoffice')->assertRedirectToRoute('backoffice.users');

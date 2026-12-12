@@ -4,7 +4,6 @@ export type User = {
   email: string;
   email_verified_at: string | null;
   is_admin: boolean;
-  is_app_owner: boolean;
 };
 
 /**

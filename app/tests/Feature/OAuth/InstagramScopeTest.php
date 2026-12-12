@@ -8,7 +8,4 @@ it('requests instagram_business_manage_comments for every user', function () {
 
     $this->actingAs(User::factory()->create(['email' => 'someone@example.com']));
     expect($driver->getAuthUrl('state-1'))->toContain('instagram_business_manage_comments');
-
-    $this->actingAs(User::factory()->appOwner()->create());
-    expect($driver->getAuthUrl('state-2'))->toContain('instagram_business_manage_comments');
 });

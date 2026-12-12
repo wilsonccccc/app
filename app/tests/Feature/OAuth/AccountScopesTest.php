@@ -79,7 +79,7 @@ it('maps a denied scope onto the capability that needs it', function () {
 
 it('names the inbox to an ordinary customer, now that they can open it', function () {
     // Threads keys the inbox off threads_read_replies. This used to resolve to
-    // an empty list for everyone but the app owner.
+    // an empty list for ordinary customers.
     $account = Account::factory()->threads()->create();
 
     $this->scopes->recordCapabilityDenied($account, AccountCapability::Inbox);
