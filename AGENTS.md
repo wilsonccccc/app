@@ -65,14 +65,78 @@ pnpm --dir packages/cli typecheck   # after the SDK build
 
 - Commit messages follow Conventional Commits. The whole message is lowercase, the scope is required, and no line is longer than 100 characters: `fix(app): keep drafts after sign-out`. Common scopes are `app`, `landing`, `sdk`, `cli`, `ui`, `telemetry` and `all`.
 - A git hook checks each message when you commit; `pnpm install` sets it up. CI does not check messages, so never skip the hook.
-- Pull request titles follow the same rules, because a squash merge of several commits uses the title as the commit message.
 - The type decides what merging to `main` releases:
   - `feat` makes a minor release.
   - `fix`, `perf`, `refactor`, `chore(deps)` and `build(deps)` make a patch release.
   - `docs`, `test`, `ci`, `style`, other `build` and other `chore` commits release nothing.
-  - A `!` before the colon, as in `feat(app)!: drop the old api`, makes a major release. Use it only when the maintainers agree.
+  - A `!` before the colon, as in `feat(app)!: drop the old api`, or a `BREAKING CHANGE:` footer, makes a major release. Use either only when the maintainers agree.
 - Never bump versions, tag or write release notes: the release workflow does it.
-- Keep each pull request to one change. Say what changed, why, and which checks you ran.
+- Pull requests are merged by squash or rebase, so every commit message ends up on `main`.
+
+### Commits
+
+Keep each commit atomic: one logical change that makes sense on its own and can be reverted on its own.
+
+- Each commit builds and passes the checks. Never leave a broken commit for a later one to fix.
+- Put a change's tests, docs and `app/.env.example` settings in the same commit as the change.
+- Keep unrelated work apart. A refactor the change needs goes in its own commit, before the change. Formatting, renames and fixes you spot along the way go in their own commits, or in their own pull request.
+- The subject says what the commit does, not which files it touches: `fix(app): keep drafts after sign-out`, not `fix(app): update draft controller`.
+- Add a body when the subject can't explain why: what was wrong, and why this is the fix.
+- Before you ask for review, fold `wip` and `fix typo` commits into the commits they belong to. Once review starts, push new commits instead of rewriting, and give each a real message, not `address review`.
+- A small change is often one commit. That's fine.
+
+### Pull requests
+
+- Keep each pull request to one change. Open another for anything unrelated.
+- The title follows the commit rules. A squash merge uses it as the commit on `main`, and the release notes list it, so write it for the people who use Zilfu.
+- Write the description in the format below. Keep every section except Screenshots, which you drop when nothing visible changed. Write "None" under Breaking changes when there are none.
+- Summary, Why and Product changes are for anyone, including people who don't code: plain words, no class names. Technical changes is for reviewers: name the files, models, routes, migrations, jobs, settings and dependencies.
+- Checks lists only what you ran. Tick what passed, and leave unticked anything you couldn't run, with the reason.
+- Screenshots and recordings use test data only.
+- Update the description when later commits change what it says.
+
+```markdown
+## Summary
+
+<One to three sentences: what changes for people who use Zilfu.>
+
+Closes #<issue, when there is one>
+
+## Why
+
+<The problem: who hits it, when, and what happens today. For a bug, its cause.>
+
+## Product changes
+
+- <What people see or can do differently: screens, settings, emails, and API, SDK or CLI behavior.>
+
+## Technical changes
+
+- <What changed in the code, and why it's built this way.>
+- <Alternatives you ruled out, when a reviewer would ask.>
+
+## Breaking changes
+
+<Migrations, new settings, changed API responses, and anything people who run Zilfu or use the API must do. Or "None".>
+
+## How to test
+
+1. <Steps a reviewer can follow, in the running app where possible.>
+2. <What they should see.>
+
+## Screenshots
+
+<Before and after, for changes people can see.>
+
+## Checks
+
+- [x] `<command you ran>`
+- [ ] `<command you couldn't run>`: <why>
+
+## Release
+
+<What merging releases, from the title's type: a minor, patch or major release, or nothing.>
+```
 
 ## Public repository
 
