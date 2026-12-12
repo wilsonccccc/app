@@ -142,6 +142,27 @@ it('publishes an armed comment as a linkedin comment', function () {
     );
 });
 
+it('errors a comment on a platform that takes no follow-up comment instead of calling the api', function () {
+    Http::fake();
+
+    $account = Account::factory()->x()->create();
+    $post = Post::factory()->published()->create([
+        'account_id' => $account->id,
+        'metadata' => ['platform_id' => 'tweet-1'],
+    ]);
+
+    $comment = ScheduledComment::factory()->scheduled()->create([
+        'post_id' => $post->id,
+        'account_id' => $account->id,
+        'reply_to_platform_id' => 'tweet-1',
+    ]);
+
+    (new PublishComment($comment))->handle(app(PublishManager::class));
+
+    Http::assertNothingSent();
+    expect($comment->fresh()->status)->toBe(ScheduledCommentStatus::Error);
+});
+
 it('does not re-publish a comment that already has a platform id', function () {
     Http::fake();
 
