@@ -8,7 +8,6 @@ use App\Enums\OrganizationRole;
 use App\Enums\Plan;
 use App\Enums\PostStatus;
 use App\Enums\SpacePermission;
-use App\Http\Controllers\Api\QueueController;
 use App\Http\Resources\AccountResource;
 use App\Http\Resources\SlotResource;
 use App\Http\Resources\WebhookResource;
@@ -26,6 +25,7 @@ use App\Services\OAuth\AccountScopes;
 use App\Services\OAuth\OAuthManager;
 use App\Services\PlatformStatus;
 use App\Services\PostQuota;
+use App\Services\Posts\FreeSlots;
 use App\Support\ApiSettingsProps;
 use App\Support\Branding;
 use Illuminate\Http\Request;
@@ -600,7 +600,7 @@ class HandleInertiaRequests extends Middleware
                             $space->slots()->orderBy('day_of_week')->orderBy('time')->get()
                         )->resolve($request),
                     ],
-                    'availableSlots' => app(QueueController::class)($space)->getData(true)['data'],
+                    'availableSlots' => app(FreeSlots::class)->upcoming($space),
                 ],
             ];
         }
