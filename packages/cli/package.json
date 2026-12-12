@@ -1,6 +1,6 @@
 {
   "name": "@zilfu/cli",
-  "version": "1.20.4",
+  "version": "1.21.0",
   "description": "Official command-line interface for the Zilfu API",
   "license": "AGPL-3.0-only",
   "repository": {
@@ -27,7 +27,7 @@
     "prepublishOnly": "pnpm -w lint && pnpm typecheck && pnpm build"
   },
   "dependencies": {
-    "@zilfu/sdk": "^1.20.4",
+    "@zilfu/sdk": "^1.21.0",
     "citty": "^0.2.2"
   },
   "devDependencies": {
