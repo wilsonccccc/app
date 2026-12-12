@@ -922,3 +922,23 @@ it('repairs a pre-existing fragment after batched reconciliation ingests its par
         ->and($nestedFragment->fresh()->thread_root_remote_id)->toBe('rc-1')
         ->and(InboxComment::where('thread_root_remote_id', 'rc-1')->count())->toBe(4);
 });
+
+it('no-ops an already queued sync once its social is disabled', function () {
+    disableSocial('threads');
+
+    Http::fake();
+
+    $account = Account::factory()->threads()->create();
+    $post = Post::factory()->published()->create([
+        'account_id' => $account->id,
+        'user_id' => $account->space->user_id,
+        'metadata' => ['platform_id' => 'media-1'],
+        'comments_synced_at' => null,
+    ]);
+
+    runSync($account);
+
+    Http::assertNothingSent();
+
+    expect($post->fresh()->comments_synced_at)->toBeNull();
+});

@@ -48,6 +48,12 @@ class ImportRecentPosts implements ShouldQueue
      */
     public function handle(ImportManager $imports, OAuthManager $oauth, ImportPost $action): void
     {
+        // A social switched off by leaving its OAuth keys unset is skipped,
+        // including jobs queued before the keys were removed.
+        if (! $oauth->isEnabled($this->account->social)) {
+            return;
+        }
+
         try {
             $oauth->ensureFreshToken($this->account);
         } catch (OAuthRefreshException $e) {

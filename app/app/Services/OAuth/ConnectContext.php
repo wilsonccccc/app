@@ -14,9 +14,9 @@ use Illuminate\Http\RedirectResponse;
  * arriving through a ConnectLink with no Zilfu login at all.
  *
  * The provider round trip, the account writes and the page picker are the
- * same for both; what differs is who authorizes it, whose rollout access
- * decides the platforms, and where the person lands afterwards. Those three
- * answers live here so the controllers ask instead of branching.
+ * same for both; what differs is who authorizes it and where the person lands
+ * afterwards. Those two answers live here so the controllers ask instead of
+ * branching.
  */
 final class ConnectContext
 {
@@ -39,16 +39,6 @@ final class ConnectContext
     public function isGuest(): bool
     {
         return $this->link !== null;
-    }
-
-    /**
-     * Whose rollout access decides what may be connected. For a client it is
-     * the member who minted the link: the link offers exactly what they could
-     * have connected themselves.
-     */
-    public function gateUser(): User
-    {
-        return $this->member ?? $this->link->creator;
     }
 
     /**

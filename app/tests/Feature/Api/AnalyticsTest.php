@@ -133,7 +133,7 @@ it('lets a read-only member read analytics', function () {
 });
 
 it('reports a paused platform with its catalogue intact', function () {
-    config()->set('analytics.disabled_socials', ['x']);
+    disableSocial('x');
 
     $x = Account::factory()->x()->for($this->space)->create(['analytics_fetched_at' => now()]);
     publishForReport($x, ['impressions' => 100, 'likes' => 4]);

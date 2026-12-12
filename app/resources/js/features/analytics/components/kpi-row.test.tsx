@@ -176,10 +176,10 @@ describe("KpiRow", () => {
   });
 
   /**
-   * `ANALYTICS_DISABLED_SOCIALS` defaults to `x`, so in production every X
-   * account is paused. The payload still carries the impressions and likes
-   * collected before the pause — the REST API and MCP both print them — and
-   * the page blanking all four tiles was the page alone disagreeing.
+   * A network whose OAuth keys are unset on the server is paused. The payload
+   * still carries the impressions and likes collected before the pause — the
+   * REST API and MCP both print them — and the page blanking all four tiles
+   * was the page alone disagreeing.
    */
   it("still shows a paused figure, with the caveat attached", () => {
     const paused: MetricStatus = "paused";

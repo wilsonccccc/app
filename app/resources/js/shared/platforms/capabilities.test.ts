@@ -5,7 +5,6 @@ import {
   commentLimitAcrossSocials,
   commentLimitForSocial,
   replyCapableSocialsSentence,
-  supportsConnect,
   supportsInbox,
   supportsScheduledComment,
 } from "./capabilities";
@@ -28,49 +27,6 @@ describe("supportsScheduledComment", () => {
     // and no Inbox — not even for the owner.
     expect(supportsScheduledComment("youtube", { isAppOwner: true })).toBe(false);
     expect(supportsInbox("youtube")).toBe(false);
-  });
-});
-
-describe("supportsConnect", () => {
-  /** The shape the server shares: six socials rolled out, YouTube owner-only. */
-  const connect = {
-    supported: ["threads", "instagram", "facebook", "linkedin", "tiktok", "pinterest", "youtube"],
-    enabled: ["threads", "instagram", "facebook", "linkedin", "tiktok", "pinterest"],
-  };
-
-  it("is on for every platform the server has rolled out", () => {
-    for (const social of connect.enabled) {
-      expect(supportsConnect(social, connect)).toBe(true);
-      expect(supportsConnect(social, connect, { isAppOwner: false })).toBe(true);
-    }
-  });
-
-  it("keeps a driver that is built but not rolled out behind the app-owner flag", () => {
-    expect(supportsConnect("youtube", connect)).toBe(false);
-    expect(supportsConnect("youtube", connect, { isAppOwner: false })).toBe(false);
-    expect(supportsConnect("youtube", connect, { isAppOwner: true })).toBe(true);
-  });
-
-  it("does not offer a reconnect-only social for a new connection, even to the owner", () => {
-    expect(supportsConnect("x", connect)).toBe(false);
-    expect(supportsConnect("x", connect, { isAppOwner: true })).toBe(false);
-  });
-
-  // Not even for the owner: without a driver the redirect answers "is not
-  // available yet", so offering the tile would only produce a dead end.
-  it("is off for a social the server has no driver for", () => {
-    expect(supportsConnect("myspace", connect, { isAppOwner: true })).toBe(false);
-  });
-
-  /**
-   * Fails closed. OAuthManager::connectEnabled() yields an empty list when the
-   * config is missing or malformed, and the grid must go dark with it rather
-   * than fall back to offering everything.
-   */
-  it("offers nothing when the server rolls out nothing", () => {
-    const dark = { supported: connect.supported, enabled: [] };
-
-    expect(supportsConnect("threads", dark)).toBe(false);
   });
 });
 

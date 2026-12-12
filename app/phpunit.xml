@@ -18,7 +18,6 @@
         </include>
     </source>
     <php>
-        <env name="ANALYTICS_DISABLED_SOCIALS" value=""/>
         <env name="APP_ENV" value="testing"/>
         <!-- Pinned so assertions on product copy do not depend on whose .env is
              present. CI copies .env.example, whose Laravel default titled the
@@ -31,6 +30,33 @@
         <env name="CACHE_STORE" value="array"/>
         <env name="DB_CONNECTION" value="sqlite"/>
         <env name="DB_DATABASE" value=":memory:"/>
+        <!-- A social platform is enabled only when its OAuth client id, secret
+             and redirect URI are set (OAuthManager::isEnabled). Every one gets test keys, so every one
+             is on; a test switches one off with disableSocial(). -->
+        <env name="FACEBOOK_CLIENT_ID" value="test-facebook-client-id"/>
+        <env name="FACEBOOK_CLIENT_SECRET" value="test-facebook-client-secret"/>
+        <env name="FACEBOOK_REDIRECT_URI" value="https://zilfu.test/oauth/callback"/>
+        <env name="INSTAGRAM_CLIENT_ID" value="test-instagram-client-id"/>
+        <env name="INSTAGRAM_CLIENT_SECRET" value="test-instagram-client-secret"/>
+        <env name="INSTAGRAM_REDIRECT_URI" value="https://zilfu.test/oauth/callback"/>
+        <env name="LINKEDIN_CLIENT_ID" value="test-linkedin-client-id"/>
+        <env name="LINKEDIN_CLIENT_SECRET" value="test-linkedin-client-secret"/>
+        <env name="LINKEDIN_REDIRECT_URI" value="https://zilfu.test/oauth/callback"/>
+        <env name="PINTEREST_CLIENT_ID" value="test-pinterest-client-id"/>
+        <env name="PINTEREST_CLIENT_SECRET" value="test-pinterest-client-secret"/>
+        <env name="PINTEREST_REDIRECT_URI" value="https://zilfu.test/oauth/callback"/>
+        <env name="THREADS_CLIENT_ID" value="test-threads-client-id"/>
+        <env name="THREADS_CLIENT_SECRET" value="test-threads-client-secret"/>
+        <env name="THREADS_REDIRECT_URI" value="https://zilfu.test/oauth/callback"/>
+        <env name="TIKTOK_CLIENT_KEY" value="test-tiktok-client-key"/>
+        <env name="TIKTOK_CLIENT_SECRET" value="test-tiktok-client-secret"/>
+        <env name="TIKTOK_REDIRECT_URI" value="https://zilfu.test/oauth/callback"/>
+        <env name="X_CLIENT_ID" value="test-x-client-id"/>
+        <env name="X_CLIENT_SECRET" value="test-x-client-secret"/>
+        <env name="X_REDIRECT_URI" value="https://zilfu.test/oauth/callback"/>
+        <env name="YOUTUBE_CLIENT_ID" value="test-youtube-client-id"/>
+        <env name="YOUTUBE_CLIENT_SECRET" value="test-youtube-client-secret"/>
+        <env name="YOUTUBE_REDIRECT_URI" value="https://zilfu.test/oauth/callback"/>
         <env name="MAIL_MAILER" value="array"/>
         <env name="PENNANT_STORE" value="array"/>
         <env name="QUEUE_CONNECTION" value="sync"/>

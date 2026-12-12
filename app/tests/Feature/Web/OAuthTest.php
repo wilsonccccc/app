@@ -348,59 +348,131 @@ it('keeps an X reconnect redirect under the state length X accepts', function ()
         ->and(OAuthState::decode($query['state'])['reconnect_sid'])->toBe('1234567890123456789');
 });
 
-it('offers X only for reconnecting an existing account, including for the app owner', function () {
-    $manager = app(OAuthManager::class);
+it('offers X for new connections and reconnects once its keys are set', function () {
+    $space = Space::factory()->create();
 
-    expect($manager->supported())->toContain('x')
-        ->and($manager->connectSupported())->not->toContain('x')
-        ->and($manager->connectEnabled())->not->toContain('x');
+    $this->actingAs($space->user)
+        ->withCookie('space_id', (string) $space->id)
+        ->get('/oauth/redirect?social=x')
+        ->assertRedirectContains('x.com/i/oauth2/authorize');
+
+    $account = Account::factory()->for($space)->x()->create();
+
+    $this->actingAs($space->user)
+        ->withCookie('space_id', (string) $space->id)
+        ->get("/oauth/redirect?social=x&reconnect={$account->id}")
+        ->assertRedirectContains('x.com/i/oauth2/authorize');
+});
+
+it('connects a new X account', function () {
+    Queue::fake();
+    Http::fake([
+        'api.x.com/2/oauth2/token' => Http::response([
+            'access_token' => 'x-token',
+            'refresh_token' => 'x-refresh',
+            'expires_in' => 7200,
+        ]),
+        'api.x.com/2/users/me*' => Http::response([
+            'data' => ['id' => 'x-profile-new', 'username' => 'newcomer'],
+        ]),
+    ]);
+
+    $space = Space::factory()->create();
+
+    $location = $this->actingAs($space->user)
+        ->withCookie('space_id', (string) $space->id)
+        ->get('/oauth/redirect?social=x')
+        ->headers->get('Location');
+
+    parse_str((string) parse_url((string) $location, PHP_URL_QUERY), $query);
+
+    $this->actingAs($space->user)
+        ->get('/oauth/callback?code=test-code&state='.urlencode($query['state']))
+        ->assertRedirect(SettingsPanel::accounts())
+        ->assertSessionHas('oauth_success');
+
+    expect($space->accounts()->where('social', 'x')->sole()->sid)->toBe('x-profile-new');
+});
+
+/**
+ * Leaving a platform's keys unset is how it is switched off, for everyone and
+ * for reconnects too: there is no app for the provider to authorize against.
+ */
+it('refuses connects and reconnects for a social whose keys are unset, even for the app owner', function () {
+    disableSocial('x');
 
     foreach ([false, true] as $isAppOwner) {
         $user = $isAppOwner ? User::factory()->appOwner()->create() : User::factory()->create();
         $space = Space::factory()->for($user)->create();
-
-        $this->actingAs($user)
-            ->withCookie('space_id', (string) $space->id)
-            ->get('/oauth/redirect?social=x')
-            ->assertRedirect(SettingsPanel::accounts())
-            ->assertSessionHas('oauth_error', 'X is not available yet.');
-
-        $this->actingAs($user)
-            ->withCookie('space_id', (string) $space->id)
-            ->get('/oauth/redirect?social=x&reconnect=999999')
-            ->assertRedirect(SettingsPanel::accounts())
-            ->assertSessionHas('oauth_error', 'X is not available yet.');
-
         $account = Account::factory()->for($space)->x()->create();
 
-        $this->actingAs($user)
-            ->withCookie('space_id', (string) $space->id)
-            ->get("/oauth/redirect?social=x&reconnect={$account->id}")
-            ->assertRedirectContains('x.com/i/oauth2/authorize');
-
-        $this->actingAs($user)
-            ->withCookie('space_id', (string) $space->id)
-            ->get('/posts')
-            ->assertInertia(fn ($page) => $page
-                ->where('connect_socials.supported', $manager->connectSupported())
-                ->where('connect_socials.enabled', $manager->connectEnabled()));
+        foreach (['', "&reconnect={$account->id}"] as $reconnect) {
+            $this->actingAs($user)
+                ->withCookie('space_id', (string) $space->id)
+                ->get('/oauth/redirect?social=x'.$reconnect)
+                ->assertRedirect(SettingsPanel::accounts())
+                ->assertSessionHas('oauth_error', 'X is not available yet.');
+        }
     }
 });
 
-it('refuses a new or stale X connection at callback time', function () {
-    $owner = User::factory()->appOwner()->create();
-    $space = Space::factory()->for($owner)->create();
+it('treats a blank key as unset', function () {
+    config(['services.x.client_secret' => '']);
 
-    foreach ([null, 'deleted-x-profile'] as $reconnectSid) {
-        $state = OAuthState::encode('x', $space->id, $owner->id, null, null, $reconnectSid);
+    $manager = app(OAuthManager::class);
 
-        $this->actingAs($owner)
+    expect($manager->isEnabled('x'))->toBeFalse()
+        ->and($manager->enabled())->not->toContain('x')
+        ->and($manager->supported())->toContain('x');
+});
+
+it('reads the TikTok client key in place of a client id', function () {
+    $manager = app(OAuthManager::class);
+
+    expect($manager->isEnabled('tiktok'))->toBeTrue();
+
+    disableSocial('tiktok');
+
+    expect($manager->isEnabled('tiktok'))->toBeFalse();
+});
+
+it('refuses an unregistered social however its config looks', function () {
+    config(['services.myspace' => ['client_id' => 'id', 'client_secret' => 'secret']]);
+
+    expect(app(OAuthManager::class)->isEnabled('myspace'))->toBeFalse();
+});
+
+/**
+ * /oauth/callback reads a state minted minutes earlier, so a state issued while
+ * the social was on must not complete a connect after its keys were removed.
+ */
+it('refuses an X callback once its keys are unset', function () {
+    $space = Space::factory()->create();
+
+    foreach ([null, 'x-profile-1'] as $reconnectSid) {
+        $state = OAuthState::encode('x', $space->id, $space->user->id, null, null, $reconnectSid);
+
+        disableSocial('x');
+
+        $this->actingAs($space->user)
             ->get('/oauth/callback?code=test-code&state='.urlencode($state))
             ->assertRedirect(SettingsPanel::accounts())
             ->assertSessionHas('oauth_error', 'X is not available yet.');
     }
 
     expect($space->accounts()->where('social', 'x')->exists())->toBeFalse();
+});
+
+it('shares exactly the socials whose keys are set as connect_socials', function () {
+    disableSocial('youtube');
+
+    $space = Space::factory()->create();
+
+    $this->actingAs($space->user)
+        ->withCookie('space_id', (string) $space->id)
+        ->get('/posts')
+        ->assertInertia(fn ($page) => $page
+            ->where('connect_socials', ['threads', 'tiktok', 'facebook', 'instagram', 'pinterest', 'linkedin', 'x']));
 });
 
 it('reconnects an existing X account when X authorizes the same profile', function () {
@@ -472,38 +544,6 @@ it('refuses an X reconnect when a different profile is authorized', function () 
 
     expect($account->fresh()->disconnected_at)->not->toBeNull()
         ->and($space->accounts()->where('social', 'x')->count())->toBe(1);
-});
-
-it('does not recreate an X account removed during its callback', function () {
-    Queue::fake();
-    $space = Space::factory()->create();
-    $account = Account::factory()->for($space)->x()->create(['sid' => 'x-profile-1']);
-
-    Http::fake([
-        'api.x.com/2/oauth2/token' => Http::response([
-            'access_token' => 'new-x-token',
-            'expires_in' => 7200,
-        ]),
-        'api.x.com/2/users/me*' => function () use ($account) {
-            $account->delete();
-
-            return Http::response(['data' => ['id' => 'x-profile-1', 'username' => 'removed']]);
-        },
-    ]);
-
-    $location = $this->actingAs($space->user)
-        ->withCookie('space_id', (string) $space->id)
-        ->get("/oauth/redirect?social=x&reconnect={$account->id}")
-        ->headers->get('Location');
-
-    parse_str((string) parse_url((string) $location, PHP_URL_QUERY), $query);
-
-    $this->actingAs($space->user)
-        ->get('/oauth/callback?code=test-code&state='.urlencode($query['state']))
-        ->assertRedirect(SettingsPanel::accounts())
-        ->assertSessionHas('oauth_error', 'X is not available yet.');
-
-    expect($space->accounts()->where('social', 'x')->exists())->toBeFalse();
 });
 
 it('ignores a reconnect id that belongs to another social', function () {

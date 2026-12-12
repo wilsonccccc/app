@@ -8,11 +8,11 @@ use Illuminate\Contracts\Validation\ValidationRule;
 class SupportedSocial implements ValidationRule
 {
     /**
-     * Every social a post may target. Has no owner awareness by design — the
-     * gate that protects a social still in rollout is the connect gate
-     * (OAuthManager::connectableBy), so nobody can hold an account row for one
-     * without passing it. Leaving a connectable social out here would let the
-     * owner connect a channel and then be unable to post to it.
+     * Every social a post may target, whether or not it is enabled. The gate
+     * that keeps a platform switched off is the connect gate
+     * (OAuthManager::isEnabled), so nobody can hold an account row for one
+     * without passing it. Leaving a connectable social out here would let
+     * someone connect a channel and then be unable to post to it.
      *
      * @var list<string>
      */

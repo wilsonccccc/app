@@ -457,3 +457,33 @@ it('is dispatched per connected account by the command', function () {
 
     Illuminate\Support\Facades\Queue::assertPushed(ImportRecentPosts::class, 2);
 });
+
+/**
+ * A platform switched off by leaving its OAuth keys unset cannot renew its
+ * tokens, so its accounts are neither dispatched nor, if already queued, run.
+ */
+it('skips accounts on a social whose keys are unset', function () {
+    disableSocial('threads');
+
+    Illuminate\Support\Facades\Queue::fake();
+
+    $this->artisan('posts:import-recent')->assertSuccessful();
+
+    Illuminate\Support\Facades\Queue::assertNotPushed(ImportRecentPosts::class);
+});
+
+it('no-ops an already queued import once its social is disabled', function () {
+    disableSocial('threads');
+
+    Http::fake();
+
+    (new ImportRecentPosts($this->account))->handle(
+        app(ImportManager::class),
+        app(OAuthManager::class),
+        app(App\Actions\ImportPost::class),
+    );
+
+    Http::assertNothingSent();
+
+    expect(Post::count())->toBe(0);
+});

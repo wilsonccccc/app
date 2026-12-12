@@ -68,6 +68,16 @@ function mcpSessionEmail(array $headers = []): ?string
     return $payload['data']['email'] ?? null;
 }
 
+/**
+ * Switch a social platform off the way production does: by leaving its OAuth
+ * client id unset (OAuthManager::isEnabled). phpunit.xml gives every platform
+ * test keys, so every one is on unless a test calls this.
+ */
+function disableSocial(string $social): void
+{
+    config(["services.{$social}.".($social === 'tiktok' ? 'client_key' : 'client_id') => null]);
+}
+
 function mp4Box(string $type, string $payload): string
 {
     return pack('N', 8 + strlen($payload)).$type.$payload;

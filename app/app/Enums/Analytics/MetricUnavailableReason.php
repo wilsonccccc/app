@@ -15,7 +15,7 @@ enum MetricUnavailableReason: string
     /** The platform removed the metric; nothing the user can do. */
     case MetricDeprecated = 'metric_deprecated';
 
-    /** The whole social is listed in config('analytics.disabled_socials'). */
+    /** The whole social is switched off: its OAuth keys are not set (OAuthManager::isEnabled). */
     case SocialDisabled = 'social_disabled';
 
     /**

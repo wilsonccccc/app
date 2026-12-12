@@ -1,5 +1,6 @@
 <?php
 
+use App\Exceptions\OAuthRefreshException;
 use App\Models\Account;
 use App\Services\OAuth\OAuthManager;
 use Illuminate\Support\Facades\Http;
@@ -106,12 +107,60 @@ it('answers the declared window the same way however often it is asked', functio
     expect(json_decode($stale->fresh()->session, true)['access_token'])->toBe('renewed');
 });
 
-it('refuses every connect rather than opening a gated social when the rollout list is missing', function () {
-    config()->set('oauth.connect_enabled', null);
+it('refuses every connect rather than opening a social when no keys are set', function () {
+    foreach (app(OAuthManager::class)->supported() as $social) {
+        disableSocial($social);
+    }
 
     $manager = app(OAuthManager::class);
 
-    expect($manager->connectEnabled())->toBe([])
-        ->and($manager->connectableBy(null, 'youtube'))->toBeFalse()
-        ->and($manager->connectableBy(null, 'threads'))->toBeFalse();
+    expect($manager->enabled())->toBe([])
+        ->and($manager->isEnabled('youtube'))->toBeFalse()
+        ->and($manager->isEnabled('threads'))->toBeFalse();
+});
+
+it('refuses an expired token on a disabled social without disconnecting the account', function () {
+    disableSocial('youtube');
+
+    Http::fake();
+
+    $account = Account::factory()->youtube()->create([
+        'session' => json_encode([
+            'access_token' => 'expired-token',
+            'refresh_token' => 'refresh-token',
+            'expires_at' => now()->subMinute()->toIso8601String(),
+        ]),
+    ]);
+
+    expect(fn () => app(OAuthManager::class)->ensureFreshToken($account))
+        ->toThrow(OAuthRefreshException::class, "YouTube is not available right now, so this account's connection could not be renewed.");
+
+    Http::assertNothingSent();
+
+    expect($account->fresh()->disconnected_at)->toBeNull();
+});
+
+/**
+ * Inside the renewal margin the token still works. With no credentials to
+ * renew it, using it as is beats failing a post that would have gone out.
+ */
+it('keeps using a disabled social\'s token until it actually expires', function () {
+    disableSocial('x');
+
+    Http::fake();
+
+    $account = Account::factory()->x()->create([
+        'session' => json_encode([
+            'access_token' => 'still-valid-token',
+            'refresh_token' => 'refresh-token',
+            'expires_at' => now()->addMinutes(10)->toIso8601String(),
+        ]),
+    ]);
+
+    app(OAuthManager::class)->ensureFreshToken($account);
+
+    Http::assertNothingSent();
+
+    expect(json_decode($account->fresh()->session, true)['access_token'])->toBe('still-valid-token')
+        ->and($account->fresh()->disconnected_at)->toBeNull();
 });

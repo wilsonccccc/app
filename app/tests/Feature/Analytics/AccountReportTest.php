@@ -251,7 +251,7 @@ it('charts an uncollectable metric as a gap rather than a flat zero', function (
 });
 
 it('keeps charting a paused social from its frozen history', function () {
-    config()->set('analytics.disabled_socials', ['x']);
+    disableSocial('x');
 
     $x = Account::factory()->x()->for($this->space)->create(['analytics_fetched_at' => now()]);
     publish(['impressions' => 100, 'likes' => 4], account: $x);
@@ -440,7 +440,7 @@ it('still reports metrics that are healthy when a sibling is not', function () {
 });
 
 it('reports a paused social with its catalogue intact', function () {
-    config()->set('analytics.disabled_socials', ['x']);
+    disableSocial('x');
 
     $x = Account::factory()->x()->for($this->space)->create(['analytics_fetched_at' => now()]);
     publish(['impressions' => 100, 'likes' => 4], account: $x);
@@ -581,7 +581,7 @@ it('does not mutate the carbon instances it was handed', function () {
 });
 
 it('keeps showing frozen values when collection is paused', function () {
-    config()->set('analytics.disabled_socials', ['x']);
+    disableSocial('x');
 
     $x = Account::factory()->x()->for($this->space)->create(['analytics_fetched_at' => now()]);
     publish(['impressions' => 100, 'likes' => 4], account: $x);

@@ -32,6 +32,10 @@ class CommentAncestryResolver
     {
         $account = $comment->account;
 
+        if (! $this->oauth->isEnabled($account->social)) {
+            return false;
+        }
+
         try {
             $this->oauth->ensureFreshToken($account);
         } catch (OAuthRefreshException $e) {

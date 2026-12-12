@@ -14,6 +14,7 @@ use App\Services\Analytics\Drivers\TikTokAnalyticsDriver;
 use App\Services\Analytics\Drivers\XAnalyticsDriver;
 use App\Services\Analytics\Drivers\YouTubeAnalyticsDriver;
 use App\Services\Analytics\Metrics\MetricSet;
+use App\Services\OAuth\OAuthManager;
 
 class AnalyticsManager
 {
@@ -32,6 +33,8 @@ class AnalyticsManager
     /** @var array<int|string, MetricSet|null> */
     protected array $metricSets = [];
 
+    public function __construct(private readonly OAuthManager $oauth) {}
+
     public function driver(string $social): AnalyticsDriver
     {
         if (! isset($this->drivers[$social])) {
@@ -43,10 +46,10 @@ class AnalyticsManager
 
     /**
      * Whether a social has a driver at all, regardless of whether polling is
-     * switched on for it. Distinct from supported(): a social disabled in
-     * config('analytics.disabled_socials') keeps its driver, its stored
-     * metrics and its catalogue, and must still be able to describe itself so
-     * the analytics page can report that collection is paused.
+     * switched on for it. Distinct from supported(): a social whose OAuth keys
+     * are unset keeps its driver, its stored metrics and its catalogue, and
+     * must still be able to describe itself so the analytics page can report
+     * that collection is paused.
      */
     public function hasDriver(string $social): bool
     {
@@ -105,9 +108,10 @@ class AnalyticsManager
     }
 
     /**
-     * Socials with a driver that are not switched off in
-     * config('analytics.disabled_socials') — the list every dispatch site
-     * filters on, so a disabled social is never polled.
+     * Socials with a driver that are enabled (OAuthManager::isEnabled, i.e.
+     * their OAuth keys are set) — the list every dispatch site filters on, so
+     * a disabled social is never polled. Without the keys its tokens cannot
+     * be refreshed anyway.
      *
      * @return array<int, string>
      */
@@ -115,7 +119,7 @@ class AnalyticsManager
     {
         return array_values(array_filter(
             array_keys($this->drivers),
-            fn (string $social): bool => ! in_array($social, config('analytics.disabled_socials', []), true),
+            $this->oauth->isEnabled(...),
         ));
     }
 }

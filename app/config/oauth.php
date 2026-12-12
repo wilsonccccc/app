@@ -25,41 +25,6 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Connect-enabled Socials
-    |--------------------------------------------------------------------------
-    |
-    | Which platforms any user may connect. A driver may be fully built and
-    | tested while absent here; app-owner accounts bypass the list
-    | (OAuthManager::connectableBy) so a platform can be verified live before
-    | rollout — the same shape as config('publishing.reply_enabled') and
-    | config('import.enabled').
-    | X is reconnect-only: existing accounts can renew authorization, but
-    | nobody, including the app owner, can add a new X account.
-    |
-    | YouTube stays off until the YouTube API Services compliance audit clears.
-    | That audit is separate from the OAuth verification we already hold, and
-    | until it passes YouTube locks every video uploaded through the API to
-    | private — with no error, no response field and no appeal. Publishing to a
-    | customer channel under those terms would report a success nobody can
-    | watch.
-    |
-    | Turning YouTube on for everyone is this one line. The frontend reads the
-    | same list off the `connect_socials` page prop, so there is nothing to
-    | keep in step over there.
-    |
-    */
-
-    'connect_enabled' => [
-        'threads',
-        'tiktok',
-        'facebook',
-        'instagram',
-        'pinterest',
-        'linkedin',
-    ],
-
-    /*
-    |--------------------------------------------------------------------------
     | Scope Labels
     |--------------------------------------------------------------------------
     |

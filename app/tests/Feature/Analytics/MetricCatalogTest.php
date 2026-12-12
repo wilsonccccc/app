@@ -267,7 +267,7 @@ it('gives every metric a label and a plain-english definition', function (string
 })->with(catalogAccountStates());
 
 it('keeps a catalogue for a social whose collection is switched off', function () {
-    config()->set('analytics.disabled_socials', ['x']);
+    disableSocial('x');
 
     expect(app(AnalyticsManager::class)->supported())->not->toContain('x')
         ->and(app(AnalyticsManager::class)->hasDriver('x'))->toBeTrue();

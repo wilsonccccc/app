@@ -23,9 +23,9 @@ function collection(overrides: Partial<ReportCollection> = {}): ReportCollection
 
 describe("CollectionBanner", () => {
   /**
-   * `ANALYTICS_DISABLED_SOCIALS` defaults to `x`, so an account connected while
-   * the pause is on has no history to freeze. The banner sat directly above a
-   * KPI row of em-dashes and told the reader those em-dashes were real figures
+   * An account connected before its network was paused, that never got to
+   * collect, has no history to freeze. The banner sat directly above a KPI row
+   * of em-dashes and told the reader those em-dashes were real figures
    * collected before the pause.
    */
   it("does not promise frozen figures for a pause that predates the account", () => {

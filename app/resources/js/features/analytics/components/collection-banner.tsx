@@ -73,11 +73,11 @@ function copy(collection: ReportCollection): {
       };
 
     /**
-     * A pause only freezes what was already there.
-     * `ANALYTICS_DISABLED_SOCIALS` defaults to `x`, so an X account that never
-     * had a chance to collect keeps a null stamp forever — and the frozen
-     * figures this used to promise it were a row of em-dashes reading "Nothing
-     * has been collected yet" directly underneath.
+     * A pause only freezes what was already there. A network is paused when
+     * its OAuth keys are unset on the server, so an account on it that never
+     * had a chance to collect keeps a null stamp until they are set again —
+     * and the frozen figures this used to promise it were a row of em-dashes
+     * reading "Nothing has been collected yet" directly underneath.
      */
     case "paused":
       return {

@@ -82,9 +82,9 @@ describe("reasonLabel", () => {
 });
 
 describe("servesValue", () => {
-  // The mirror of MetricStatus::servesValue() in PHP. ANALYTICS_DISABLED_SOCIALS
-  // pauses every X account in production, and blanking those tiles hid history
-  // the REST API and MCP were both still serving from the same payload.
+  // The mirror of MetricStatus::servesValue() in PHP. A paused network still
+  // has its history, and blanking those tiles hid figures the REST API and MCP
+  // were both still serving from the same payload.
   it("keeps showing a paused figure, because it was collected before the pause", () => {
     expect(servesValue("paused")).toBe(true);
   });

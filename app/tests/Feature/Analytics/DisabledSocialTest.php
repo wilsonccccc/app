@@ -4,11 +4,16 @@ use App\Jobs\FetchPostAnalytics;
 use App\Models\Account;
 use App\Models\Post;
 use App\Services\Analytics\AnalyticsManager;
+use App\Services\Analytics\Drivers\XAnalyticsDriver;
 use App\Services\OAuth\OAuthManager;
 use Illuminate\Support\Facades\Queue;
 
-it('drops disabled socials from the supported list', function () {
-    config(['analytics.disabled_socials' => ['x']]);
+/**
+ * A social is switched off by leaving its OAuth keys unset, and that switches
+ * its analytics off with it: without the keys its tokens cannot be refreshed.
+ */
+it('drops a social without OAuth keys from the supported list', function () {
+    disableSocial('x');
 
     $supported = app(AnalyticsManager::class)->supported();
 
@@ -16,20 +21,19 @@ it('drops disabled socials from the supported list', function () {
         ->and($supported)->toContain('threads');
 });
 
-it('keeps every social supported when nothing is disabled', function () {
-    config(['analytics.disabled_socials' => []]);
-
-    expect(app(AnalyticsManager::class)->supported())->toContain('x');
+it('keeps every social supported when every one has its keys', function () {
+    expect(app(AnalyticsManager::class)->supported())
+        ->toBe(['instagram', 'threads', 'tiktok', 'facebook', 'pinterest', 'x', 'linkedin', 'youtube']);
 });
 
 it('still resolves the driver of a disabled social for backoffice debugging', function () {
-    config(['analytics.disabled_socials' => ['x']]);
+    disableSocial('x');
 
-    expect(app(AnalyticsManager::class)->driver('x'))->toBeInstanceOf(App\Services\Analytics\Drivers\XAnalyticsDriver::class);
+    expect(app(AnalyticsManager::class)->driver('x'))->toBeInstanceOf(XAnalyticsDriver::class);
 });
 
 it('does not dispatch analytics jobs for accounts on a disabled social', function () {
-    config(['analytics.disabled_socials' => ['x']]);
+    disableSocial('x');
 
     Queue::fake();
 
@@ -42,8 +46,18 @@ it('does not dispatch analytics jobs for accounts on a disabled social', functio
     Queue::assertPushed(FetchPostAnalytics::class, fn (FetchPostAnalytics $job) => $job->account->is($enabled));
 });
 
+it('dispatches analytics jobs for x accounts when x has its keys', function () {
+    Queue::fake();
+
+    $account = Account::factory()->x()->create();
+
+    $this->artisan('analytics:fetch')->assertSuccessful();
+
+    Queue::assertPushed(FetchPostAnalytics::class, fn (FetchPostAnalytics $job) => $job->account->is($account));
+});
+
 it('no-ops an already queued job once its social is disabled', function () {
-    config(['analytics.disabled_socials' => ['x']]);
+    disableSocial('x');
 
     $account = Account::factory()->x()->create();
 

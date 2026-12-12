@@ -60,12 +60,12 @@ class FetchPostAnalytics implements ShouldQueue
      * after its posts age out of the 90-day fetch window.
      *
      * The disabled-social check is re-run here rather than only at dispatch, so
-     * flipping config('analytics.disabled_socials') also drains jobs already
-     * queued or awaiting a retry.
+     * removing a platform's OAuth keys also drains jobs already queued or
+     * awaiting a retry.
      */
     public function handle(AnalyticsManager $manager, OAuthManager $oauth): void
     {
-        if (in_array($this->account->social, config('analytics.disabled_socials', []), true)) {
+        if (! $oauth->isEnabled($this->account->social)) {
             return;
         }
 

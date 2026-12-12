@@ -38,3 +38,18 @@ it('skips disconnected accounts', function () {
 
     Bus::assertNotDispatched(SyncAccountComments::class);
 });
+
+it('skips accounts on a social whose keys are unset', function () {
+    disableSocial('threads');
+
+    Bus::fake();
+
+    $space = Space::factory()->create();
+    Account::factory()->for($space)->threads()->create();
+    $instagram = Account::factory()->for($space)->instagram()->create();
+
+    $this->artisan('inbox:sync')->assertSuccessful();
+
+    Bus::assertDispatched(SyncAccountComments::class, fn (SyncAccountComments $job) => $job->account->is($instagram));
+    Bus::assertDispatchedTimes(SyncAccountComments::class, 1);
+});

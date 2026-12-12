@@ -15,38 +15,6 @@ export const REPLY_CAPABLE_SOCIALS = [
  */
 export const OWNER_ONLY_REPLY_SOCIALS = ["linkedin"] as const satisfies readonly PlatformId[];
 
-/**
- * The connect gate, as the server answers it. Read straight off the
- * `connect_socials` page prop rather than restated here — a hand-kept
- * frontend copy drifts silently in both directions, and OAuthController is
- * what actually decides. `useConnectableSocials` is the component-facing way
- * in.
- *
- * `supported` is every social available for a new owner connection, including
- * drivers still in rollout (YouTube today, until the YouTube API
- * Services compliance audit clears — until then every video uploaded through
- * the API is locked to private by YouTube, silently and with no appeal, so a
- * customer connecting a channel would be promised a publish nobody can watch).
- * `enabled` is what everyone else may connect. Reconnect-only socials are in
- * neither list. The owner carve-out is inert once a platform lands in `enabled`.
- */
-export interface ConnectSocials {
-  supported: readonly string[];
-  enabled: readonly string[];
-}
-
-export function supportsConnect(
-  social: string,
-  connect: ConnectSocials,
-  opts?: { isAppOwner?: boolean },
-): boolean {
-  if (!connect.supported.includes(social)) {
-    return false;
-  }
-
-  return connect.enabled.includes(social) || Boolean(opts?.isAppOwner);
-}
-
 export function supportsScheduledComment(social: string, opts?: { isAppOwner?: boolean }): boolean {
   if ((REPLY_CAPABLE_SOCIALS as readonly string[]).includes(social)) {
     return true;

@@ -28,7 +28,6 @@ use Illuminate\Http\Client\RequestException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
@@ -61,6 +60,17 @@ class OAuthController extends Controller
         }
 
         /**
+         * A platform without OAuth keys is off for connects and reconnects
+         * alike: there is no app for the provider to authorize against.
+         */
+        if (! $manager->isEnabled($social)) {
+            $this->recordConnectFailure($social, 'redirect', 'not_enabled');
+
+            return redirect()->to(SettingsPanel::accounts())
+                ->with('oauth_error', $this->platformName($social).' is not available yet.');
+        }
+
+        /**
          * A reconnect targets one specific account, but the provider will
          * authorize whoever is logged in over there. Carrying the expected
          * sid through the state lets the callback catch the mismatch instead
@@ -74,22 +84,6 @@ class OAuthController extends Controller
                 ->find($request->integer('reconnect'))
                 ?->sid
             : null;
-
-        /**
-         * A registered driver may be unavailable for new connections while an
-         * existing account may still reconnect. Resolve the target first so a
-         * stale or foreign account id cannot open a new connection.
-         */
-        $canConnect = $reconnectSid === null
-            ? $manager->connectableBy($user, $social)
-            : $manager->reconnectableBy($user, $social);
-
-        if (! $canConnect) {
-            $this->recordConnectFailure($social, 'redirect', 'not_enabled');
-
-            return redirect()->to(SettingsPanel::accounts())
-                ->with('oauth_error', $this->platformName($social).' is not available yet.');
-        }
 
         $quotaUser = $space->isOwnedBy($user) ? $user : $space->user;
         $isOwnerActing = $quotaUser->is($user);
@@ -193,14 +187,11 @@ class OAuthController extends Controller
             ->exists();
 
         /**
-         * Check again at callback time because the rollout can change during
-         * the provider round trip, and the reconnect target may be removed.
+         * Check again at callback time: the platform's keys can be removed
+         * during the provider round trip, and a state minted while it was on
+         * must not complete a connect after it was switched off.
          */
-        $canConnect = $isReconnect
-            ? $manager->reconnectableBy($context->gateUser(), $social)
-            : $manager->connectableBy($context->gateUser(), $social);
-
-        if (! $canConnect) {
+        if (! $manager->isEnabled($social)) {
             $this->recordConnectFailure($social, 'callback', 'not_enabled');
 
             return $context->fail($this->platformName($social).' is not available yet.');
@@ -424,34 +415,10 @@ class OAuthController extends Controller
             'client_connected_at' => $context->isGuest() ? now() : null,
         ];
 
-        if ($manager->reconnectOnly($social)) {
-            $account = DB::transaction(function () use ($space, $social, $stateData, $profile, $accountValues): ?Account {
-                $account = $space->accounts()
-                    ->where('social', $social)
-                    ->where('sid', $stateData['reconnect_sid'])
-                    ->lockForUpdate()
-                    ->first();
-
-                if (! $account || $account->sid !== $profile['id']) {
-                    return null;
-                }
-
-                $account->update($accountValues);
-
-                return $account;
-            });
-
-            if ($account === null) {
-                $this->recordConnectFailure($social, 'callback', 'not_enabled');
-
-                return $context->fail($this->platformName($social).' is not available yet.');
-            }
-        } else {
-            $account = $space->accounts()->updateOrCreate(
-                ['sid' => $profile['id'], 'social' => $social],
-                $accountValues,
-            );
-        }
+        $account = $space->accounts()->updateOrCreate(
+            ['sid' => $profile['id'], 'social' => $social],
+            $accountValues,
+        );
 
         /**
          * Every recorded metric failure was caused by the token this connect

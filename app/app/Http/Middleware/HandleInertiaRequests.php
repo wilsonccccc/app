@@ -348,19 +348,10 @@ class HandleInertiaRequests extends Middleware
              * hand-synced second list drifts silently in both directions — a
              * platform enabled here but missing there is invisible to
              * everyone, and one enabled there but not here renders a tile that
-             * 302s back with "is not available yet". `supported` is every
-             * social available for a new connection to an app owner; `enabled`
-             * is what everyone else may connect. Reconnect-only socials are
-             * absent from both lists.
+             * 302s back with "is not available yet". It is every social whose
+             * OAuth keys are set in the environment (OAuthManager::enabled).
              */
-            'connect_socials' => function (): array {
-                $manager = app(OAuthManager::class);
-
-                return [
-                    'supported' => $manager->connectSupported(),
-                    'enabled' => $manager->connectEnabled(),
-                ];
-            },
+            'connect_socials' => fn (): array => app(OAuthManager::class)->enabled(),
             'media' => [
                 'transform' => (bool) config('media.transform.enabled'),
                 'host' => config('filesystems.disks.s3.url'),

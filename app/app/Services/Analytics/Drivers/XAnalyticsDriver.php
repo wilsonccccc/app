@@ -42,13 +42,11 @@ class XAnalyticsDriver implements AccountAnalyticsDriver, AnalyticsDriver, Descr
     public function __construct(private readonly MetricHealthRecorder $health) {}
 
     /**
-     * X collection ships switched off — config('analytics.disabled_socials')
-     * defaults to `x`, partly because the fetch asks for non_public_metrics
-     * and organic_metrics, which need an API tier most accounts do not have.
-     * The catalogue is still declared in full: a paused platform has to be
-     * able to describe every stored number so the page can show the last
-     * values and say collection is paused, rather than show nothing at all.
-     * Whether a metric is paused is decided by the report layer, never here.
+     * The catalogue is declared in full even while X is switched off (its
+     * OAuth keys unset): a paused platform has to be able to describe every
+     * stored number so the page can show the last values and say collection
+     * is paused, rather than show nothing at all. Whether a metric is paused
+     * is decided by the report layer, never here.
      */
     public function metricSet(Account $account): MetricSet
     {

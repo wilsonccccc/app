@@ -114,9 +114,9 @@ export function reasonLabel(reason: string | null | undefined): string | null {
  *
  * The mirror of `MetricStatus::servesValue()` in
  * `app/Enums/Analytics/MetricStatus.php`, and it has to stay the mirror: the
- * two sides drifting is what blanked every tile on every X account, where
- * `ANALYTICS_DISABLED_SOCIALS` pauses collection but the history already on
- * disk genuinely happened. Only `unavailable` was never collected at all.
+ * two sides drifting is what blanked every tile on every paused account,
+ * where collection has stopped but the history already on disk genuinely
+ * happened. Only `unavailable` was never collected at all.
  *
  * This answers "can I show this number?". Whether to caveat it is a separate
  * question, and its answer is `status !== "ok"` — a paused figure is both

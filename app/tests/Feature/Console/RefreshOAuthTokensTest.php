@@ -195,3 +195,30 @@ it('refreshes linkedin tokens expiring within 1 hour', function () {
     expect($session['access_token'])->toBe('rotated-li-token')
         ->and($session['refresh_token'])->toBe('rotated-li-refresh');
 });
+
+/**
+ * A platform switched off by leaving its keys unset has nothing to refresh
+ * with. Its accounts are left exactly as they are, so they carry on once the
+ * keys are back instead of every customer having to reconnect.
+ */
+it('leaves the tokens of a disabled social alone', function () {
+    disableSocial('threads');
+
+    Http::fake();
+
+    $account = Account::factory()->threads()->create([
+        'session' => json_encode([
+            'access_token' => 'old-token',
+            'expires_at' => now()->addMinutes(30)->toIso8601String(),
+        ]),
+    ]);
+
+    $this->artisan('oauth:refresh')
+        ->expectsOutputToContain('Refreshed 0 token(s)')
+        ->assertSuccessful();
+
+    Http::assertNothingSent();
+
+    expect(json_decode($account->fresh()->session, true)['access_token'])->toBe('old-token')
+        ->and($account->fresh()->disconnected_at)->toBeNull();
+});

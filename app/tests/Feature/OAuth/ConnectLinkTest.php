@@ -140,7 +140,9 @@ describe('minting', function () {
 });
 
 describe('the client page', function () {
-    it('offers what the creator could connect, without X, and hides the URL from referrers', function () {
+    it('offers the platforms whose keys are set, and hides the URL from referrers', function () {
+        disableSocial('youtube');
+
         $space = linkSpace();
         [, $token] = mintLink($space);
 
@@ -151,7 +153,7 @@ describe('the client page', function () {
                 ->component('connect/show')
                 ->where('status', 'valid')
                 ->where('inviter_name', $space->user->name)
-                ->where('socials', fn ($socials) => collect($socials)->contains('threads') && ! collect($socials)->contains('x')));
+                ->where('socials', ['threads', 'tiktok', 'facebook', 'instagram', 'pinterest', 'linkedin', 'x']));
     });
 
     it('treats an expired, revoked or unknown token alike', function (string $case) {
