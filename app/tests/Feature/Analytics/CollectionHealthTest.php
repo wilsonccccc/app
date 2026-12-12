@@ -129,7 +129,7 @@ it('serves nothing rather than zero for a disconnected account that never collec
 });
 
 it('serves nothing rather than zero for a paused account that never collected', function () {
-    config()->set('analytics.disabled_socials', ['x']);
+    disableSocial('x');
 
     $account = Account::factory()->x()->for($this->space)->create(['analytics_fetched_at' => null]);
 
@@ -165,7 +165,7 @@ it('still offers a reconnect for a partial collection a reconnect would fix', fu
 });
 
 it('serves a flagged metric as unavailable even while the social is paused', function () {
-    config()->set('analytics.disabled_socials', ['x']);
+    disableSocial('x');
 
     $account = Account::factory()->x()->for($this->space)->create(['analytics_fetched_at' => now()]);
 

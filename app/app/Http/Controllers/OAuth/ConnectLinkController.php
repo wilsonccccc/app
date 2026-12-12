@@ -91,7 +91,7 @@ class ConnectLinkController extends Controller
             'organization_name' => $link->space->organization?->name ?? $link->space->name,
             'inviter_name' => $link->creator->name,
             'expires_at' => $link->expires_at->toIso8601String(),
-            'socials' => $this->offeredSocials($link, $manager),
+            'socials' => $manager->enabled(),
             'connected' => $connected,
         ]);
     }
@@ -135,18 +135,18 @@ class ConnectLinkController extends Controller
 
     /**
      * Start the provider round trip for a client. Mirrors the member gates in
-     * OAuthController::redirect: platform availability is the link creator's,
-     * capacity is the space owner's.
+     * OAuthController::redirect: the platform must be enabled, and capacity is
+     * the space owner's.
      */
     public function redirect(Request $request, string $token, string $social, OAuthManager $manager, AccountQuota $quota): RedirectResponse
     {
-        $link = ConnectLink::findByRawToken($token)?->load(['space.user', 'creator']);
+        $link = ConnectLink::findByRawToken($token)?->load('space.user');
 
         if (! $link || ! $link->isUsable()) {
             return redirect()->route('connect.show', $token);
         }
 
-        if (! $manager->connectableBy($link->creator, $social)) {
+        if (! $manager->isEnabled($social)) {
             $this->recordFailure($social, 'not_enabled');
 
             return redirect()->route('connect.show', $token)
@@ -207,17 +207,6 @@ class ConnectLinkController extends Controller
         } catch (\Throwable $e) {
             report($e);
         }
-    }
-
-    /**
-     * @return list<string>
-     */
-    private function offeredSocials(ConnectLink $link, OAuthManager $manager): array
-    {
-        return collect($manager->connectSupported())
-            ->filter(fn (string $social): bool => $manager->connectableBy($link->creator, $social))
-            ->values()
-            ->all();
     }
 
     /**

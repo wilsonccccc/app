@@ -81,15 +81,10 @@ declare module "@inertiajs/core" {
       /** Conversations still waiting on a reply — the same set as the inbox's "Needs reply" tab. */
       inbox_unanswered: number;
       /**
-       * The connect gate as the server answers it: `supported` is every social
-       * an app owner may connect, including rollouts; `enabled` is what everyone
-       * else may connect. Reconnect-only socials are omitted. Read it via
-       * `useConnectableSocials`.
+       * The connect gate as the server answers it: every social whose OAuth
+       * keys are set on the server. Read it via `useConnectableSocials`.
        */
-      connect_socials: {
-        supported: string[];
-        enabled: string[];
-      };
+      connect_socials: string[];
       media: {
         transform: boolean;
         host: string | null;

@@ -86,11 +86,17 @@ const defaultPageProps = {
   platform_incidents: [],
   failed_posts: false,
   approval_waiting: 0,
-  /** Mirrors the new-connection lists: six GA socials, YouTube owner-only. */
-  connect_socials: {
-    supported: ["threads", "tiktok", "facebook", "instagram", "pinterest", "linkedin", "youtube"],
-    enabled: ["threads", "tiktok", "facebook", "instagram", "pinterest", "linkedin"],
-  },
+  /** Every platform enabled, as on a server with all OAuth keys set. */
+  connect_socials: [
+    "threads",
+    "tiktok",
+    "facebook",
+    "instagram",
+    "pinterest",
+    "linkedin",
+    "x",
+    "youtube",
+  ],
   media: { transform: false, host: null },
   quota: null,
 };

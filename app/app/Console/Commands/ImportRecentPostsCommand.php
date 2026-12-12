@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Jobs\ImportRecentPosts;
 use App\Models\Account;
 use App\Services\Import\ImportManager;
+use App\Services\OAuth\OAuthManager;
 use Illuminate\Console\Command;
 
 class ImportRecentPostsCommand extends Command
@@ -13,11 +14,11 @@ class ImportRecentPostsCommand extends Command
 
     protected $description = 'Dispatch jobs to import recent posts for all connected accounts';
 
-    public function handle(ImportManager $manager): int
+    public function handle(ImportManager $manager, OAuthManager $oauth): int
     {
         $accounts = Account::query()
             ->whereNull('disconnected_at')
-            ->whereIn('social', $manager->registered())
+            ->whereIn('social', array_intersect($manager->registered(), $oauth->enabled()))
             ->with('space.user')
             ->get()
             ->filter(fn (Account $account): bool => $manager->enabledFor($account));

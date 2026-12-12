@@ -350,8 +350,6 @@ it('keeps the metrics an earlier chunk supplied when a later one is refused', fu
 });
 
 it('serves a refused metric as unavailable rather than as a measured zero', function () {
-    config(['analytics.disabled_socials' => []]);
-
     $this->account->forceFill([
         'analytics_fetched_at' => now(),
         'analytics_account_fetched_at' => now(),

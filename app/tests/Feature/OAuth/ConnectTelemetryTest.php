@@ -116,11 +116,13 @@ it('logs the step and reason when the import exceeds the plan quota', function (
 });
 
 /**
- * A social still behind the rollout list drops off in the same structured shape
- * as every other connect failure, so "nobody could connect YouTube" and "nobody
- * tried" stay distinguishable.
+ * A social switched off by leaving its keys unset drops off in the same
+ * structured shape as every other connect failure, so "nobody could connect
+ * YouTube" and "nobody tried" stay distinguishable.
  */
-it('logs the step and reason when a social is not rolled out yet', function () {
+it('logs the step and reason when a social is switched off', function () {
+    disableSocial('youtube');
+
     $space = Space::factory()->create();
 
     $this->actingAs($space->user)
@@ -136,6 +138,8 @@ it('logs the step and reason when a social is not rolled out yet', function () {
 });
 
 it('logs the same refusal when a minted state is replayed at the callback', function () {
+    disableSocial('youtube');
+
     $space = Space::factory()->create();
 
     $this->actingAs($space->user)

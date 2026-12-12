@@ -66,6 +66,12 @@ class SyncAccountComments implements ShouldQueue
 
     public function handle(CommentManager $comments, InboxCommentWriter $writer, OAuthManager $oauth): void
     {
+        // Re-checked here, not only at dispatch, so removing a platform's
+        // OAuth keys also drains jobs already queued.
+        if (! $oauth->isEnabled($this->account->social)) {
+            return;
+        }
+
         $hotSince = now()->subHours(self::HOT_HOURS);
         $catchupSince = now()->subHours(self::CATCHUP_HOURS);
 

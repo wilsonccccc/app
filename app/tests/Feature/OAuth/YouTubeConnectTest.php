@@ -8,15 +8,13 @@ use App\Support\SettingsPanel;
 use Illuminate\Support\Facades\Http;
 
 /**
- * YouTube is built, registered and posted to like any other platform, but it is
- * not offered to anyone yet: the YouTube API Services compliance audit is
- * separate from the OAuth verification we hold, and until it clears every video
- * uploaded through the API is locked to private by YouTube — silently, with no
- * error and no appeal.
+ * YouTube is enabled the way every platform is: by having its OAuth keys set
+ * (OAuthManager::isEnabled). Keep them unset in production until the YouTube
+ * API Services compliance audit clears — until then YouTube locks every video
+ * uploaded through the API to private, silently and with no appeal.
  *
- * The rollout list is config('oauth.connect_enabled'); the app owner bypasses
- * it, holding the developer grants while the audit is pending. Hiding the tile
- * on the connect grid is presentation. These are the tests for the gate itself.
+ * Hiding the tile on the connect grid is presentation. These are the tests for
+ * the gate itself.
  */
 beforeEach(function () {
     config([
@@ -27,24 +25,28 @@ beforeEach(function () {
     ]);
 });
 
-it('refuses a youtube connect for an ordinary user', function () {
-    $space = Space::factory()->create();
+it('refuses a youtube connect while its keys are unset, even for the app owner', function () {
+    disableSocial('youtube');
 
-    $response = $this->actingAs($space->user)
-        ->withCookie('space_id', (string) $space->id)
-        ->get('/oauth/redirect?social=youtube');
+    foreach ([false, true] as $isAppOwner) {
+        $user = $isAppOwner ? User::factory()->appOwner()->create() : User::factory()->create();
+        $space = Space::factory()->for($user)->create();
 
-    $response->assertRedirect(SettingsPanel::accounts())
-        ->assertSessionHas('oauth_error', 'YouTube is not available yet.');
+        $response = $this->actingAs($user)
+            ->withCookie('space_id', (string) $space->id)
+            ->get('/oauth/redirect?social=youtube');
 
-    expect($response->headers->get('Location'))->not->toContain('accounts.google.com');
+        $response->assertRedirect(SettingsPanel::accounts())
+            ->assertSessionHas('oauth_error', 'YouTube is not available yet.');
+
+        expect($response->headers->get('Location'))->not->toContain('accounts.google.com');
+    }
 });
 
-it('sends the app owner to google with an offline, re-consenting authorize url', function () {
-    $owner = User::factory()->appOwner()->create();
-    $space = Space::factory()->for($owner)->create();
+it('sends anyone to google with an offline, re-consenting authorize url once its keys are set', function () {
+    $space = Space::factory()->create();
 
-    $location = $this->actingAs($owner)
+    $location = $this->actingAs($space->user)
         ->withCookie('space_id', (string) $space->id)
         ->get('/oauth/redirect?social=youtube')
         ->headers->get('Location');
@@ -60,31 +62,16 @@ it('sends the app owner to google with an offline, re-consenting authorize url',
 });
 
 /**
- * The one-line GA flip, executed. Nothing else in the gate has to move for
- * YouTube to become connectable by everyone.
- */
-it('opens the connect to everyone once youtube joins the rollout list', function () {
-    config(['oauth.connect_enabled' => [...config('oauth.connect_enabled'), 'youtube']]);
-
-    $space = Space::factory()->create();
-
-    $location = $this->actingAs($space->user)
-        ->withCookie('space_id', (string) $space->id)
-        ->get('/oauth/redirect?social=youtube')
-        ->headers->get('Location');
-
-    expect($location)->toContain('accounts.google.com/o/oauth2/v2/auth');
-});
-
-/**
  * /oauth/callback carries neither the space nor the writer middleware and reads
  * a state minted minutes earlier, so a state issued while the social was on
  * would otherwise still complete a connect after it was switched off.
  */
-it('refuses a replayed youtube callback for an ordinary user', function () {
+it('refuses a youtube callback replayed after its keys were unset', function () {
     $space = Space::factory()->create();
 
     $state = OAuthState::encode('youtube', $space->id, $space->user->id);
+
+    disableSocial('youtube');
 
     $this->actingAs($space->user)
         ->get('/oauth/callback?code=test-code&state='.urlencode($state))
@@ -100,9 +87,9 @@ it('refuses a replayed youtube callback for an ordinary user', function () {
  * with "Failed to connect account." — including the likeliest failure on this
  * flow, a Google account that simply has no channel.
  */
-it('shows the owner why the connect was refused rather than a generic failure', function () {
-    $owner = User::factory()->appOwner()->create();
-    $space = Space::factory()->for($owner)->create();
+it('shows why the connect was refused rather than a generic failure', function () {
+    $space = Space::factory()->create();
+    $owner = $space->user;
 
     Http::fake([
         'https://oauth2.googleapis.com/token' => Http::response([
@@ -124,13 +111,13 @@ it('shows the owner why the connect was refused rather than a generic failure', 
     expect($space->accounts()->where('social', 'youtube')->exists())->toBeFalse();
 });
 
-it('keeps youtube in the driver list the rest of the app reads', function () {
+it('keeps youtube in the driver list the rest of the app reads while it is off', function () {
+    disableSocial('youtube');
+
     $manager = app(OAuthManager::class);
 
     expect($manager->supported())->toContain('youtube')
-        ->and($manager->connectEnabled())->not->toContain('youtube')
-        ->and($manager->connectableBy(User::factory()->create(), 'youtube'))->toBeFalse()
-        ->and($manager->connectableBy(User::factory()->appOwner()->create(), 'youtube'))->toBeTrue()
-        ->and($manager->connectableBy(null, 'youtube'))->toBeFalse()
-        ->and($manager->connectableBy(User::factory()->create(), 'threads'))->toBeTrue();
+        ->and($manager->enabled())->not->toContain('youtube')
+        ->and($manager->isEnabled('youtube'))->toBeFalse()
+        ->and($manager->isEnabled('threads'))->toBeTrue();
 });

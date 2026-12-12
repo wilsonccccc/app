@@ -260,6 +260,7 @@ it('collects metrics and a permalink after recovering an excluded post', functio
     ])->assertSuccessful();
 
     $oauth = Mockery::mock(\App\Services\OAuth\OAuthManager::class);
+    $oauth->shouldReceive('isEnabled')->with('tiktok')->andReturnTrue();
     $oauth->shouldReceive('ensureFreshToken')->once();
     Bus::dispatched(FetchPostAnalytics::class)->first()->handle(
         app(\App\Services\Analytics\AnalyticsManager::class), $oauth,

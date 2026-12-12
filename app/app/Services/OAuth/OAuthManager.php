@@ -6,7 +6,6 @@ use App\Contracts\DeclaresRefreshWindow;
 use App\Contracts\OAuthDriver;
 use App\Exceptions\OAuthRefreshException;
 use App\Models\Account;
-use App\Models\User;
 use App\Services\OAuth\Drivers\FacebookDriver;
 use App\Services\OAuth\Drivers\InstagramDriver;
 use App\Services\OAuth\Drivers\LinkedInDriver;
@@ -20,8 +19,15 @@ use Illuminate\Support\Facades\Cache;
 
 class OAuthManager
 {
-    /** @var list<string> */
-    private const RECONNECT_ONLY_SOCIALS = ['x'];
+    /**
+     * The services.{social} key holding the app's public id, where it is not
+     * `client_id`. TikTok calls it a client key, on the wire and in config.
+     *
+     * @var array<string, string>
+     */
+    private const CLIENT_ID_KEYS = [
+        'tiktok' => 'client_key',
+    ];
 
     /**
      * The default renewal margin. Suits a token measured in days or months;
@@ -60,13 +66,10 @@ class OAuthManager
     }
 
     /**
-     * Every social with a registered driver, regardless of rollout state.
+     * Every social with a registered driver, whether or not it is enabled.
      *
-     * Deliberately not narrowed to the connect-enabled list: the `in:` rule on
-     * /oauth/redirect, RefreshOAuthTokens' whereIn and the backoffice all
-     * read this to mean "a driver exists". Narrowing it
-     * would stop refreshing tokens for socials that no longer accept new
-     * connections, including existing X accounts.
+     * Deliberately not narrowed to enabled(): the `in:` rule on
+     * /oauth/redirect and the backoffice read this to mean "a driver exists".
      *
      * @return string[]
      */
@@ -76,57 +79,40 @@ class OAuthManager
     }
 
     /**
-     * Drivers offered for new connections, including owner-only rollouts.
-     * Reconnect-only socials retain their drivers without appearing here.
+     * The socials this server has an OAuth app configured for, in driver
+     * order (see isEnabled).
+     *
+     * Having the keys is what turns a platform on: it is offered on every
+     * connect grid and connect link, accepts connects and reconnects, and is
+     * polled for analytics. Leaving a platform's client id, secret or redirect
+     * URI unset in the environment switches all of that off. The frontend reads the same
+     * list off the `connect_socials` page prop.
      *
      * @return string[]
      */
-    public function connectSupported(): array
+    public function enabled(): array
     {
-        return array_values(array_diff($this->supported(), self::RECONNECT_ONLY_SOCIALS));
-    }
-
-    public function reconnectOnly(string $social): bool
-    {
-        return in_array($social, self::RECONNECT_ONLY_SOCIALS, true);
+        return array_values(array_filter($this->supported(), $this->isEnabled(...)));
     }
 
     /**
-     * The socials any user may connect. A registered driver absent from this
-     * list is owner-only unless it is reconnect-only.
-     *
-     * Fails closed: a missing or malformed `oauth.connect_enabled` yields an
-     * empty list, not every driver. This is an authorization decision, so the
-     * safe failure is a connect flow that visibly stops working rather than
-     * one that silently opens a social still under platform review.
-     *
-     * @return string[]
+     * Whether this social has a driver and its OAuth app fully configured:
+     * client id, client secret and redirect URI. Fails closed: an empty string
+     * counts as unset, so a blank `X_CLIENT_ID=` or `X_REDIRECT_URI=` line in
+     * the environment disables X rather than offering a connect the provider
+     * will refuse.
      */
-    public function connectEnabled(): array
+    public function isEnabled(string $social): bool
     {
-        $enabled = config('oauth.connect_enabled');
+        if (! isset($this->drivers[$social])) {
+            return false;
+        }
 
-        return is_array($enabled)
-            ? array_values(array_intersect($this->connectSupported(), $enabled))
-            : [];
-    }
+        $idKey = self::CLIENT_ID_KEYS[$social] ?? 'client_id';
 
-    /**
-     * Whether this user may start a connect for this social. App owners bypass
-     * the rollout list, since the owner holds the developer/tester grants while
-     * the platform's own review is pending — the same carve-out
-     * ImportManager::enabledFor and PublishManager::supportsReplyFor make.
-     */
-    public function connectableBy(?User $user, string $social): bool
-    {
-        return in_array($social, $this->connectSupported(), true)
-            && (in_array($social, $this->connectEnabled(), true) || (bool) $user?->isAppOwner());
-    }
-
-    public function reconnectableBy(?User $user, string $social): bool
-    {
-        return isset($this->drivers[$social])
-            && ($this->reconnectOnly($social) || $this->connectableBy($user, $social));
+        return filled(config("services.{$social}.{$idKey}"))
+            && filled(config("services.{$social}.client_secret"))
+            && filled(config("services.{$social}.redirect_uri"));
     }
 
     /**
@@ -138,11 +124,30 @@ class OAuthManager
      * X rotate the refresh token on every use, so two concurrent refreshes
      * would spend the same refresh token and the loser would be wrongly
      * disconnected.
+     *
+     * A disabled social has no app credentials to refresh with, so it is never
+     * sent to the provider. A token inside its renewal margin still works, so
+     * it is used as is; one that has actually expired is refused without
+     * requiresReconnect. Sending blank credentials could be answered as a dead
+     * grant and disconnect the account, so switching a platform off would cost
+     * every customer a reconnect once its keys came back.
      */
     public function ensureFreshToken(Account $account): void
     {
-        if (! $this->needsRefresh(json_decode($account->session, true), $account->social)) {
+        $session = json_decode($account->session, true);
+
+        if (! $this->needsRefresh($session, $account->social)) {
             return;
+        }
+
+        if (! $this->isEnabled($account->social)) {
+            if (Carbon::parse($session['expires_at'])->isFuture()) {
+                return;
+            }
+
+            $platform = config("oauth.platform_names.{$account->social}", $account->social);
+
+            throw new OAuthRefreshException("{$platform} is not available right now, so this account's connection could not be renewed.");
         }
 
         Cache::lock("oauth-refresh:{$account->id}", 60)->block(15, function () use ($account) {

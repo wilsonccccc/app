@@ -105,3 +105,15 @@ it('stops at a root post instead of ingesting it as a comment', function () {
     expect(app(CommentAncestryResolver::class)->resolve($fragment))->toBeFalse()
         ->and(InboxComment::where('remote_comment_id', 'native-post-1')->exists())->toBeFalse();
 });
+
+it('leaves the conversation alone while its social is disabled', function () {
+    disableSocial('threads');
+
+    Http::fake();
+
+    $fragment = fragment($this->account, 'ours-1');
+
+    expect(app(CommentAncestryResolver::class)->resolve($fragment))->toBeFalse();
+
+    Http::assertNothingSent();
+});
