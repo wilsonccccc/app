@@ -1,5 +1,6 @@
 import { Link, Outlet } from "react-router";
 import { SiteHeader } from "~/components/site-header";
+import { repositoryUrl } from "~/lib/meta";
 import { telemetry } from "~/lib/telemetry";
 
 export default function AppLayout() {
@@ -20,8 +21,8 @@ export default function AppLayout() {
               Zilfu
             </Link>
             <p className="mt-3 max-w-xs text-sm leading-6 text-muted-foreground">
-              Your all-in-one social media scheduling tool. Manage every account, grow your
-              audience, and stay consistent without paying more as you grow.
+              Your open-source, all-in-one social media scheduling tool. Manage every account, grow
+              your audience, and stay consistent without paying more as you grow.
             </p>
             <p className="mt-4 text-xs text-muted-foreground">
               © {new Date().getFullYear()} Zilfu. Made with care.
@@ -64,6 +65,11 @@ export default function AppLayout() {
               </li>
               <li>
                 <Link to="/changelog">Changelog</Link>
+              </li>
+              <li>
+                <a href={repositoryUrl} target="_blank" rel="noopener">
+                  GitHub
+                </a>
               </li>
               <li>
                 <Link to="/tools">Free tools</Link>

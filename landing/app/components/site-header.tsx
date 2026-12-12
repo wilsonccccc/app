@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import {
   FaFacebookF,
+  FaGithub,
   FaInstagram,
   FaLinkedinIn,
   FaPinterestP,
@@ -27,6 +28,7 @@ import {
 } from "react-icons/fa6";
 import { Link, NavLink } from "react-router";
 import { appUrl } from "~/data/docs";
+import { repositoryUrl } from "~/lib/meta";
 
 const features = [
   {
@@ -213,6 +215,16 @@ export function SiteHeader() {
 
         <div className="ml-auto flex items-center gap-2">
           <a
+            href={repositoryUrl}
+            target="_blank"
+            rel="noopener"
+            title="Zilfu on GitHub"
+            className="hidden size-9 place-items-center rounded-full text-muted-foreground transition-colors hover:text-foreground sm:grid"
+          >
+            <FaGithub className="size-4.5" aria-hidden />
+            <span className="sr-only">Zilfu on GitHub</span>
+          </a>
+          <a
             href={appUrl("/signin")}
             className="hidden h-9 items-center px-3 text-sm text-muted-foreground transition-colors hover:text-foreground sm:flex"
           >
@@ -265,6 +277,15 @@ export function SiteHeader() {
                 >
                   Docs
                 </NavLink>
+                <a
+                  href={repositoryUrl}
+                  target="_blank"
+                  rel="noopener"
+                  className="flex items-center gap-2 rounded-lg px-2 py-2 hover:bg-muted/50"
+                >
+                  GitHub
+                  <FaGithub className="size-4 text-muted-foreground" aria-hidden />
+                </a>
                 <a
                   href={appUrl("/signin")}
                   className={cn("rounded-lg px-2 py-2 text-muted-foreground hover:bg-muted/50")}

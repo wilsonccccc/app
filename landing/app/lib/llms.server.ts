@@ -2,13 +2,13 @@ import { llmsSections, type LlmsPage } from "~/data/llms";
 import { formatLimit, formatPrice, type Pricing } from "~/data/pricing";
 import { getBlogArticles } from "~/lib/blog.server";
 import { getAllDocsMarkdown, getDocsNavigation } from "~/lib/docs.server";
-import { siteOrigin } from "~/lib/meta";
+import { repositoryUrl, siteOrigin } from "~/lib/meta";
 
 const summary =
-  "Zilfu is a social media scheduling platform for agencies, businesses, and creators. Schedule posts from a dashboard, or publish programmatically through a REST API and MCP. Connect Instagram, TikTok, LinkedIn, Threads, Pinterest, Facebook, and X accounts; manage multiple accounts per network in one workspace; route posts through client approvals; queue on recurring weekly slots; track analytics; and host a public bio link page.";
+  "Zilfu is an open-source social media scheduling platform for agencies, businesses, and creators. Schedule posts from a dashboard, or publish programmatically through a REST API and MCP. Connect Instagram, TikTok, LinkedIn, Threads, Pinterest, Facebook, and X accounts; manage multiple accounts per network in one workspace; route posts through client approvals; queue on recurring weekly slots; track analytics; and host a public bio link page.";
 
 const organization =
-  "Zilfu is a social media scheduling and publishing platform for agencies, businesses, and creators — plan, schedule, approve, and publish to Instagram, TikTok, LinkedIn, Threads, Pinterest, Facebook, and X from one workspace.";
+  "Zilfu is an open-source social media scheduling and publishing platform for agencies, businesses, and creators — plan, schedule, approve, and publish to Instagram, TikTok, LinkedIn, Threads, Pinterest, Facebook, and X from one workspace.";
 
 function link({ path, label, blurb }: LlmsPage) {
   return `- [${label}](${siteOrigin}${path === "/" ? "" : path}): ${blurb}`;
@@ -100,6 +100,7 @@ export function llmsFullTxt(pricing: Pricing | null) {
     '- Multiple accounts per network in one workspace — no per-network "social set" limits, so a client with several Facebook Pages or Instagram profiles fits in one place.',
     "- Flat pricing — every plan includes unlimited workspaces and team members with no per-seat charge.",
     "- Client approvals and unlimited reviewer seats on every paid plan, including the entry plan — not gated behind a higher paid tier.",
+    `- Open source — the code is public at ${repositoryUrl} under the AGPL-3.0 license, so anyone can read it, change it and host it themselves.`,
     "",
     ...(pricing
       ? pricingLines(pricing)

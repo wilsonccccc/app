@@ -10,7 +10,8 @@ export const llmsSections = {
     {
       path: "/",
       label: "Home",
-      blurb: "Schedule social posts from a dashboard or trigger them via REST API and MCP.",
+      blurb:
+        "Open-source social media scheduler (AGPL-3.0). Schedule social posts from a dashboard or trigger them via REST API and MCP.",
     },
     {
       path: "/pricing",

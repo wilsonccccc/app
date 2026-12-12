@@ -2,6 +2,8 @@ import type { MetaDescriptor } from "react-router";
 
 export const siteOrigin = "https://zilfu.app";
 
+export const repositoryUrl = "https://github.com/zilfu/app";
+
 export function openGraphImage(path: string) {
   const name = path === "/" ? "home" : path.replace(/^\/|\/$/g, "");
 
@@ -53,8 +55,9 @@ export function createMeta({
             url: `${siteOrigin}/`,
             logo: `${siteOrigin}/apple-touch-icon.png`,
             email: "info@zilfu.app",
+            sameAs: [repositoryUrl],
             description:
-              "Zilfu is a social media scheduling and publishing platform for agencies, businesses, and creators — plan, schedule, approve, and publish to Instagram, TikTok, LinkedIn, Threads, Pinterest, Facebook, and X from one workspace.",
+              "Zilfu is an open-source social media scheduling and publishing platform for agencies, businesses, and creators — plan, schedule, approve, and publish to Instagram, TikTok, LinkedIn, Threads, Pinterest, Facebook, and X from one workspace.",
           },
           {
             "@type": "WebSite",

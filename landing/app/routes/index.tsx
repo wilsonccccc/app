@@ -6,9 +6,12 @@ import {
   ChartNoAxesColumn,
   Check,
   Clock,
+  Code,
+  GitPullRequest,
   Link as LinkIcon,
   MessageSquareQuote,
   Plus,
+  Server,
   Sparkles,
   SquareTerminal,
   Trophy,
@@ -18,6 +21,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 import {
   FaFacebookF,
+  FaGithub,
   FaInstagram,
   FaLinkedinIn,
   FaPinterestP,
@@ -30,12 +34,12 @@ import { SiClaude, SiCursor, SiMake, SiZapier } from "react-icons/si";
 import { Link } from "react-router";
 import { FinalCta } from "~/components/final-cta";
 import { appUrl } from "~/data/docs";
-import { openGraphImage, siteOrigin } from "~/lib/meta";
+import { openGraphImage, repositoryUrl, siteOrigin } from "~/lib/meta";
 
 const pageTitle = "Social Media Scheduler with No Per-Seat Fees | Zilfu";
 
 const description =
-  "Schedule Instagram, TikTok, LinkedIn and four more networks from one calendar, with client approvals and analytics. Unlimited posts and teammates. Flat plans from $19/month.";
+  "Open-source scheduler for Instagram, TikTok, LinkedIn and four more networks, with client approvals and analytics. Unlimited posts and teammates. From $19/month.";
 
 const image = openGraphImage("/");
 
@@ -71,6 +75,11 @@ const faq = [
     answer:
       "Plans start at $19/month. Every plan includes unlimited posts, teammates and workspaces. Choose Pro for 10 accounts, Business for 100 or Scale for 300.",
   },
+  {
+    question: "Is Zilfu open source?",
+    answer:
+      "Yes. The code is public on GitHub under the AGPL-3.0 license. You can read it, change it and run it on your own server. If you offer a changed version to other people as a service, you must share your changes under the same license.",
+  },
 ];
 
 export function meta() {
@@ -98,8 +107,10 @@ export function meta() {
         applicationCategory: "BusinessApplication",
         operatingSystem: "Web",
         url: `${siteOrigin}/`,
+        license: "https://www.gnu.org/licenses/agpl-3.0.html",
+        sameAs: [repositoryUrl],
         description:
-          "Plan, schedule, and publish social posts across every major network. Every plan includes unlimited posts, team members, and built-in approvals at one flat price, starting at $19/month.",
+          "Open source. Plan, schedule, and publish social posts across every major network. Every plan includes unlimited posts, team members, and built-in approvals at one flat price, starting at $19/month.",
         offers: {
           "@type": "AggregateOffer",
           priceCurrency: "USD",
@@ -740,27 +751,65 @@ const agents = [
   },
 ];
 
+const openSource = [
+  {
+    icon: Code,
+    title: "Read the code",
+    body: "All of Zilfu is public on GitHub, so you can see how it handles your posts and your accounts.",
+    href: repositoryUrl,
+  },
+  {
+    icon: Server,
+    title: "Run it yourself",
+    body: "The AGPL-3.0 license lets you use, change and host Zilfu on your own server. Offer a changed version as a service and you share your changes too.",
+    href: `${repositoryUrl}/blob/main/LICENSE`,
+  },
+  {
+    icon: GitPullRequest,
+    title: "Help shape it",
+    body: "Report a bug, suggest an idea, fix a docs page or send a pull request. You don't have to write code to help.",
+    to: "/docs/contributing",
+  },
+];
+
 export default function Page() {
   return (
     <>
       <main id="main-content" className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
         <section className="pt-16 sm:pt-24">
           <h1 className="sr-only">Zilfu, the social media scheduler</h1>
-          <a
-            href="https://www.uneed.best/tool/zilfu"
-            target="_blank"
-            rel="noopener"
-            className="group inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <Trophy className="size-4 text-amber-400" aria-hidden />
-            <span>
-              Daily winner on <span className="font-medium text-foreground">Uneed</span>
-            </span>
-            <ArrowRight
-              className="size-3.5 transition-transform group-hover:translate-x-0.5"
-              aria-hidden
-            />
-          </a>
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+            <a
+              href={repositoryUrl}
+              target="_blank"
+              rel="noopener"
+              className="group inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <FaGithub className="size-4 text-foreground" aria-hidden />
+              <span>
+                <span className="font-medium text-foreground">Open source</span> on GitHub
+              </span>
+              <ArrowRight
+                className="size-3.5 transition-transform group-hover:translate-x-0.5"
+                aria-hidden
+              />
+            </a>
+            <a
+              href="https://www.uneed.best/tool/zilfu"
+              target="_blank"
+              rel="noopener"
+              className="group inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <Trophy className="size-4 text-amber-400" aria-hidden />
+              <span>
+                Daily winner on <span className="font-medium text-foreground">Uneed</span>
+              </span>
+              <ArrowRight
+                className="size-3.5 transition-transform group-hover:translate-x-0.5"
+                aria-hidden
+              />
+            </a>
+          </div>
           <p className="mt-6 max-w-4xl text-[clamp(1.625rem,3.2vw,2.625rem)] leading-[1.3] font-medium tracking-tight text-pretty text-muted-foreground">
             <span className="text-foreground">Sunset on the beach. Your post just went live.</span>{" "}
             The week{" "}
@@ -972,6 +1021,42 @@ export default function Page() {
                       {agent.title}.
                     </Link>{" "}
                     {agent.body}
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        <section className="mx-auto grid max-w-5xl gap-10 pb-24 sm:pb-32 lg:grid-cols-[1fr_2fr] lg:gap-16">
+          <div className="lg:sticky lg:top-24 lg:self-start">
+            <h2 className="max-w-64 text-2xl leading-tight font-medium tracking-tight text-balance">
+              Open source, <span className="text-muted-foreground">built in the open.</span>
+            </h2>
+            <p className="mt-4 max-w-64 text-muted-foreground">
+              The scheduler you sign in to is code anyone can read, run and improve.
+            </p>
+          </div>
+          <ul className="border-t">
+            {openSource.map((item) => {
+              const Icon = item.icon;
+
+              const linkClass = "text-foreground underline-offset-[6px] hover:underline";
+
+              return (
+                <li key={item.title} className="flex gap-5 border-b py-6 sm:gap-6 sm:py-7">
+                  <Icon className="mt-1.5 size-5 shrink-0 text-muted-foreground" aria-hidden />
+                  <p className="text-xl leading-snug font-medium tracking-tight text-pretty text-muted-foreground sm:text-2xl">
+                    {item.to ? (
+                      <Link to={item.to} className={linkClass}>
+                        {item.title}.
+                      </Link>
+                    ) : (
+                      <a href={item.href} target="_blank" rel="noopener" className={linkClass}>
+                        {item.title}.
+                      </a>
+                    )}{" "}
+                    {item.body}
                   </p>
                 </li>
               );
