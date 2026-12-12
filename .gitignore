@@ -36,3 +36,6 @@ Thumbs.db
 !**/.claude/settings.example.json
 !**/.claude/skills/
 .mcp.json
+# Laravel Boost writes these from app/boost.json; they stay local.
+/app/AGENTS.md
+/app/CLAUDE.md
