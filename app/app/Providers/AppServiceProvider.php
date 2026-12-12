@@ -266,6 +266,18 @@ class AppServiceProvider extends ServiceProvider
             return Limit::perMinute(120)->by('api|'.$key);
         });
 
+        /**
+         * The MCP endpoint, per token like `api` but in a bucket of its own:
+         * an assistant working through a long task should not use up the
+         * budget of the scripts that share its key, nor they its.
+         */
+        RateLimiter::for('mcp', function (Request $request) {
+            $token = $request->user()?->currentAccessToken();
+            $key = $token?->id ?? $request->user()?->id ?? $request->ip();
+
+            return Limit::perMinute(120)->by('mcp|'.$key);
+        });
+
         RateLimiter::for('publish', function (Request $request) {
             return Limit::perMinute(30)->by('publish|'.$request->user()->id);
         });

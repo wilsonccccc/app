@@ -23,11 +23,16 @@ use Laravel\Mcp\Facades\Mcp;
  * middleware cannot sit on the shared route because a Sanctum token does not
  * implement Passport's scope contract. EnsureMcpScope checks `mcp:use` only
  * when the guard attached a Passport access token.
+ *
+ * Every tool call is a POST to this one route, so `throttle:mcp` can only count
+ * calls, not tell them apart. The tool that creates posts charges the `publish`
+ * budget itself.
  */
 Mcp::web('/mcp/social-media', SocialMediaServer::class)
     ->middleware([
         'auth:sanctum,api',
         EnsureMcpScope::class,
+        'throttle:mcp',
         IdentifyAuthenticatedUser::class,
         RecordUserActivity::class,
         EnsurePlanAccess::class,
