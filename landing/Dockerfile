@@ -1,7 +1,6 @@
 # syntax=docker/dockerfile:1
 # Build from the repository root: docker build -f landing/Dockerfile -t zilfu-landing .
-# Export the contract first with APP_URL=<application-origin> pnpm spec:export,
-# or use pnpm build:images to export and build all images together.
+# Export the contract first with APP_URL=<application-origin> pnpm spec:export.
 
 FROM node:24.21.0-bookworm-slim AS base
 WORKDIR /workspace

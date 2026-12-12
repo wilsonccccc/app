@@ -3,7 +3,7 @@ title: Install the CLI
 description: Install the Zilfu command-line tool, sign in, and run your first command.
 section: CLI
 order: 700
-updated_at: 2026-12-04
+updated_at: 2026-12-12
 ---
 
 The Zilfu CLI lets you schedule posts and read analytics from a terminal. It suits scripts, automated builds, and coding agents such as Claude Code and Codex that can run commands.
@@ -90,7 +90,7 @@ This removes the key from your computer, but the key itself still works. To turn
 
 ## Use your own server
 
-If you [host Zilfu yourself](/docs/self-hosting), pass its address each time you sign in:
+If you host Zilfu yourself, pass its address each time you sign in:
 
 ```bash
 zilfu login --web --base-url https://social.example.com/api

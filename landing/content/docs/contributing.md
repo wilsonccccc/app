@@ -1,9 +1,9 @@
 ---
 title: Contributing
 description: Report a problem, improve these docs, or run Zilfu on your computer to change the code.
-section: Self-hosting
-order: 840
-updated_at: 2026-12-04
+section: Developers
+order: 660
+updated_at: 2026-12-12
 ---
 
 Zilfu is developed in the open on [GitHub](https://github.com/zilfu/app). You do not have to write code to help.

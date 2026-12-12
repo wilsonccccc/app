@@ -80,7 +80,7 @@ npm i @zilfu/sdk
 | `packages/cli/`       | `@zilfu/cli` command-line client |
 | `packages/ui/`        | Shared UI components             |
 | `packages/telemetry/` | Shared telemetry helpers         |
-| `docker/`             | App server and ingress config    |
+| `docker/`             | App server config for the image  |
 
 ## License
 
