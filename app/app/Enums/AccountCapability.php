@@ -15,7 +15,6 @@ enum AccountCapability: string
     case FirstComment = 'first_comment';
     case Inbox = 'inbox';
     case PostImport = 'post_import';
-    case PostInsights = 'post_insights';
 
     /** Short wording for the reconnect prompt. */
     public function label(): string
@@ -24,7 +23,6 @@ enum AccountCapability: string
             self::FirstComment => 'Follow-up comments',
             self::Inbox => 'Inbox',
             self::PostImport => 'Post import',
-            self::PostInsights => 'Post insights',
         };
     }
 
@@ -37,18 +35,12 @@ enum AccountCapability: string
      * The Inbox used to be owner-only here too, because naming a page that 403s
      * would send a customer hunting for a feature they could not open. It is no
      * longer gated, so it names itself like any other capability.
-     *
-     * Post insights is in that owner-only state now: read_insights is only
-     * requested for the app owner while it is unapproved, so every customer
-     * account legitimately lacks it and naming it would put a reconnect badge
-     * on every Facebook Page in the install — one that reconnecting cannot
-     * clear, because the dialog will not offer the permission.
      */
     public function isNameable(): bool
     {
         return match ($this) {
             self::FirstComment, self::Inbox => true,
-            self::PostImport, self::PostInsights => false,
+            self::PostImport => false,
         };
     }
 }
