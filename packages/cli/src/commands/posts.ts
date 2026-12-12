@@ -59,15 +59,8 @@ const COMMENT_LIMITS: Record<string, number> = {
 
 const COMMENT_FALLBACK_LIMIT = 500;
 
-/** Platforms currently on the reply rollout (config `publishing.reply_enabled`). */
-const REPLY_ENABLED = new Set(["threads", "instagram", "facebook"]);
-
-/**
- * Platforms whose driver can reply at all. LinkedIn declares the capability but
- * sits off the rollout list, so its comment is dropped for everyone except the
- * app owner's own spaces — worth a softer warning than "never works".
- */
-const REPLY_CAPABLE = new Set([...REPLY_ENABLED, "linkedin"]);
+/** Platforms whose publish driver can post a follow-up comment. */
+const REPLY_CAPABLE = new Set(["threads", "instagram", "facebook", "linkedin"]);
 
 /** Platforms whose publish driver throws when the post carries no media. */
 const MEDIA_REQUIRED = new Set(["instagram", "tiktok", "pinterest"]);
@@ -780,7 +773,7 @@ const create = defineCommand({
     comment: {
       type: "string",
       description:
-        "First comment to post after publishing (threads, instagram and facebook only). Requires --comment-delay",
+        "First comment to post after publishing (threads, instagram, facebook and linkedin only). Requires --comment-delay",
     },
     "comment-delay": {
       type: "string",
@@ -978,20 +971,6 @@ const create = defineCommand({
         if (unsupported.length > 0) {
           process.stderr.write(
             `Note: ${unsupported.join(", ")} cannot post a scheduled comment; --comment applies to the other accounts only.\n`,
-          );
-        }
-
-        const gated = [
-          ...new Set(
-            socials.filter((social) => {
-              return REPLY_CAPABLE.has(social) && !REPLY_ENABLED.has(social);
-            }),
-          ),
-        ];
-
-        if (gated.length > 0) {
-          process.stderr.write(
-            `Note: ${gated.join(", ")} is not on the follow-up comment rollout, so --comment is usually dropped for those accounts.\n`,
           );
         }
       }
