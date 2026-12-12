@@ -65,7 +65,7 @@ pnpm --dir packages/cli typecheck   # after the SDK build
 
 - Commit messages follow Conventional Commits. The whole message is lowercase, the scope is required, and no line is longer than 100 characters: `fix(app): keep drafts after sign-out`. Common scopes are `app`, `landing`, `sdk`, `cli`, `ui`, `telemetry` and `all`.
 - A git hook checks each message when you commit; `pnpm install` sets it up. CI does not check messages, so never skip the hook.
-- The type decides what merging to `main` releases:
+- Merging to `main` releases nothing. A maintainer runs the Release workflow by hand, and it makes one release from every commit merged since the last one. The types of those commits decide the version:
   - `feat` makes a minor release.
   - `fix`, `perf`, `refactor`, `chore(deps)` and `build(deps)` make a patch release.
   - `docs`, `test`, `ci`, `style`, other `build` and other `chore` commits release nothing.
