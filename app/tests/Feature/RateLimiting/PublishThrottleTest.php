@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Account;
+use App\Models\InboxComment;
 use App\Models\Space;
 use App\Models\User;
 use Illuminate\Support\Facades\Cache;
@@ -41,4 +42,25 @@ it('allows 30 post creations per user before throttling and isolates other users
     $this->actingAs($otherSpace->user, 'sanctum')
         ->postJson("/api/spaces/{$otherSpace->id}/posts", $payloadFor($otherSpace, $otherAccount))
         ->assertCreated();
+});
+
+it('counts inbox replies against the publish limit', function () {
+    $space = Space::factory()->create();
+    $account = Account::factory()->for($space)->threads()->create();
+    $comment = InboxComment::factory()->for($account)->create();
+
+    for ($i = 0; $i < 30; $i++) {
+        $this->actingAs($space->user)
+            ->postJson("/spaces/{$space->id}/inbox/{$comment->id}/reply", ['content' => 'Thanks!'])
+            ->assertSuccessful();
+    }
+
+    $this->actingAs($space->user)
+        ->postJson("/spaces/{$space->id}/inbox/{$comment->id}/reply", ['content' => 'Thanks!'])
+        ->assertTooManyRequests();
+
+    // A retry is another send, so it is refused out of the same budget.
+    $this->actingAs($space->user)
+        ->postJson("/spaces/{$space->id}/inbox/replies/1/retry")
+        ->assertTooManyRequests();
 });
