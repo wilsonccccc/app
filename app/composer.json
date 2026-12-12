@@ -14,6 +14,7 @@
         "inertiajs/inertia-laravel": "^3.0",
         "intervention/image": "^3.11",
         "intervention/image-laravel": "^1.5",
+        "laravel/ai": "^1.6",
         "laravel/cashier": "^16.5",
         "laravel/framework": "^12.0",
         "laravel/mcp": "^1.0",

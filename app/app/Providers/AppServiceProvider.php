@@ -37,6 +37,7 @@ use Illuminate\Support\Str;
 use Laravel\Cashier\Cashier;
 use Laravel\Cashier\Events\WebhookHandled;
 use Laravel\Passport\Passport;
+use Laravel\Pennant\Middleware\EnsureFeaturesAreActive;
 use Laravel\Sanctum\Events\TokenAuthenticated;
 use Laravel\Sanctum\Sanctum;
 
@@ -98,6 +99,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // A page behind a feature flag that is off should look like it does
+        // not exist, rather than answer Pennant's default 400.
+        EnsureFeaturesAreActive::whenInactive(fn () => abort(404));
+
         /**
          * Sanctum's token, extended with the two columns that let one of them
          * be the account's revealable API key. Authentication is unchanged.
@@ -270,6 +275,14 @@ class AppServiceProvider extends ServiceProvider
          */
         RateLimiter::for('mcp-oauth', function (Request $request) {
             return Limit::perMinute(60)->by('mcp-oauth|'.$request->ip());
+        });
+
+        /**
+         * Every message is a paid call to the AI provider, and one message can
+         * run several tool steps, so the chat gets a budget of its own.
+         */
+        RateLimiter::for('assistant', function (Request $request) {
+            return Limit::perMinute(20)->by('assistant|'.$request->user()?->id);
         });
 
         RateLimiter::for('api', function (Request $request) {

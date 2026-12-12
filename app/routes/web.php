@@ -2,6 +2,7 @@
 
 use App\Enums\BioTheme;
 use App\Enums\PostStatus;
+use App\Features\AssistantChat;
 use App\Http\Controllers\Api\ApiTokenController;
 use App\Http\Controllers\Api\SubscriptionController;
 use App\Http\Controllers\Auth\CliAuthController;
@@ -26,6 +27,7 @@ use App\Http\Controllers\Web\AnalyticsAvatarController;
 use App\Http\Controllers\Web\AnalyticsExportController;
 use App\Http\Controllers\Web\AnalyticsPageController;
 use App\Http\Controllers\Web\ApprovalsPageController;
+use App\Http\Controllers\Web\AssistantController;
 use App\Http\Controllers\Web\CheckoutCompleteController;
 use App\Http\Controllers\Web\DevToolsController;
 use App\Http\Controllers\Web\LinkPreviewController;
@@ -53,6 +55,7 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Laravel\Cashier\Http\Controllers\PaymentController;
 use Laravel\Cashier\Http\Controllers\WebhookController as CashierWebhookController;
+use Laravel\Pennant\Middleware\EnsureFeaturesAreActive;
 
 Route::redirect('/', '/posts')->name('home');
 
@@ -357,6 +360,13 @@ Route::middleware(['auth', 'plan'])->group(function () {
         ->name('inbox');
 
     Route::get('/analytics', AnalyticsPageController::class)->middleware('space')->name('analytics');
+
+    Route::middleware(EnsureFeaturesAreActive::using(AssistantChat::class))->group(function () {
+        Route::get('/assistant', [AssistantController::class, 'show'])->middleware('space')->name('assistant');
+        Route::post('/assistant/messages', [AssistantController::class, 'store'])
+            ->middleware(['space', 'throttle:assistant'])
+            ->name('assistant.messages');
+    });
 
     Route::get('/analytics/accounts/{account}/avatar', AnalyticsAvatarController::class)
         ->whereNumber('account')
