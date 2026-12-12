@@ -3,9 +3,12 @@
 namespace App\Mcp\Servers;
 
 use App\Mcp\Tools\Accounts\ListAccountsTool;
+use App\Mcp\Tools\Accounts\ListBoardsTool;
 use App\Mcp\Tools\Analytics\GetAccountAnalyticsTool;
 use App\Mcp\Tools\Analytics\ListAccountAnalyticsTool;
 use App\Mcp\Tools\Analytics\ListAccountPostsTool;
+use App\Mcp\Tools\Comments\DeletePostCommentTool;
+use App\Mcp\Tools\Comments\SetPostCommentTool;
 use App\Mcp\Tools\Media\GetUploadTool;
 use App\Mcp\Tools\Media\RequestUploadTool;
 use App\Mcp\Tools\PingTool;
@@ -18,6 +21,7 @@ use App\Mcp\Tools\Posts\UpdatePostTool;
 use App\Mcp\Tools\Session\GetSessionTool;
 use App\Mcp\Tools\Slots\CreateSlotsTool;
 use App\Mcp\Tools\Slots\DeleteSlotTool;
+use App\Mcp\Tools\Slots\ListFreeSlotsTool;
 use App\Mcp\Tools\Slots\ListSlotsTool;
 use App\Mcp\Tools\Spaces\ListSpacesTool;
 use Laravel\Mcp\Server;
@@ -35,7 +39,9 @@ class SocialMediaServer extends Server
         GetSessionTool::class,
         ListSpacesTool::class,
         ListAccountsTool::class,
+        ListBoardsTool::class,
         ListSlotsTool::class,
+        ListFreeSlotsTool::class,
         CreateSlotsTool::class,
         DeleteSlotTool::class,
         ListPostsTool::class,
@@ -44,6 +50,8 @@ class SocialMediaServer extends Server
         UpdatePostTool::class,
         DeletePostTool::class,
         RetryPostTool::class,
+        SetPostCommentTool::class,
+        DeletePostCommentTool::class,
         RequestUploadTool::class,
         GetUploadTool::class,
         ListAccountAnalyticsTool::class,

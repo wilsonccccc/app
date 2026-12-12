@@ -48,7 +48,7 @@ class GetPostTool extends Tool
             return Response::error('Post does not belong to this space.');
         }
 
-        $post->load(['account', 'children.media', 'media']);
+        $post->load(['account', 'children.media', 'scheduledComments', 'media']);
 
         return Response::text(json_encode([
             'data' => (new PostResource($post))->resolve(),
