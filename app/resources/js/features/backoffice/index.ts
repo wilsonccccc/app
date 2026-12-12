@@ -7,6 +7,7 @@ export { DetailSection } from "./components/detail-section";
 export { DetailShell } from "./components/detail-shell";
 export { FactList } from "./components/fact-list";
 export { IntegrationsPanel } from "./components/integrations-panel";
+export { PlanBadge } from "./components/plan-badge";
 export { PostsList } from "./components/posts-list";
 export { TabRail, type TabRailItem } from "./components/tab-rail";
 export { UserOrganizations } from "./components/user-organizations";

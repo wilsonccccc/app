@@ -24,6 +24,7 @@ import {
   OrganizationMembers,
   OrganizationSpaces,
   PostActivity,
+  PlanBadge,
   PostsList,
   TabRail,
   UserStatCard,
@@ -120,9 +121,7 @@ function Organization({
               {organization.owner.name}
             </Link>
           </span>
-          <Badge variant={billing.is_gifted ? "secondary" : "outline"} className="font-normal">
-            {billing.is_gifted ? "Gifted" : billing.plan_label}
-          </Badge>
+          <PlanBadge plan={billing} />
           <Badge variant="outline" className="font-normal">
             {stats.members} {stats.members === 1 ? "member" : "members"}
           </Badge>
