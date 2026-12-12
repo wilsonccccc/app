@@ -1,6 +1,6 @@
 {
   "name": "@zilfu/sdk",
-  "version": "1.21.0",
+  "version": "1.22.0",
   "description": "Official TypeScript SDK for the Zilfu API",
   "license": "AGPL-3.0-only",
   "repository": {

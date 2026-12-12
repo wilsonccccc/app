@@ -296,7 +296,7 @@ importers:
   packages/cli:
     dependencies:
       '@zilfu/sdk':
-        specifier: ^1.21.0
+        specifier: ^1.22.0
         version: link:../sdk
       citty:
         specifier: ^0.2.2
