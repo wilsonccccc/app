@@ -9,7 +9,6 @@ on:
       - "landing/**"
       - "packages/telemetry/**"
       - "packages/ui/**"
-      - "docker/**"
       - "package.json"
       - "pnpm-workspace.yaml"
       - "pnpm-lock.yaml"
