@@ -5,7 +5,8 @@ namespace App\Mcp\Tools\Posts;
 use App\Enums\PostCreatedWith;
 use App\Enums\SpacePermission;
 use App\Http\Requests\Posts\CreatePostsRules;
-use App\Http\Requests\Posts\PostFieldRules;
+use App\Mcp\Tools\Concerns\ChargesPublishBudget;
+use App\Mcp\Tools\Concerns\DescribesPostFields;
 use App\Models\Post;
 use App\Models\Space;
 use App\Services\PostQuota;
@@ -14,7 +15,6 @@ use App\Services\Posts\PostReviewService;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\RateLimiter;
 use Laravel\Mcp\Request;
 use Laravel\Mcp\Response;
 use Laravel\Mcp\Server\Attributes\Description;
@@ -24,6 +24,9 @@ use Symfony\Component\HttpKernel\Exception\HttpException;
 #[Description('Create one or more posts in a space as a cluster. Supports drafts, scheduled posts, immediate publishing, thread replies, media attachments, and per-platform metadata.')]
 class CreatePostsTool extends Tool
 {
+    use ChargesPublishBudget;
+    use DescribesPostFields;
+
     /**
      * Handle the tool request.
      */
@@ -96,79 +99,21 @@ class CreatePostsTool extends Tool
     }
 
     /**
-     * Counts this call against the `publish` limit, and returns the seconds to
-     * wait when it is spent.
-     *
-     * REST creates posts behind `throttle:publish`. Every MCP tool shares one
-     * route, so that middleware cannot single this one out. The call is counted
-     * here instead, under the key the middleware builds, so a person has one
-     * allowance across both surfaces rather than one for each.
-     */
-    private function chargePublishBudget(Request $request): ?int
-    {
-        // The limiter keys on the HTTP request's user, and that request has
-        // none when a tool runs outside the HTTP kernel, as the tests do.
-        $http = request()->duplicate();
-        $http->setUserResolver(fn () => $request->user());
-
-        $limit = RateLimiter::limiter('publish')($http);
-        $key = md5('publish'.$limit->key);
-
-        if (RateLimiter::tooManyAttempts($key, $limit->maxAttempts)) {
-            return RateLimiter::availableIn($key);
-        }
-
-        RateLimiter::hit($key, $limit->decaySeconds);
-
-        return null;
-    }
-
-    /**
      * Get the tool's input schema.
      *
      * @return array<string, JsonSchema>
      */
     public function schema(JsonSchema $schema): array
     {
-        $media = $schema->array()
-            ->items($schema->object([
-                'url' => $schema->string()->required()->description('Public URL returned by /media/sign after the file was uploaded directly to storage.'),
-                'type' => $schema->string()->enum(['image', 'video'])->required()->description('Media type.'),
-            ]))
-            ->description('Media attachments referenced by direct-upload URLs returned from /media/sign.');
-
-        $metadata = $schema->object([
-            'topic_tag' => $schema->string()->description('Threads topic tag.'),
-            'post_type' => $schema->string()->description('Platform-specific post type.'),
-            'link' => $schema->string()->description('URL attached to the post.'),
-            'privacy_level' => $schema->string()->enum(PostFieldRules::PRIVACY_LEVELS)->description('TikTok audience for the post. Defaults to SELF_ONLY.'),
-            'allow_comments' => $schema->boolean(),
-            'allow_duet' => $schema->boolean(),
-            'allow_stitch' => $schema->boolean(),
-            'branded_content' => $schema->boolean(),
-            'brand_organic' => $schema->boolean(),
-            'board_id' => $schema->string(),
-            'title' => $schema->string()->description('Title (max 100 chars). Optional on Pinterest, required on YouTube. Cannot contain < or >.'),
-            'cover_image_url' => $schema->string()->description('Cover image URL.'),
-            'privacy_status' => $schema->string()->enum(PostFieldRules::YOUTUBE_PRIVACY_STATUSES)->description('YouTube audience for the video. Defaults to private.'),
-            'made_for_kids' => $schema->boolean()->description("YouTube's required child-directed audience declaration. Defaults to false."),
-            'category_id' => $schema->string()->description('YouTube numeric category id. Defaults to 22 (People & Blogs).'),
-        ])->description('Per-platform metadata for the parent post.');
-
-        $child = $schema->object([
-            'content' => $schema->string()->required()->description('Reply content. Per-platform length limit: x 280, threads/pinterest 500, instagram/tiktok 2200, linkedin 3000, youtube 5000, facebook 63206.'),
-            'media' => $media,
-        ]);
-
         $item = $schema->object([
             'account_id' => $schema->integer()->required()->description('Account ID to post to. Must belong to the given space.'),
             'social' => $schema->string()->required()->description("Social platform identifier, which must be the account's own: one of threads, x, instagram, linkedin, tiktok, facebook, pinterest, youtube. YouTube is in limited release — only accounts already connected to it can be posted to, and a YouTube item needs a video and metadata.title."),
             'main' => $schema->object([
                 'content' => $schema->string()->description('Post content, required on every network except YouTube, where it is the optional video description and cannot contain < or >. Per-platform length limit: x 280, threads/pinterest 500, instagram/tiktok 2200, linkedin 3000, youtube 5000, facebook 63206.'),
-                'media' => $media,
+                'media' => $this->mediaSchema($schema),
             ])->required()->description('The parent post content and media.'),
-            'children' => $schema->array()->items($child)->description('Thread reply posts in order.'),
-            'metadata' => $metadata,
+            'children' => $this->childrenSchema($schema),
+            'metadata' => $this->metadataSchema($schema),
         ]);
 
         return [
