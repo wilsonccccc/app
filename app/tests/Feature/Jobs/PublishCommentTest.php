@@ -6,8 +6,6 @@ use App\Mail\Alerts\CommentPublishFailed;
 use App\Models\Account;
 use App\Models\Post;
 use App\Models\ScheduledComment;
-use App\Models\Space;
-use App\Models\User;
 use App\Services\Publishing\PublishManager;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
@@ -110,37 +108,14 @@ it('publishes an armed comment as a facebook comment', function () {
     );
 });
 
-it('errors a facebook comment when facebook is rolled back off the list', function () {
-    config(['publishing.reply_enabled' => ['threads']]);
-    Http::fake();
-
-    $account = Account::factory()->facebook()->create();
-    $post = Post::factory()->published()->create([
-        'account_id' => $account->id,
-        'metadata' => ['platform_id' => 'page-post-1'],
-    ]);
-
-    $comment = ScheduledComment::factory()->scheduled()->create([
-        'post_id' => $post->id,
-        'account_id' => $account->id,
-        'reply_to_platform_id' => 'page-post-1',
-    ]);
-
-    (new PublishComment($comment))->handle(app(PublishManager::class));
-
-    Http::assertNothingSent();
-    expect($comment->fresh()->status)->toBe(ScheduledCommentStatus::Error);
-});
-
-it('publishes an armed comment as a linkedin comment for the app owner', function () {
+it('publishes an armed comment as a linkedin comment', function () {
     Http::fake([
         'api.linkedin.com/rest/socialActions/*/comments' => Http::response('', 201, [
             'x-restli-id' => 'urn:li:comment:(urn:li:activity:123,456)',
         ]),
     ]);
 
-    $space = Space::factory()->for(User::factory()->appOwner())->create();
-    $account = Account::factory()->for($space)->linkedin()->create();
+    $account = Account::factory()->linkedin()->create();
     $post = Post::factory()->published()->create([
         'account_id' => $account->id,
         'metadata' => ['platform_id' => 'urn:li:share:123'],
@@ -165,49 +140,6 @@ it('publishes an armed comment as a linkedin comment for the app owner', functio
         && ($request->data()['object'] ?? null) === 'urn:li:share:123'
         && ($request->data()['message']['text'] ?? null) === $comment->content
     );
-});
-
-it('errors a linkedin comment on a non-owner account instead of calling the api', function () {
-    Http::fake();
-
-    $account = Account::factory()->linkedin()->create();
-    $post = Post::factory()->published()->create([
-        'account_id' => $account->id,
-        'metadata' => ['platform_id' => 'urn:li:share:123'],
-    ]);
-
-    $comment = ScheduledComment::factory()->scheduled()->create([
-        'post_id' => $post->id,
-        'account_id' => $account->id,
-        'reply_to_platform_id' => 'urn:li:share:123',
-    ]);
-
-    (new PublishComment($comment))->handle(app(PublishManager::class));
-
-    Http::assertNothingSent();
-    expect($comment->fresh()->status)->toBe(ScheduledCommentStatus::Error);
-});
-
-it('errors an instagram comment when instagram is rolled back off the list', function () {
-    config(['publishing.reply_enabled' => ['threads']]);
-    Http::fake();
-
-    $account = Account::factory()->instagram()->create();
-    $post = Post::factory()->published()->create([
-        'account_id' => $account->id,
-        'metadata' => ['platform_id' => 'media-1'],
-    ]);
-
-    $comment = ScheduledComment::factory()->scheduled()->create([
-        'post_id' => $post->id,
-        'account_id' => $account->id,
-        'reply_to_platform_id' => 'media-1',
-    ]);
-
-    (new PublishComment($comment))->handle(app(PublishManager::class));
-
-    Http::assertNothingSent();
-    expect($comment->fresh()->status)->toBe(ScheduledCommentStatus::Error);
 });
 
 it('does not re-publish a comment that already has a platform id', function () {

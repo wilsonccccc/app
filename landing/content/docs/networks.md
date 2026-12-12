@@ -3,7 +3,7 @@ title: Networks overview
 description: Compare what Zilfu can do on Instagram, Facebook, Threads, TikTok, LinkedIn, Pinterest, X, and YouTube.
 section: Networks
 order: 300
-updated_at: 2026-12-04
+updated_at: 2026-12-12
 ---
 
 Every network has its own rules about what you can post. This page compares them. Select a network to see how to connect it, what it needs, and what its error messages mean.
@@ -44,7 +44,7 @@ Zilfu cannot publish Stories on any network. File sizes are the same for most ne
 | Facebook  | Yes                                        | Yes                  | Yes                          | Yes                   |
 | Threads   | Yes                                        | Yes                  | Yes                          | Yes                   |
 | TikTok    | No                                         | No                   | Yes                          | No                    |
-| LinkedIn  | No                                         | No                   | Yes                          | No                    |
+| LinkedIn  | Yes                                        | No                   | Yes                          | No                    |
 | Pinterest | No                                         | No                   | Yes                          | No                    |
 | YouTube   | No                                         | No                   | Yes                          | No                    |
 | X         | No                                         | No                   | Paused                       | No                    |

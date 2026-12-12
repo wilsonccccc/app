@@ -27,7 +27,7 @@ class FollowUpComments
      */
     public function attach(Post $post, User $user, string $content, int $delayMinutes): ScheduledComment
     {
-        if (! $this->publish->supportsReplyFor($post->account)) {
+        if (! $this->publish->supportsReply($post->account->social)) {
             abort(422, "Scheduled comments aren't supported on {$post->account->social} yet.");
         }
 

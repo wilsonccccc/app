@@ -4,8 +4,6 @@ use App\Enums\ReplyKind;
 use App\Enums\ReplyTargetType;
 use App\Exceptions\UnsupportedReplyException;
 use App\Models\Account;
-use App\Models\Space;
-use App\Models\User;
 use App\Services\Publishing\Drivers\FacebookPublishDriver;
 use App\Services\Publishing\Drivers\InstagramPublishDriver;
 use App\Services\Publishing\Drivers\LinkedInPublishDriver;
@@ -33,20 +31,6 @@ it('reports a comment reply capability for facebook', function () {
 it('reports a comment reply capability for linkedin', function () {
     expect(app(LinkedInPublishDriver::class)->replyKind())->toBe(ReplyKind::Comment);
     expect(app(PublishManager::class)->supportsReply('linkedin'))->toBeTrue();
-});
-
-it('gates the pending reply capabilities to app-owner accounts', function () {
-    $manager = app(PublishManager::class);
-
-    expect($manager->supportsReplyFor(Account::factory()->threads()->create()))->toBeTrue()
-        ->and($manager->supportsReplyFor(Account::factory()->instagram()->create()))->toBeTrue()
-        ->and($manager->supportsReplyFor(Account::factory()->facebook()->create()))->toBeTrue()
-        ->and($manager->supportsReplyFor(Account::factory()->linkedin()->create()))->toBeFalse();
-
-    $ownerSpace = Space::factory()->for(User::factory()->appOwner())->create();
-
-    expect($manager->supportsReplyFor(Account::factory()->for($ownerSpace)->linkedin()->create()))->toBeTrue()
-        ->and($manager->supportsReplyFor(Account::factory()->for($ownerSpace)->x()->create()))->toBeFalse();
 });
 
 it('reports no reply capability for non-reply platforms', function () {

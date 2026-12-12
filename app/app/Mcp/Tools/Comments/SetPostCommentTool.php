@@ -16,7 +16,7 @@ use Laravel\Mcp\Server\Attributes\Description;
 use Laravel\Mcp\Server\Tool;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
-#[Description('Add a follow-up comment to a post, or change the one it has. The comment is posted under the post some minutes after it goes live. A post has one follow-up comment. Works on Threads, Instagram, and Facebook, and only for the person who wrote the post.')]
+#[Description('Add a follow-up comment to a post, or change the one it has. The comment is posted under the post some minutes after it goes live. A post has one follow-up comment. Works on Threads, Instagram, Facebook, and LinkedIn, and only for the person who wrote the post.')]
 class SetPostCommentTool extends Tool
 {
     use ChargesPublishBudget;

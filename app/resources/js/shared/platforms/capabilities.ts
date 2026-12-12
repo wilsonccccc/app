@@ -7,22 +7,11 @@ export const REPLY_CAPABLE_SOCIALS = [
   "threads",
   "instagram",
   "facebook",
+  "linkedin",
 ] as const satisfies readonly PlatformId[];
 
-/**
- * Owner-only while platform approvals are pending: LinkedIn Community
- * Management API access.
- */
-export const OWNER_ONLY_REPLY_SOCIALS = ["linkedin"] as const satisfies readonly PlatformId[];
-
-export function supportsScheduledComment(social: string, opts?: { isAppOwner?: boolean }): boolean {
-  if ((REPLY_CAPABLE_SOCIALS as readonly string[]).includes(social)) {
-    return true;
-  }
-
-  return (
-    Boolean(opts?.isAppOwner) && (OWNER_ONLY_REPLY_SOCIALS as readonly string[]).includes(social)
-  );
+export function supportsScheduledComment(social: string): boolean {
+  return (REPLY_CAPABLE_SOCIALS as readonly string[]).includes(social);
 }
 
 /**
@@ -43,9 +32,8 @@ export function supportsScheduledComment(social: string, opts?: { isAppOwner?: b
  */
 export function accountSupportsScheduledComment(
   account: Pick<Account, "social" | "unavailable_capabilities">,
-  opts?: { isAppOwner?: boolean },
 ): boolean {
-  if (!supportsScheduledComment(account.social, opts)) {
+  if (!supportsScheduledComment(account.social)) {
     return false;
   }
 
@@ -66,15 +54,11 @@ export function capabilityLabel(capability: AccountCapability): string {
 
 /**
  * The networks that accept a follow-up comment, as a sentence fragment
- * ("Threads, Instagram, and Facebook") — derived so the composer copy can never
- * drift from the capability lists above.
+ * ("Threads, Instagram, Facebook, and LinkedIn") — derived so the composer copy
+ * can never drift from the capability list above.
  */
-export function replyCapableSocialsSentence(opts?: { isAppOwner?: boolean }): string {
-  const ids: readonly string[] = opts?.isAppOwner
-    ? [...REPLY_CAPABLE_SOCIALS, ...OWNER_ONLY_REPLY_SOCIALS]
-    : REPLY_CAPABLE_SOCIALS;
-
-  const names = ids.map(platformNetworkName);
+export function replyCapableSocialsSentence(): string {
+  const names = REPLY_CAPABLE_SOCIALS.map(platformNetworkName);
 
   return new Intl.ListFormat("en", { style: "long", type: "conjunction" }).format(names);
 }

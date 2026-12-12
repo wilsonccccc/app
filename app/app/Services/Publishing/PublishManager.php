@@ -3,7 +3,6 @@
 namespace App\Services\Publishing;
 
 use App\Contracts\PublishDriver;
-use App\Models\Account;
 use App\Services\Publishing\Drivers\FacebookPublishDriver;
 use App\Services\Publishing\Drivers\InstagramPublishDriver;
 use App\Services\Publishing\Drivers\LinkedInPublishDriver;
@@ -43,19 +42,5 @@ class PublishManager
     public function supportsReply(string $social): bool
     {
         return isset($this->drivers[$social]) && $this->driver($social)->replyKind() !== null;
-    }
-
-    /**
-     * Whether the reply capability is available for this specific account. A
-     * driver may declare a ReplyKind while its social is still off the
-     * config('publishing.reply_enabled') rollout list — app-owner accounts
-     * bypass the list, mirroring the OAuth scope grant: the owner holds
-     * unapproved permissions as a tester during App Review.
-     */
-    public function supportsReplyFor(Account $account): bool
-    {
-        return $this->supportsReply($account->social)
-            && (in_array($account->social, config('publishing.reply_enabled', []), true)
-                || (bool) $account->space?->user?->isAppOwner());
     }
 }

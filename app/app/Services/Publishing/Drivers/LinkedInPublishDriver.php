@@ -25,10 +25,6 @@ class LinkedInPublishDriver implements PublishDriver
 
     public function replyKind(): ?ReplyKind
     {
-        // The socialActions edge needs Community Management API access the app
-        // is still waiting on — calls 403 until LinkedIn grants it.
-        // linkedin stays off config('publishing.reply_enabled'), so only
-        // app-owner accounts can exercise this while access is pending.
         return ReplyKind::Comment;
     }
 

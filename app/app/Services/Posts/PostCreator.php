@@ -104,7 +104,7 @@ class PostCreator
                     ? null
                     : $space->accounts->firstWhere('id', (int) $item['account_id']);
 
-                if ($commentAccount !== null && $this->publish->supportsReplyFor($commentAccount)) {
+                if ($commentAccount !== null && $this->publish->supportsReply($commentAccount->social)) {
                     ScheduledComment::create([
                         'content' => $validated['comment']['content'],
                         'delay_minutes' => $validated['comment']['delay_minutes'],

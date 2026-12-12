@@ -1,4 +1,4 @@
-import { router, useForm, usePage } from "@inertiajs/react";
+import { router, useForm } from "@inertiajs/react";
 import { Avatar, AvatarFallback, AvatarImage } from "@zilfu/ui/avatar";
 import { Badge } from "@zilfu/ui/badge";
 import { Button } from "@zilfu/ui/button";
@@ -45,16 +45,11 @@ export function Conversation({
 }) {
   const form = useForm({ content: draft });
   const composerRef = useRef<HTMLTextAreaElement>(null);
-  const { auth } = usePage().props;
-  const isAppOwner = Boolean(auth.user?.is_app_owner);
   const socialName = useSocialNetwork(comment.account?.social);
   const archived = comment.status === INBOX_STATUS.Archived;
 
   const canReply =
-    canEdit &&
-    !archived &&
-    !!comment.account &&
-    supportsScheduledComment(comment.account.social, { isAppOwner });
+    canEdit && !archived && !!comment.account && supportsScheduledComment(comment.account.social);
 
   const turns = conversationTurns(comment);
 

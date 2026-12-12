@@ -254,9 +254,8 @@ describe("PostComposer intents", () => {
   });
 
   /**
-   * LinkedIn follow-up comments are owner-gated, so an ordinary member editing
-   * such a post sees no comment section at all. The comment on the post is
-   * still theirs and untouched — reading the hidden section as "the writer
+   * X takes no follow-up comment, so the composer shows no comment section for
+   * such a post. A comment already on the post is untouched — reading the hidden section as "the writer
    * cleared it" would delete a comment nobody looked at.
    */
   it("leaves a follow-up comment alone when the composer never offered to edit it", async () => {
@@ -270,7 +269,7 @@ describe("PostComposer intents", () => {
         space={space}
         canPublish
         post={post({
-          account: account({ social: "linkedin", display_name: "Company" }),
+          account: account({ social: "x", display_name: "Company" }),
           scheduled_comments: [scheduledComment()],
         })}
       />,

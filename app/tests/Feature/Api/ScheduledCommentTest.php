@@ -5,7 +5,6 @@ use App\Models\Account;
 use App\Models\Post;
 use App\Models\ScheduledComment;
 use App\Models\Space;
-use App\Models\User;
 use Illuminate\Support\Facades\Storage;
 
 it('creates a scheduled comment alongside the post', function () {
@@ -37,9 +36,9 @@ it('creates a scheduled comment alongside the post', function () {
         ->and($comment->status)->toBe(ScheduledCommentStatus::Pending);
 });
 
-it('skips the comment for a platform not rolled out to the user without failing the post', function () {
+it('skips the comment for a platform without follow-up comments, without failing the post', function () {
     $space = Space::factory()->create();
-    $account = Account::factory()->for($space)->linkedin()->create();
+    $account = Account::factory()->for($space)->x()->create();
 
     $this->actingAs($space->user)
         ->postJson("/api/spaces/{$space->id}/posts", [
@@ -48,14 +47,14 @@ it('skips the comment for a platform not rolled out to the user without failing 
             'space_id' => $space->id,
             'items' => [[
                 'account_id' => $account->id,
-                'social' => 'linkedin',
-                'main' => ['content' => 'LI post'],
+                'social' => 'x',
+                'main' => ['content' => 'X post'],
             ]],
             'comment' => ['content' => 'Link', 'delay_minutes' => 45],
         ])
         ->assertCreated();
 
-    expect(Post::whereNull('parent_id')->where('content', 'LI post')->exists())->toBeTrue()
+    expect(Post::whereNull('parent_id')->where('content', 'X post')->exists())->toBeTrue()
         ->and(ScheduledComment::count())->toBe(0);
 });
 
@@ -109,8 +108,8 @@ it('creates the comment for a facebook account', function () {
         ->and(ScheduledComment::first()->account_id)->toBe($account->id);
 });
 
-it('creates the comment for a gated platform owned by the app owner', function () {
-    $space = Space::factory()->for(User::factory()->appOwner())->create();
+it('creates the comment for a linkedin account', function () {
+    $space = Space::factory()->create();
     $account = Account::factory()->for($space)->linkedin()->create();
 
     $this->actingAs($space->user)
@@ -227,9 +226,9 @@ it('adds a comment to an existing post via the dedicated endpoint', function () 
         ->and($post->fresh()->scheduledComments->first()->content)->toBe('Added later');
 });
 
-it('rejects adding a comment to a post on a platform not rolled out to the user', function () {
+it('rejects adding a comment to a post on a platform without follow-up comments', function () {
     $space = Space::factory()->create();
-    $account = Account::factory()->for($space)->linkedin()->create();
+    $account = Account::factory()->for($space)->x()->create();
     $post = Post::factory()->for($space->user)->for($account)->create();
 
     $this->actingAs($space->user)

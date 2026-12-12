@@ -169,7 +169,7 @@ class InboxController extends Controller
 
         abort_if($inboxComment->removed_at !== null, 422, 'This comment was removed and can no longer be replied to.');
 
-        if (! $manager->supportsReplyFor($inboxComment->account)) {
+        if (! $manager->supportsReply($inboxComment->account->social)) {
             abort(422, "Replying isn't supported on {$inboxComment->account->social} yet.");
         }
 
@@ -208,7 +208,7 @@ class InboxController extends Controller
         abort_if($inbox === null, 422, 'The comment this reply targets no longer exists.');
         abort_if($inbox->removed_at !== null, 422, 'This comment was removed and can no longer be replied to.');
 
-        if (! $manager->supportsReplyFor($reply->account)) {
+        if (! $manager->supportsReply($reply->account->social)) {
             abort(422, "Replying isn't supported on {$reply->account->social} yet.");
         }
 
