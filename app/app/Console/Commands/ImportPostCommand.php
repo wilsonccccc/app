@@ -25,7 +25,7 @@ class ImportPostCommand extends Command
             return self::FAILURE;
         }
 
-        if ($account->disconnected_at || ! $imports->enabledFor($account)) {
+        if ($account->disconnected_at || ! in_array($account->social, $imports->supported(), true)) {
             $this->error("Account [{$account->id}] is not a connected, importable account.");
 
             return self::FAILURE;

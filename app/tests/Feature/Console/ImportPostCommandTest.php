@@ -8,8 +8,6 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 
 beforeEach(function () {
-    config()->set('import.enabled', ['threads']);
-
     $this->account = Account::factory()->threads()->create();
 });
 
@@ -187,29 +185,9 @@ it('fails for an unknown account', function () {
         ->assertFailed();
 });
 
-it('fails when the driver is disabled for rollout', function () {
-    config()->set('import.enabled', []);
+it('fails for a platform without an import driver', function () {
+    $account = Account::factory()->linkedin()->create();
 
-    $this->artisan('posts:import', ['account' => $this->account->id, 'platformId' => 'x'])
+    $this->artisan('posts:import', ['account' => $account->id, 'platformId' => 'x'])
         ->assertFailed();
-});
-
-it('imports for an app-owner account even when the driver is disabled for rollout', function () {
-    config()->set('import.enabled', []);
-
-    $owner = App\Models\User::factory()->appOwner()->create();
-    $account = Account::factory()->threads()->for(App\Models\Space::factory()->for($owner))->create();
-
-    fakeThreadsPost([
-        'id' => 'own-1',
-        'media_type' => 'TEXT_POST',
-        'permalink' => 'https://threads.net/@me/post/own-1',
-        'text' => 'owner post',
-        'timestamp' => '2026-06-01T10:00:00+0000',
-    ]);
-
-    $this->artisan('posts:import', ['account' => $account->id, 'platformId' => 'own-1'])
-        ->assertSuccessful();
-
-    expect(Post::sole()->content)->toBe('owner post');
 });

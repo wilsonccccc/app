@@ -4,8 +4,6 @@ use App\Jobs\ImportRecentPosts;
 use App\Models\Account;
 use App\Models\Media;
 use App\Models\Post;
-use App\Models\Space;
-use App\Models\User;
 use App\Services\Import\ImportManager;
 use App\Services\OAuth\OAuthManager;
 use Illuminate\Queue\Middleware\WithoutOverlapping;
@@ -415,39 +413,18 @@ it('dispatches for threads accounts on the default rollout list', function () {
     );
 });
 
-it('does not dispatch jobs for disabled drivers', function () {
-    config()->set('import.enabled', ['instagram']);
-
+it('does not dispatch jobs for platforms without an import driver', function () {
     Illuminate\Support\Facades\Queue::fake();
 
-    Account::factory()->instagram()->create();
+    Account::factory()->linkedin()->create();
 
-    // The threads account from beforeEach is registered but off the list.
+    // Only the threads account from beforeEach has a driver behind it.
     $this->artisan('posts:import-recent')->assertSuccessful();
 
-    Illuminate\Support\Facades\Queue::assertPushed(ImportRecentPosts::class, 1);
-});
-
-it('dispatches for app-owner accounts even when the driver is disabled for rollout', function () {
-    config()->set('import.enabled', ['instagram']);
-
-    Illuminate\Support\Facades\Queue::fake();
-
-    $owner = User::factory()->appOwner()->create();
-    $account = Account::factory()->threads()->for(Space::factory()->for($owner))->create();
-
-    $this->artisan('posts:import-recent')->assertSuccessful();
-
-    Illuminate\Support\Facades\Queue::assertPushed(
-        ImportRecentPosts::class,
-        fn (ImportRecentPosts $job) => $job->account->is($account),
-    );
     Illuminate\Support\Facades\Queue::assertPushed(ImportRecentPosts::class, 1);
 });
 
 it('is dispatched per connected account by the command', function () {
-    config()->set('import.enabled', ['threads']);
-
     Illuminate\Support\Facades\Queue::fake();
 
     Account::factory()->threads()->create();
