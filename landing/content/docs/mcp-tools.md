@@ -18,7 +18,9 @@ A workspace is called a **space** in every tool, and a posting time is called a 
 | `get-session-tool`            | Returns your user ID, name, and email                  |
 | `list-spaces-tool`            | Lists your workspaces                                  |
 | `list-accounts-tool`          | Lists the social accounts in a workspace               |
+| `list-boards-tool`            | Lists the boards of a Pinterest account                |
 | `list-slots-tool`             | Lists the weekly posting times                         |
+| `list-free-slots-tool`        | Lists the next posting times that are still free       |
 | `create-slots-tool`           | Adds posting times (owner or manager)                  |
 | `delete-slot-tool`            | Removes a posting time (owner or manager)              |
 | `list-posts-tool`             | Lists posts, filtered by status, account, or date      |
@@ -27,6 +29,8 @@ A workspace is called a **space** in every tool, and a posting time is called a 
 | `update-post-tool`            | Changes a post that has not gone out yet               |
 | `delete-post-tool`            | Deletes a post                                         |
 | `retry-post-tool`             | Publishes a failed post again                          |
+| `set-post-comment-tool`       | Adds or changes the follow-up comment of a post        |
+| `delete-post-comment-tool`    | Cancels the follow-up comment of a post                |
 | `request-upload-tool`         | Returns a link where you can upload media              |
 | `get-upload-tool`             | Returns the files uploaded through that link           |
 | `list-account-analytics-tool` | Returns a short analytics summary for each account     |
@@ -73,6 +77,8 @@ Start with `list-spaces-tool`. Most other tools need its `space_id`, and then an
 
 `at` is a Unix timestamp in **milliseconds**, such as `1796893200000`. It is not a date string.
 
+To use the next free posting time, call `list-free-slots-tool` with the `space_id`. It returns up to nine free times, soonest first. Pass the `timestamp_ms` of one as `at`.
+
 If your role cannot publish, the posts come back with the status `PendingApproval` and wait for a reviewer.
 
 ### Add replies, media, and network settings
@@ -81,7 +87,7 @@ Each item can also include:
 
 - `children`: follow-up posts in a thread, in order.
 - `main.media`: images or videos. Instagram, TikTok, and Pinterest require at least one.
-- `metadata`: settings for that network, such as `board_id` (required for Pinterest), `privacy_level` for TikTok, or `topic_tag` for Threads. The [network guides](/docs/networks) list them all.
+- `metadata`: settings for that network, such as `board_id` (required for Pinterest, from `list-boards-tool`), `privacy_level` for TikTok, or `topic_tag` for Threads. The [network guides](/docs/networks) list them all.
 
 > TikTok posts without a `privacy_level` are visible only to you.
 
@@ -127,6 +133,18 @@ Your role needs permission to delete posts.
 `retry-post-tool` takes `space_id` and `post_id`, and publishes the post again right away. It works on your own posts with the status `Error`. Replies that already went out are not sent twice.
 
 If the post failed because of its content or media, fix it with `update-post-tool` first. If the account is disconnected, reconnect it in Zilfu first.
+
+## Add a comment to an existing post
+
+`set-post-comment-tool` adds a [first comment](/docs/first-comments) to a post you wrote, or changes the one it has:
+
+```json
+{ "space_id": 42, "post_id": 9001, "content": "Book here: https://example.com", "delay_minutes": 5 }
+```
+
+A new comment needs both `content` and `delay_minutes`. To change a comment, send only the field you want to change. A post has one follow-up comment, and it works on Threads, Instagram, and Facebook.
+
+`delete-post-comment-tool` cancels the comment before it is posted. It takes `space_id` and `post_id`. The post stays as it is.
 
 ## Attach media
 

@@ -20,6 +20,8 @@ To set it up, go to [Connect an assistant](/docs/mcp-connecting). It takes about
 | Edit, move, or delete a post     | "Move Thursday's LinkedIn post to Friday at 10:00."      |
 | Retry a failed post              | "The Threads post failed. Try it again."                 |
 | Manage posting times             | "Add a posting time at 17:30 every weekday."             |
+| Use the next free posting time   | "Schedule this in the next free slot."                   |
+| Add a first comment              | "Add the booking link as a comment five minutes later."  |
 | Attach images and videos         | "I have a photo to add." It replies with an upload link. |
 | Read analytics                   | "What were our five best Threads posts last month?"      |
 
@@ -30,7 +32,6 @@ See [Example prompts](/docs/mcp-prompts) for more.
 These actions are not available through MCP yet:
 
 - **Edit a post after it is published.** Change it on the network itself.
-- **Use the next free posting time.** The assistant must give an exact time.
 - **Connect a social account.** You sign in to the network yourself, in the browser.
 - **Approve posts or answer comments.** Both happen in the app.
 
