@@ -18,10 +18,8 @@ class ImportRecentPostsCommand extends Command
     {
         $accounts = Account::query()
             ->whereNull('disconnected_at')
-            ->whereIn('social', array_intersect($manager->registered(), $oauth->enabled()))
-            ->with('space.user')
-            ->get()
-            ->filter(fn (Account $account): bool => $manager->enabledFor($account));
+            ->whereIn('social', array_intersect($manager->supported(), $oauth->enabled()))
+            ->get();
 
         foreach ($accounts as $account) {
             ImportRecentPosts::dispatch($account);
