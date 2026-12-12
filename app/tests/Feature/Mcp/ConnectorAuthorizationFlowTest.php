@@ -16,7 +16,7 @@ function registerConnectorClient(string $redirectUri = 'https://claude.ai/api/mc
     return test()->postJson('/oauth/register', [
         'client_name' => 'Claude',
         'redirect_uris' => [$redirectUri],
-    ])->assertOk()->json('client_id');
+    ])->assertCreated()->json('client_id');
 }
 
 function pkceChallenge(string $verifier): string

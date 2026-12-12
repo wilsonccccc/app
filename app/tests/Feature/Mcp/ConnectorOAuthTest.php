@@ -47,7 +47,7 @@ it('registers a public client for a connector that asks', function () {
     $response = $this->postJson('/oauth/register', [
         'client_name' => 'Claude',
         'redirect_uris' => ['https://claude.ai/api/mcp/auth_callback'],
-    ])->assertOk();
+    ])->assertCreated();
 
     /**
      * No secret comes back on purpose: the client is public and proves itself
@@ -68,7 +68,7 @@ it('registers a client for the claude.com callback Anthropic is moving to', func
     $this->postJson('/oauth/register', [
         'client_name' => 'Claude',
         'redirect_uris' => ['https://claude.com/api/mcp/auth_callback'],
-    ])->assertOk();
+    ])->assertCreated();
 });
 
 it('refuses to register a client pointing anywhere we do not serve', function () {

@@ -16,7 +16,7 @@
         "intervention/image-laravel": "^1.5",
         "laravel/cashier": "^16.5",
         "laravel/framework": "^12.0",
-        "laravel/mcp": "^0.6.0",
+        "laravel/mcp": "^1.0",
         "laravel/passport": "^13.7",
         "laravel/pennant": "^1.28",
         "laravel/sanctum": "^4.0",
