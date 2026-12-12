@@ -3,19 +3,39 @@
 namespace App\Console\Commands;
 
 use App\Features\AssistantChat;
+use App\Features\Flags;
 use App\Models\User;
 use Illuminate\Console\Command;
 use Illuminate\Support\Str;
-use Laravel\Pennant\Feature;
 
 class AssistantFeatureCommand extends Command
 {
-    protected $signature = 'feature:assistant {email : The user email address} {--off : Turn the assistant off for this user}';
+    protected $signature = 'feature:assistant
+        {email? : The user email address}
+        {--everyone : Turn it on or off for everyone instead of one user}
+        {--off : Turn the assistant off}';
 
-    protected $description = 'Turn the in-app assistant on for a user, or off again';
+    protected $description = 'Turn the in-app assistant on for a user or for everyone, or off again';
 
     public function handle(): int
     {
+        $on = ! $this->option('off');
+
+        if ($this->option('everyone')) {
+            Flags::setForEveryone(AssistantChat::class, $on);
+            $this->info($on
+                ? 'Assistant turned on for everyone.'
+                : 'Assistant turned off for everyone. Users it was turned on for by name still have it.');
+
+            return self::SUCCESS;
+        }
+
+        if (blank($this->argument('email'))) {
+            $this->error('Give a user email address, or pass --everyone.');
+
+            return self::FAILURE;
+        }
+
         $user = User::where('email', Str::lower((string) $this->argument('email')))->first();
 
         if (! $user) {
@@ -24,19 +44,12 @@ class AssistantFeatureCommand extends Command
             return self::FAILURE;
         }
 
-        if ($this->option('off')) {
-            Feature::for($user)->deactivate(AssistantChat::class);
-            $this->info("Assistant turned off for {$user->email}.");
+        Flags::setForPerson(AssistantChat::class, $user, $on);
+        $this->info($on ? "Assistant turned on for {$user->email}." : "Assistant turned off for {$user->email}.");
 
-            if (config('ai.assistant.everyone')) {
-                $this->warn('ASSISTANT_FOR_EVERYONE is on, so this user still has the assistant.');
-            }
-
-            return self::SUCCESS;
+        if (! $on && Flags::forEveryone(AssistantChat::class)) {
+            $this->warn('The assistant is on for everyone, so this user still has it.');
         }
-
-        Feature::for($user)->activate(AssistantChat::class);
-        $this->info("Assistant turned on for {$user->email}.");
 
         return self::SUCCESS;
     }

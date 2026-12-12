@@ -2,6 +2,7 @@
 
 use App\Ai\Agents\Assistant;
 use App\Features\AssistantChat;
+use App\Features\Flags;
 use App\Models\Account;
 use App\Models\Post;
 use App\Models\Space;
@@ -388,17 +389,29 @@ describe('feature flag', function () {
             ->assertNotFound();
     });
 
-    it('opens to everyone with the setting, even to someone already turned down', function () {
+    it('opens to everyone with the switch, even to someone already turned down', function () {
         // Pennant stores the first answer, so this person now has a stored "off".
         expect(Feature::for($this->space->user)->active(AssistantChat::class))->toBeFalse();
 
-        config(['ai.assistant.everyone' => true]);
+        Flags::setForEveryone(AssistantChat::class, true);
         Feature::flushCache();
 
         $this->actingAs($this->space->user)
             ->withCookie('space_id', (string) $this->space->id)
             ->get('/assistant')
             ->assertOk();
+    });
+
+    it('leaves a person their own flag when the switch for everyone goes off', function () {
+        Flags::setForPerson(AssistantChat::class, $this->space->user, true);
+        Flags::setForEveryone(AssistantChat::class, true);
+        Flags::setForEveryone(AssistantChat::class, false);
+        Feature::flushCache();
+
+        $other = Space::factory()->create();
+
+        expect(Feature::for($this->space->user)->active(AssistantChat::class))->toBeTrue()
+            ->and(Feature::for($other->user)->active(AssistantChat::class))->toBeFalse();
     });
 
     it('turns on and off for a person from the command line', function () {
@@ -417,6 +430,28 @@ describe('feature flag', function () {
 
         Feature::flushCache();
         expect(Feature::for($user)->active(AssistantChat::class))->toBeFalse();
+    });
+
+    it('turns on and off for everyone from the command line', function () {
+        $this->artisan('feature:assistant', ['--everyone' => true])
+            ->expectsOutputToContain('turned on for everyone')
+            ->assertSuccessful();
+
+        Feature::flushCache();
+        expect(Feature::for($this->space->user)->active(AssistantChat::class))->toBeTrue();
+
+        $this->artisan('feature:assistant', ['--everyone' => true, '--off' => true])
+            ->expectsOutputToContain('turned off for everyone')
+            ->assertSuccessful();
+
+        Feature::flushCache();
+        expect(Feature::for($this->space->user)->active(AssistantChat::class))->toBeFalse();
+    });
+
+    it('needs an email or the everyone option', function () {
+        $this->artisan('feature:assistant')
+            ->expectsOutputToContain('Give a user email address')
+            ->assertFailed();
     });
 
     it('fails for an email nobody has', function () {
