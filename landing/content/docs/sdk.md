@@ -3,7 +3,7 @@ title: TypeScript SDK
 description: Use the Zilfu API from TypeScript or JavaScript with typed requests and responses.
 section: Developers
 order: 650
-updated_at: 2026-12-04
+updated_at: 2026-12-12
 ---
 
 `@zilfu/sdk` is the official package for calling the [Zilfu API](/docs/api-quickstart) from TypeScript or JavaScript. It knows every endpoint, so your editor can suggest fields and catch mistakes.
@@ -83,7 +83,7 @@ Methods follow the sections of the [API reference](/docs/api): `zilfu.posts.list
 
 ## Use your own server
 
-If you [host Zilfu yourself](/docs/self-hosting), set `baseUrl`:
+If you host Zilfu yourself, set `baseUrl`:
 
 ```ts
 const zilfu = createZilfuClient({

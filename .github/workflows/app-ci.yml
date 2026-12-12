@@ -10,7 +10,6 @@ on:
       - "packages/telemetry/**"
       - "packages/ui/**"
       - "docker/**"
-      - "docker-compose.yml"
       - "package.json"
       - "pnpm-workspace.yaml"
       - "pnpm-lock.yaml"

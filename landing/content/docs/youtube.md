@@ -3,10 +3,10 @@ title: YouTube
 description: What Zilfu can publish to YouTube, and why new channels cannot be connected yet.
 section: Networks
 order: 370
-updated_at: 2026-12-04
+updated_at: 2026-12-12
 ---
 
-> **You cannot connect a YouTube channel yet.** YouTube has to review Zilfu first. This page describes how YouTube works for channels that are already connected, and on [your own server](/docs/self-hosting-networks).
+> **You cannot connect a YouTube channel yet.** YouTube has to review Zilfu first. This page describes how YouTube works for channels that are already connected.
 
 ## What you can post
 

@@ -1,7 +1,6 @@
 # syntax=docker/dockerfile:1
 # Build context is the repository root: docker build -f app/Dockerfile .
-# Export the contract first with APP_URL=<application-origin> pnpm spec:export,
-# or use pnpm build:images to export and build all images together.
+# Export the contract first with APP_URL=<application-origin> pnpm spec:export.
 
 # FrankenPHP is the official PHP ZTS image plus an embedded Caddy, so the app
 # serves HTTP itself; `php artisan` still works for worker and scheduler commands.
