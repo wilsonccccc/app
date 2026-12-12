@@ -57,7 +57,6 @@ return [
         'pages_manage_engagement' => 'Reply to comments',
         'pages_manage_metadata' => 'Receive Page updates',
         'business_management' => 'Access Pages owned by your business portfolio',
-        'read_insights' => 'Read post insights',
 
         // Instagram
         'instagram_business_basic' => 'Basic profile access',
@@ -136,12 +135,6 @@ return [
             'first_comment' => ['pages_manage_engagement'],
             'inbox' => ['pages_manage_engagement'],
             'post_import' => ['pages_read_user_content'],
-            // read_insights is app-owner-only until App Review approves it, so
-            // every customer account resolves Denied here. That is what the
-            // analytics driver reads to tell "the token was never given this"
-            // from "Meta reports nothing for these posts"; it is deliberately
-            // not nameable, so it never reaches a reconnect prompt.
-            'post_insights' => ['read_insights'],
         ],
     ],
 

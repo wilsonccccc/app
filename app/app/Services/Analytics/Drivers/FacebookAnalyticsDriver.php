@@ -8,7 +8,6 @@ use App\Contracts\DescribesMetrics;
 use App\Enums\Analytics\MetricRole;
 use App\Enums\Analytics\MetricUnavailableReason;
 use App\Enums\Analytics\MetricUnit;
-use App\Enums\ScopeGrant;
 use App\Models\Account;
 use App\Services\Analytics\Metrics\InteractionsDefinition;
 use App\Services\Analytics\Metrics\MetricDefinition;
@@ -16,7 +15,6 @@ use App\Services\Analytics\Metrics\MetricHealthRecorder;
 use App\Services\Analytics\Metrics\MetricSet;
 use App\Services\Analytics\Metrics\RateDefinition;
 use App\Services\Analytics\ReportsAnalyticsFailures;
-use App\Services\OAuth\AccountScopes;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Http;
@@ -78,7 +76,6 @@ class FacebookAnalyticsDriver implements AccountAnalyticsDriver, AnalyticsDriver
 
     public function __construct(
         private readonly MetricHealthRecorder $health,
-        private readonly AccountScopes $scopes,
     ) {
         $this->insightsMetrics = array_keys(self::METRIC_MAP);
     }
@@ -429,10 +426,8 @@ class FacebookAnalyticsDriver implements AccountAnalyticsDriver, AnalyticsDriver
      * came to publish a screen of confident zeroes. So the absence is written
      * down here, at the only point that knows about it.
      *
-     * The reason decides what the page offers. `reconnect` is only honest for
-     * an account that could hold the scope and does not; read_insights is
-     * app-owner-only until App Review approves it, so for everyone else the
-     * metric genuinely is not available and there is nothing to click.
+     * The reason is never a reconnect: no connect asks for read_insights, so
+     * reconnecting cannot grant it and there is nothing to click.
      *
      * @param  list<string>  $keys
      */
@@ -442,18 +437,7 @@ class FacebookAnalyticsDriver implements AccountAnalyticsDriver, AnalyticsDriver
             return;
         }
 
-        $this->health->unavailable($account, $keys, $this->insightsReason($account));
-    }
-
-    private function insightsReason(Account $account): MetricUnavailableReason
-    {
-        if (! $account->space?->user?->isAppOwner()) {
-            return MetricUnavailableReason::NotSupported;
-        }
-
-        return $this->scopes->state($account, 'read_insights') === ScopeGrant::Granted
-            ? MetricUnavailableReason::NotSupported
-            : MetricUnavailableReason::PermissionMissing;
+        $this->health->unavailable($account, $keys, MetricUnavailableReason::NotSupported);
     }
 
     /**

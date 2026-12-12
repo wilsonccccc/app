@@ -87,7 +87,7 @@ return [
         // Exactly the two scopes the OAuth verification approved.
         // VerifiesGrantedScopes diffs this string against the grant and refuses
         // the connect on anything missing, so a scope listed here is mandatory
-        // at connect — the trap FacebookDriver documents for read_insights.
+        // at connect.
         // youtube.force-ssl, youtube, yt-analytics.readonly and
         // yt-analytics-monetary.readonly must never appear: we do not hold
         // them, so requesting one would fail every connect.

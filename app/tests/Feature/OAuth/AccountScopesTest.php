@@ -147,17 +147,3 @@ it('exposes unavailable capabilities on the account resource', function () {
 
     expect($payload['unavailable_capabilities'])->toContain('first_comment');
 });
-
-it('never names post insights in a reconnect prompt', function () {
-    $account = Account::factory()->facebook()->create();
-
-    // read_insights is only requested for the app owner while it is in App
-    // Review, so every customer Page legitimately lacks it. Naming it would put
-    // a badge on every Facebook account in the install — one that reconnecting
-    // cannot clear, because the dialog will not offer the permission.
-    $this->scopes->recordGranted($account, ['pages_read_engagement']);
-
-    expect($this->scopes->lacks($account->fresh(), AccountCapability::PostInsights))->toBeTrue()
-        ->and($this->scopes->unavailableCapabilities($account->fresh()))
-        ->not->toContain(AccountCapability::PostInsights);
-});

@@ -100,7 +100,7 @@ export type PlatformProviderStatus = {
   checked_at: string | null;
 };
 
-export type AccountCapability = "first_comment" | "inbox" | "post_import" | "post_insights";
+export type AccountCapability = "first_comment" | "inbox" | "post_import";
 
 export type ScheduledComment = {
   id: number;

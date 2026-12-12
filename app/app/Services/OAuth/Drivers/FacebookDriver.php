@@ -60,25 +60,10 @@ class FacebookDriver implements InspectsGrantedScopes, OAuthDriver
 
     public function getAuthUrl(string $state): string
     {
-        $scopes = config('services.facebook.scopes');
-
-        // read_insights (post reach and clicks) is still in App Review, so only
-        // request it for the app owner who can use it as a developer/tester
-        // while it's unapproved.
-        //
-        // It is appended here rather than added to config('services.facebook.scopes')
-        // on purpose: ensureScopesGranted() diffs the granted list against that
-        // config and throws on anything missing, so listing an unapproved scope
-        // there would make it mandatory at connect for every customer and break
-        // connecting outright.
-        if (auth()->user()?->isAppOwner()) {
-            $scopes .= ',read_insights';
-        }
-
         $params = http_build_query([
             'client_id' => config('services.facebook.client_id'),
             'redirect_uri' => config('services.facebook.redirect_uri'),
-            'scope' => $scopes,
+            'scope' => config('services.facebook.scopes'),
             'response_type' => 'code',
             'state' => $state,
             'auth_type' => 'rerequest',

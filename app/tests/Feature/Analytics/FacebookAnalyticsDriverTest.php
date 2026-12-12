@@ -2,9 +2,7 @@
 
 use App\Models\Account;
 use App\Models\Post;
-use App\Models\User;
 use App\Services\Analytics\Drivers\FacebookAnalyticsDriver;
-use App\Services\OAuth\AccountScopes;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Support\Facades\Http;
@@ -193,54 +191,6 @@ it('does not store a zero for a metric Meta names but puts no value on', functio
     expect($results[$post->id])->not->toHaveKey('reach')
         ->and($results[$post->id]['clicks'])->toBe(7)
         ->and(reasonsFor($this->account))->toBe(['post:reach' => 'not_supported']);
-});
-
-it('offers a reconnect only to an account that could hold read_insights', function () {
-    $owner = User::factory()->appOwner()->create();
-    $account = Account::factory()->facebook()->for(
-        \App\Models\Space::factory()->for($owner)
-    )->create();
-
-    $post = fbPost($account, 'fb-owner');
-
-    Http::fake([
-        'graph.facebook.com/v22.0/fb-owner/insights*' => Http::response(['data' => []]),
-        'graph.facebook.com/v22.0/fb-owner?fields=*' => Http::response(fbEngagement()),
-    ]);
-
-    $this->driver->fetch($account, collect([$post]));
-
-    // read_insights is requested for the app owner, so a page of theirs that
-    // reports nothing is a grant they can go and give.
-    expect(reasonsFor($account))->toBe([
-        'post:reach' => 'permission_missing',
-        'post:clicks' => 'permission_missing',
-    ]);
-});
-
-it('does not offer a reconnect once read_insights is actually granted', function () {
-    $owner = User::factory()->appOwner()->create();
-    $account = Account::factory()->facebook()->for(
-        \App\Models\Space::factory()->for($owner)
-    )->create();
-
-    app(AccountScopes::class)->recordGranted($account, ['pages_read_engagement', 'read_insights']);
-
-    $post = fbPost($account, 'fb-granted');
-
-    Http::fake([
-        'graph.facebook.com/v22.0/fb-granted/insights*' => Http::response(['data' => []]),
-        'graph.facebook.com/v22.0/fb-granted?fields=*' => Http::response(fbEngagement()),
-    ]);
-
-    $this->driver->fetch($account, collect([$post]));
-
-    // The permission is there and Meta still reports nothing, so reconnecting
-    // would change nothing and must not be advertised.
-    expect(reasonsFor($account))->toBe([
-        'post:reach' => 'not_supported',
-        'post:clicks' => 'not_supported',
-    ]);
 });
 
 it('stops asking for insights once Meta refuses the permission outright', function () {

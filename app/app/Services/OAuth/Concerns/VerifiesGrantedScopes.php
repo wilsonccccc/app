@@ -15,9 +15,6 @@ trait VerifiesGrantedScopes
      * at the cause. An empty granted list means the platform gave us no
      * signal, never that everything was declined.
      *
-     * Only the configured scopes are required: scopes appended at authorize
-     * time for the app owner (pending App Review) must never block a connect.
-     *
      * Returns the normalized granted list so the caller can persist it — a
      * scope withheld today is a capability missing months from now, and
      * `AccountScopes` is what turns that into an explanation instead of a
