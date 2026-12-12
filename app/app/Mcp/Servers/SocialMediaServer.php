@@ -10,8 +10,11 @@ use App\Mcp\Tools\Media\GetUploadTool;
 use App\Mcp\Tools\Media\RequestUploadTool;
 use App\Mcp\Tools\PingTool;
 use App\Mcp\Tools\Posts\CreatePostsTool;
+use App\Mcp\Tools\Posts\DeletePostTool;
 use App\Mcp\Tools\Posts\GetPostTool;
 use App\Mcp\Tools\Posts\ListPostsTool;
+use App\Mcp\Tools\Posts\RetryPostTool;
+use App\Mcp\Tools\Posts\UpdatePostTool;
 use App\Mcp\Tools\Session\GetSessionTool;
 use App\Mcp\Tools\Slots\CreateSlotsTool;
 use App\Mcp\Tools\Slots\DeleteSlotTool;
@@ -38,6 +41,9 @@ class SocialMediaServer extends Server
         ListPostsTool::class,
         GetPostTool::class,
         CreatePostsTool::class,
+        UpdatePostTool::class,
+        DeletePostTool::class,
+        RetryPostTool::class,
         RequestUploadTool::class,
         GetUploadTool::class,
         ListAccountAnalyticsTool::class,

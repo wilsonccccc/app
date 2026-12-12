@@ -3,7 +3,7 @@ title: AI agents overview
 description: What an AI assistant such as Claude or Cursor can do in your Zilfu account, and how to choose between MCP, the CLI, and the API.
 section: AI agents
 order: 500
-updated_at: 2026-12-04
+updated_at: 2026-12-12
 ---
 
 You can connect an AI assistant to Zilfu and ask it to draft posts, schedule them, and report on how they did. The connection uses the Model Context Protocol (MCP), an open standard that lets assistants use outside tools. It is included in every plan.
@@ -17,6 +17,8 @@ To set it up, go to [Connect an assistant](/docs/mcp-connecting). It takes about
 | Find workspaces and accounts     | "Which accounts are connected in Acme?"                  |
 | Create drafts, schedule, publish | "Draft this for LinkedIn and Threads, Thursday at 9:00." |
 | Read posts and their status      | "Did this morning's Instagram post go out?"              |
+| Edit, move, or delete a post     | "Move Thursday's LinkedIn post to Friday at 10:00."      |
+| Retry a failed post              | "The Threads post failed. Try it again."                 |
 | Manage posting times             | "Add a posting time at 17:30 every weekday."             |
 | Attach images and videos         | "I have a photo to add." It replies with an upload link. |
 | Read analytics                   | "What were our five best Threads posts last month?"      |
@@ -27,7 +29,7 @@ See [Example prompts](/docs/mcp-prompts) for more.
 
 These actions are not available through MCP yet:
 
-- **Edit or delete a post.** Use the app, the [API](/docs/api), or the [CLI](/docs/cli-commands) (delete only).
+- **Edit a post after it is published.** Change it on the network itself.
 - **Use the next free posting time.** The assistant must give an exact time.
 - **Connect a social account.** You sign in to the network yourself, in the browser.
 - **Approve posts or answer comments.** Both happen in the app.
