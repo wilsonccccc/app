@@ -84,20 +84,28 @@ Route::middleware('guest')->group(function () {
     Route::post('/invitations/{token}/signup', [InvitationController::class, 'signup'])->middleware('throttle:signup')->name('invitations.signup');
 });
 
+/**
+ * A note on every `throttle:<max>,<minutes>,<name>` in this file: the third
+ * argument is not decoration. Without it the counter is keyed on the user (or
+ * the IP, for a guest) and nothing else, so every route throttled this way
+ * shares one count, and six product-tour pings lock the same person out of
+ * resending their verification email. The name gives each route its own.
+ */
+
 /** Invitation Landing (any visitor) */
 Route::get('/invitations/{token}', [InvitationController::class, 'show'])->name('invitations.show');
-Route::post('/invitations/{token}/accept', [InvitationController::class, 'accept'])->middleware(['auth', 'throttle:6,1'])->name('invitations.accept');
+Route::post('/invitations/{token}/accept', [InvitationController::class, 'accept'])->middleware(['auth', 'throttle:6,1,invitation-accept'])->name('invitations.accept');
 
 /** Auth Routes */
 Route::middleware('auth')->group(function () {
     Route::post('/signout', SignoutController::class)->name('signout');
     Route::get('/email/verify', [EmailVerificationController::class, 'notice'])->name('verification.notice');
-    Route::get('/email/verify/{id}/{hash}', [EmailVerificationController::class, 'verify'])->middleware(['signed', 'throttle:6,1'])->name('verification.verify');
-    Route::post('/email/verification-notification', [EmailVerificationController::class, 'send'])->middleware('throttle:6,1')->name('verification.send');
+    Route::get('/email/verify/{id}/{hash}', [EmailVerificationController::class, 'verify'])->middleware(['signed', 'throttle:6,1,verification-verify'])->name('verification.verify');
+    Route::post('/email/verification-notification', [EmailVerificationController::class, 'send'])->middleware('throttle:6,1,verification-send')->name('verification.send');
     Route::get('/paywall', [PaywallController::class, 'show'])->name('paywall');
-    Route::post('/paywall/session', [PaywallController::class, 'session'])->middleware('throttle:20,1')->name('paywall.session');
-    Route::post('/paywall/trial', [PaywallController::class, 'trial'])->middleware('throttle:6,1')->name('paywall.trial');
-    Route::post('/tour/seen', ProductTourController::class)->middleware('throttle:6,1')->name('tour.seen');
+    Route::post('/paywall/session', [PaywallController::class, 'session'])->middleware('throttle:20,1,paywall-session')->name('paywall.session');
+    Route::post('/paywall/trial', [PaywallController::class, 'trial'])->middleware('throttle:6,1,paywall-trial')->name('paywall.trial');
+    Route::post('/tour/seen', ProductTourController::class)->middleware('throttle:6,1,tour-seen')->name('tour.seen');
     Route::post('/dev/product-tour/reset', [DevToolsController::class, 'resetProductTour'])->name('dev.product-tour.reset');
     Route::get('/oauth/redirect', [OAuthController::class, 'redirect'])->middleware(['space', 'writer', 'throttle:oauth'])->name('oauth.redirect');
 });
@@ -119,7 +127,7 @@ Route::get('/connect/{token}/{social}', [ConnectLinkController::class, 'redirect
 
 /** Minting and revoking connect links (web-only: the raw URL is shown once, to a person) */
 Route::middleware(['auth', 'plan'])->group(function () {
-    Route::post('/spaces/{space}/connect-links', [ConnectLinkController::class, 'store'])->middleware('throttle:20,1')->name('connect-links.store');
+    Route::post('/spaces/{space}/connect-links', [ConnectLinkController::class, 'store'])->middleware('throttle:20,1,connect-links')->name('connect-links.store');
     Route::delete('/spaces/{space}/connect-links/{connectLink}', [ConnectLinkController::class, 'destroy'])->name('connect-links.destroy');
 });
 
@@ -128,7 +136,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/cli/authorize', [CliAuthController::class, 'authorize'])->name('cli.authorize');
     Route::post('/cli/authorize', [CliAuthController::class, 'approve'])->name('cli.approve');
 });
-Route::post('/cli/token', [CliAuthController::class, 'token'])->middleware('throttle:10,1')->name('cli.token');
+Route::post('/cli/token', [CliAuthController::class, 'token'])->middleware('throttle:10,1,cli-token')->name('cli.token');
 
 /** Shared Routes */
 Route::middleware(['auth', 'plan'])->group(function () {
@@ -551,7 +559,7 @@ Route::get('/u/{slug}', [BioPageController::class, 'show'])->name('bio.public');
  * renders a space's numbers to anyone who can guess a string.
  */
 Route::get('/r/{token}', PublicReportController::class)
-    ->middleware('throttle:60,1')
+    ->middleware('throttle:60,1,report')
     ->name('reports.public');
 
 Route::prefix('uploads/{session}')->name('uploads.')->group(function () {
