@@ -246,6 +246,19 @@ class AppServiceProvider extends ServiceProvider
         });
 
         /**
+         * Media upload links an assistant hands to a person. Like `connect`,
+         * the link is the only credential, so it is budgeted per link with a
+         * per-IP ceiling on top. Each file costs two requests, one to sign and
+         * one to append, which is why the link's budget is this roomy.
+         */
+        RateLimiter::for('uploads', function (Request $request) {
+            return [
+                Limit::perMinute(120)->by('uploads|link|'.hash('sha256', (string) $request->route('session'))),
+                Limit::perMinute(300)->by('uploads|ip|'.$request->ip()),
+            ];
+        });
+
+        /**
          * Discovery and dynamic client registration for the MCP server.
          *
          * Loose on purpose: these requests come from the connector vendor's

@@ -564,7 +564,8 @@ Route::get('/r/{token}', PublicReportController::class)
     ->middleware('throttle:60,1,report')
     ->name('reports.public');
 
-Route::prefix('uploads/{session}')->name('uploads.')->group(function () {
+/** Media upload links (public; the session id is the credential) */
+Route::prefix('uploads/{session}')->name('uploads.')->middleware('throttle:uploads')->group(function () {
     Route::get('/', [MediaUploadSessionController::class, 'show'])->name('show');
     Route::post('/sign', [MediaUploadSessionController::class, 'sign'])->name('sign');
     Route::post('/append', [MediaUploadSessionController::class, 'append'])->name('append');
