@@ -1,10 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  CHARACTER_LIMITS,
-  INBOX_CAPABLE_SOCIALS,
-  OWNER_ONLY_REPLY_SOCIALS,
-  REPLY_CAPABLE_SOCIALS,
-} from "./capabilities";
+import { CHARACTER_LIMITS, INBOX_CAPABLE_SOCIALS, REPLY_CAPABLE_SOCIALS } from "./capabilities";
 import { PLATFORMS, platformChartColor } from "./registry";
 
 const ids = PLATFORMS.map((p) => {
@@ -17,11 +12,7 @@ describe("platform registry", () => {
   });
 
   it("resolves every capability list entry to a known platform", () => {
-    for (const social of [
-      ...REPLY_CAPABLE_SOCIALS,
-      ...OWNER_ONLY_REPLY_SOCIALS,
-      ...INBOX_CAPABLE_SOCIALS,
-    ]) {
+    for (const social of [...REPLY_CAPABLE_SOCIALS, ...INBOX_CAPABLE_SOCIALS]) {
       expect(ids).toContain(social);
     }
   });

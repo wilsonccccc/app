@@ -93,7 +93,7 @@ class PublishComment implements ShouldBeUnique, ShouldQueue
         $driver = $manager->driver($comment->account->social);
         $kind = $driver->replyKind();
 
-        if ($kind === null || ! $manager->supportsReplyFor($comment->account)) {
+        if ($kind === null) {
             $this->markError($comment, "Replies are not supported on {$comment->account->social}.");
 
             return;

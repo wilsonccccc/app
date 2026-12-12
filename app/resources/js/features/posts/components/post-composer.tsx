@@ -1,4 +1,3 @@
-import { usePage } from "@inertiajs/react";
 import { Alert, AlertDescription, AlertTitle } from "@zilfu/ui/alert";
 import { Button } from "@zilfu/ui/button";
 import { SheetFooter } from "@zilfu/ui/sheet";
@@ -118,8 +117,6 @@ export function PostComposer({
 }: PostComposerProps) {
   const creating = intent === "create";
 
-  const { auth } = usePage().props;
-  const isAppOwner = Boolean(auth.user?.is_app_owner);
   const { socials } = useSocials();
   const [mediaPickerOpen, setMediaPickerOpen] = useState(false);
   const [content, setContent] = useState("");
@@ -334,7 +331,7 @@ export function PostComposer({
   // instead; a comment scheduled on a connection that has lost it fails at
   // publish, and the failure records itself so those surfaces light up.
   const commentEligible = selectedAccounts.filter((a) => {
-    return supportsScheduledComment(a.social, { isAppOwner });
+    return supportsScheduledComment(a.social);
   });
 
   const canScheduleComment =
@@ -744,7 +741,6 @@ export function PostComposer({
           limit={commentLimit}
           existing={comment.existing}
           readOnly={readOnly}
-          isAppOwner={isAppOwner}
           showNetworksNote={creating}
           mark={marks.any.comment}
           onCancel={

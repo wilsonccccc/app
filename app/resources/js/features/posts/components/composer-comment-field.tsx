@@ -35,7 +35,6 @@ export function ComposerCommentField({
   limit,
   existing = null,
   readOnly = false,
-  isAppOwner = false,
   showNetworksNote = false,
   mark,
   onCancel,
@@ -49,7 +48,6 @@ export function ComposerCommentField({
   limit: number;
   existing?: ScheduledComment | null;
   readOnly?: boolean;
-  isAppOwner?: boolean;
   /**
    * Whether to name the networks that take a follow-up comment. Worth saying
    * when the post fans out to a mixed selection and some of them will not get
@@ -164,7 +162,7 @@ export function ComposerCommentField({
             <p className="text-xs text-muted-foreground">
               Posted as a reply once your post is live.
               {showNetworksNote &&
-                ` Only on ${replyCapableSocialsSentence({ isAppOwner })}; other accounts skip it.`}
+                ` Only on ${replyCapableSocialsSentence()}; other accounts skip it.`}
             </p>
           </>
         )}

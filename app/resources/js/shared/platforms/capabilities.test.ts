@@ -10,22 +10,17 @@ import {
 } from "./capabilities";
 
 describe("supportsScheduledComment", () => {
-  it("is on for the rolled-out networks regardless of who is asking", () => {
-    for (const social of ["threads", "instagram", "facebook"]) {
+  it("is on for every network that takes a comment", () => {
+    for (const social of ["threads", "instagram", "facebook", "linkedin"]) {
       expect(supportsScheduledComment(social)).toBe(true);
     }
   });
 
-  it("keeps linkedin behind the app-owner flag", () => {
-    expect(supportsScheduledComment("linkedin")).toBe(false);
-    expect(supportsScheduledComment("linkedin", { isAppOwner: true })).toBe(true);
-  });
-
   it("is off for networks with no comment capability", () => {
-    expect(supportsScheduledComment("x", { isAppOwner: true })).toBe(false);
+    expect(supportsScheduledComment("x")).toBe(false);
     // YouTube grants no comment scope at all, so there is no follow-up comment
-    // and no Inbox — not even for the owner.
-    expect(supportsScheduledComment("youtube", { isAppOwner: true })).toBe(false);
+    // and no Inbox.
+    expect(supportsScheduledComment("youtube")).toBe(false);
     expect(supportsInbox("youtube")).toBe(false);
   });
 });
@@ -58,10 +53,6 @@ describe("accountSupportsScheduledComment", () => {
 
   it("keeps the platform gate — a lost capability cannot enable an unsupported network", () => {
     expect(accountSupportsScheduledComment({ social: "x" })).toBe(false);
-    expect(accountSupportsScheduledComment({ social: "linkedin" })).toBe(false);
-    expect(accountSupportsScheduledComment({ social: "linkedin" }, { isAppOwner: true })).toBe(
-      true,
-    );
   });
 
   it("treats an unknown connection as usable, which is what Threads always is", () => {
@@ -99,14 +90,8 @@ describe("commentLimitAcrossSocials", () => {
 });
 
 describe("replyCapableSocialsSentence", () => {
-  it("names the rolled-out networks", () => {
-    expect(replyCapableSocialsSentence()).toBe("Threads, Instagram, and Facebook");
-  });
-
-  it("adds the owner-only networks for the app owner", () => {
-    expect(replyCapableSocialsSentence({ isAppOwner: true })).toBe(
-      "Threads, Instagram, Facebook, and LinkedIn",
-    );
+  it("names every network that takes a comment", () => {
+    expect(replyCapableSocialsSentence()).toBe("Threads, Instagram, Facebook, and LinkedIn");
   });
 });
 

@@ -107,10 +107,9 @@ return [
     | by App\Services\OAuth\AccountScopes to answer "can this account still do
     | this?" without the rest of the app knowing platform scope strings.
     |
-    | A platform absent from a capability simply never offers it, which is not
-    | the same as being unable to: LinkedIn follow-up comments are gated on
-    | Community Management API *app* access, not on a per-account
-    | scope, so no entry here would help.
+    | A platform absent from a capability simply never loses it: LinkedIn
+    | follow-up comments run on Community Management API *app* access, not on
+    | a per-account scope, so no entry here would help.
     |
     | Only scopes that can genuinely be withheld belong here. Listing a scope
     | the product cannot run without would turn a dead connection into a

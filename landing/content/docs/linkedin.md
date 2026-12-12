@@ -3,7 +3,7 @@ title: LinkedIn
 description: Connect your LinkedIn profile and company pages to Zilfu and publish text, images, and videos.
 section: Networks
 order: 350
-updated_at: 2026-12-04
+updated_at: 2026-12-12
 ---
 
 Zilfu publishes text, images, and videos to LinkedIn profiles and company pages, and collects analytics for both.
@@ -39,7 +39,9 @@ Posts are always public. Documents, polls, and mentions of people or companies a
 - **Pages:** impressions, reactions, comments, reposts, clicks, and followers
 - **Profiles:** impressions, reach, reactions, comments, and reposts. Follower numbers are not available
 
-Follow-up comments, the inbox, and the import of earlier posts are not available.
+[Follow-up comments](/docs/first-comments), up to 1,250 characters.
+
+The inbox and the import of earlier posts are not available.
 
 ## Common errors
 

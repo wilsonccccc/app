@@ -1,14 +1,14 @@
 ---
 title: Follow-up comments
-description: Add a first comment to your Threads, Instagram, and Facebook posts automatically, for example with a link.
+description: Add a first comment to your Threads, Instagram, Facebook, and LinkedIn posts automatically, for example with a link.
 section: Using Zilfu
 order: 240
-updated_at: 2026-12-04
+updated_at: 2026-12-12
 ---
 
 A follow-up comment, often called a first comment, is a comment Zilfu adds to your own post after it goes live. People use it for links, hashtags, or a question that starts a conversation.
 
-It works on **Threads, Instagram, and Facebook**. If your post also goes to other networks, they publish as normal without the comment.
+It works on **Threads, Instagram, Facebook, and LinkedIn**. If your post also goes to other networks, they publish as normal without the comment.
 
 ## Add a comment
 
@@ -28,6 +28,7 @@ A post can have one follow-up comment. It is text only, and the same for all acc
 | Threads   | 500        |
 | Instagram | 2,200      |
 | Facebook  | 8,000      |
+| LinkedIn  | 1,250      |
 
 With several networks, the strictest one counts.
 

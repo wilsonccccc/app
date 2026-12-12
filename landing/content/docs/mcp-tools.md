@@ -142,7 +142,7 @@ If the post failed because of its content or media, fix it with `update-post-too
 { "space_id": 42, "post_id": 9001, "content": "Book here: https://example.com", "delay_minutes": 5 }
 ```
 
-A new comment needs both `content` and `delay_minutes`. To change a comment, send only the field you want to change. A post has one follow-up comment, and it works on Threads, Instagram, and Facebook.
+A new comment needs both `content` and `delay_minutes`. To change a comment, send only the field you want to change. A post has one follow-up comment, and it works on Threads, Instagram, Facebook, and LinkedIn.
 
 `delete-post-comment-tool` cancels the comment before it is posted. It takes `space_id` and `post_id`. The post stays as it is.
 

@@ -255,7 +255,7 @@ describe('set-post-comment-tool', function () {
     })->with([0, 10081]);
 
     it('refuses a network without follow-up comments', function () {
-        [$space, $post] = mcpThreadsPost(network: 'linkedin');
+        [$space, $post] = mcpThreadsPost(network: 'x');
 
         SocialMediaServer::actingAs($space->user)
             ->tool(SetPostCommentTool::class, [
@@ -264,7 +264,7 @@ describe('set-post-comment-tool', function () {
                 'content' => 'Hello',
                 'delay_minutes' => 5,
             ])
-            ->assertHasErrors(["Scheduled comments aren't supported on linkedin yet."]);
+            ->assertHasErrors(["Scheduled comments aren't supported on x yet."]);
     });
 
     it('refuses a second comment once the first one went out', function () {
