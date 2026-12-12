@@ -3401,8 +3401,6 @@ export type GetSpacesBySpaceQueueResponses = {
             timestamp_ms: string;
             label: string;
         }>;
-    } | {
-        data: Array<string>;
     };
 };
 
@@ -3521,15 +3519,6 @@ export type DeleteSpacesBySpaceCommentsByScheduledCommentErrors = {
      * Not found
      */
     404: {
-        /**
-         * Error overview.
-         */
-        message: string;
-    };
-    /**
-     * An error
-     */
-    422: {
         /**
          * Error overview.
          */
