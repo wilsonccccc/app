@@ -79,6 +79,7 @@ const defaultPageProps = {
     new_webhook_secret: null,
   },
   impersonating: false,
+  billing_enabled: true,
   current_space_id: null,
   settings_panel: null,
   sidebar_accounts: [],

@@ -52,7 +52,9 @@ php artisan passport:keys
 composer dev
 ```
 
-Open `http://localhost:8000` and sign up. Give your account access in a second terminal:
+Open `http://localhost:8000` and sign up. Your copy has no billing: with `STRIPE_SECRET` left empty in `app/.env`, every account can use everything with no limits.
+
+To work on billing, set the `STRIPE_` values in `app/.env` to your Stripe test keys. Plans and the paywall then switch on. To give one account free access in that mode, run this in a second terminal:
 
 ```bash
 cd app

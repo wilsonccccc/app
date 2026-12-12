@@ -30,6 +30,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'admin' => \App\Http\Middleware\EnsureAdmin::class,
             'writer' => \App\Http\Middleware\EnsureWriter::class,
             'plan' => \App\Http\Middleware\EnsurePlanAccess::class,
+            'billing' => \App\Http\Middleware\EnsureBillingEnabled::class,
         ]);
 
         $middleware->redirectGuestsTo('/signin');

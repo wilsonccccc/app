@@ -47,8 +47,10 @@ async function openMenu({
   isOwner = true,
   role = isOwner ? "owner" : null,
   permissions = [],
+  billingEnabled = true,
 }: {
   isAdmin: boolean;
+  billingEnabled?: boolean;
   isOwner?: boolean;
   role?: OrganizationRole | null;
   permissions?: SpacePermission[];
@@ -65,6 +67,7 @@ async function openMenu({
       spaces: [{ id: 1, name: "Space", is_owner: isOwner, role, permissions }],
     },
     current_space_id: 1,
+    billing_enabled: billingEnabled,
   });
 
   const view = render(
@@ -130,6 +133,21 @@ it("shows Team to managers and hides it from content roles", async () => {
   });
 
   expect(screen.queryByRole("menuitem", { name: "Team" })).not.toBeInTheDocument();
+});
+
+it("links to Plan & billing only where billing is on", async () => {
+  const { unmount } = await openMenu({ isAdmin: false });
+
+  expect(screen.getByRole("menuitem", { name: "Plan & billing" })).toHaveAttribute(
+    "href",
+    "/settings/subscription",
+  );
+
+  unmount();
+  resetInertia();
+  await openMenu({ isAdmin: false, billingEnabled: false });
+
+  expect(screen.queryByRole("menuitem", { name: "Plan & billing" })).not.toBeInTheDocument();
 });
 
 it("offers cookie settings only where there are optional cookies", async () => {

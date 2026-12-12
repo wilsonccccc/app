@@ -62,6 +62,7 @@ Route::get('/status', fn (PlatformStatus $status) => inertia('status', [
 
 Route::prefix(config('cashier.path'))
     ->name('cashier.')
+    ->middleware('billing')
     ->group(function () {
         Route::get('payment/{id}', [PaymentController::class, 'show'])->name('payment');
         Route::post('webhook', [CashierWebhookController::class, 'handleWebhook'])->name('webhook');
@@ -103,8 +104,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/email/verify/{id}/{hash}', [EmailVerificationController::class, 'verify'])->middleware(['signed', 'throttle:6,1,verification-verify'])->name('verification.verify');
     Route::post('/email/verification-notification', [EmailVerificationController::class, 'send'])->middleware('throttle:6,1,verification-send')->name('verification.send');
     Route::get('/paywall', [PaywallController::class, 'show'])->name('paywall');
-    Route::post('/paywall/session', [PaywallController::class, 'session'])->middleware('throttle:20,1,paywall-session')->name('paywall.session');
-    Route::post('/paywall/trial', [PaywallController::class, 'trial'])->middleware('throttle:6,1,paywall-trial')->name('paywall.trial');
+    Route::post('/paywall/session', [PaywallController::class, 'session'])->middleware(['billing', 'throttle:20,1,paywall-session'])->name('paywall.session');
+    Route::post('/paywall/trial', [PaywallController::class, 'trial'])->middleware(['billing', 'throttle:6,1,paywall-trial'])->name('paywall.trial');
     Route::post('/tour/seen', ProductTourController::class)->middleware('throttle:6,1,tour-seen')->name('tour.seen');
     Route::post('/dev/product-tour/reset', [DevToolsController::class, 'resetProductTour'])->name('dev.product-tour.reset');
     Route::get('/oauth/redirect', [OAuthController::class, 'redirect'])->middleware(['space', 'writer', 'throttle:oauth'])->name('oauth.redirect');
@@ -165,7 +166,7 @@ Route::middleware('auth')->group(function () {
  * published on the token API. Stripe sends a customer back here mid-session,
  * carrying a cookie and nothing else.
  */
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'billing'])->group(function () {
     Route::get('/subscription/complete', CheckoutCompleteController::class)->name('subscription.complete');
 });
 
@@ -461,7 +462,7 @@ Route::middleware(['auth', 'plan'])->group(function () {
                 app(\App\Services\PostQuota::class),
             ),
         ]);
-    })->middleware('space')->name('settings.subscription');
+    })->middleware(['billing', 'space'])->name('settings.subscription');
 
     Route::get('/webhooks', function (Request $request) {
         $space = $request->attributes->get('space');

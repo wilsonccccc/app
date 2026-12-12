@@ -32,6 +32,8 @@ declare module "@inertiajs/core" {
         new_webhook_secret: string | null;
       };
       impersonating: boolean;
+      /** False on an install with no Stripe key: every plan limit is lifted and the billing screens are hidden. */
+      billing_enabled: boolean;
       /** The free trial this owner still has to start, shown as an offer they cannot dismiss. */
       trial_offer: { days: number; plan: PlanInfo } | null;
       /** The plan picker: forced on an owner with no plan, opened on demand by a trialist. */

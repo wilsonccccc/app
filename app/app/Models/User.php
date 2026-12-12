@@ -8,6 +8,7 @@ use App\Enums\PostStatus;
 use App\Mail\Account\VerifyEmailAddress;
 use App\Models\Concerns\HasPrimaryApiToken;
 use App\Models\Concerns\NormalizesEmail;
+use App\Services\Billing;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -225,6 +226,15 @@ class User extends Authenticatable
     public function hasGiftedPlan(): bool
     {
         return (bool) $this->is_gifted;
+    }
+
+    /**
+     * Whether no plan limit applies to this user: a gift, or an install that
+     * does not bill at all (see Billing), where everyone is uncapped.
+     */
+    public function hasUnlimitedPlan(): bool
+    {
+        return $this->hasGiftedPlan() || ! Billing::enabled();
     }
 
     public function onPaidPlan(): bool

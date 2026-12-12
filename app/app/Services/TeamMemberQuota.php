@@ -12,7 +12,7 @@ class TeamMemberQuota
     /** The total active team size, including the owner; null means unlimited. */
     public function memberLimit(User $owner): ?int
     {
-        if ($owner->hasGiftedPlan()) {
+        if ($owner->hasUnlimitedPlan()) {
             return null;
         }
 

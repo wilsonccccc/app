@@ -63,5 +63,9 @@
         <env name="RESEND_API_KEY" value=""/>
         <env name="RESEND_SEGMENT_ID" value=""/>
         <env name="SESSION_DRIVER" value="array"/>
+        <!-- Billing is on only when a Stripe secret is set (Billing::enabled).
+             A fake one keeps it on for the suite; a test switches it off by
+             clearing cashier.secret. -->
+        <env name="STRIPE_SECRET" value="sk_test_fake"/>
     </php>
 </phpunit>

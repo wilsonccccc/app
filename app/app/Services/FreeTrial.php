@@ -36,7 +36,8 @@ class FreeTrial
     /**
      * Whether this user may start the trial: an owner who has never had a plan.
      *
-     * - Gifted users and the legacy Free plan already have access of their own.
+     * - Gifted users and the legacy Free plan already have access of their own,
+     *   and so does everyone on an install that does not bill.
      * - `trial_started_at` is the once-ever stamp, shared with the retired
      *   card-up-front checkout trial, so whoever trialled either way is done.
      * - Any subscription row means a customer, past or present: churned
@@ -52,7 +53,7 @@ class FreeTrial
      */
     public function eligible(User $user): bool
     {
-        return ! $user->hasGiftedPlan()
+        return ! $user->hasUnlimitedPlan()
             && ! $user->hasLegacyFreePlan()
             && ! $user->hasUsedTrial()
             && ! $user->subscriptions()->exists()

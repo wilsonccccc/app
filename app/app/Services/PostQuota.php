@@ -110,7 +110,7 @@ class PostQuota
 
     public function monthlyLimit(User $owner): ?int
     {
-        if ($owner->hasGiftedPlan()) {
+        if ($owner->hasUnlimitedPlan()) {
             return null;
         }
 
@@ -170,7 +170,7 @@ class PostQuota
         $label = $this->currentPlanLabel($owner);
         $remaining = $this->remainingThisMonth($owner) ?? 0;
 
-        if (! $owner->hasGiftedPlan() && $this->accountQuota->currentPlan($owner) === Plan::None) {
+        if (! $owner->hasUnlimitedPlan() && $this->accountQuota->currentPlan($owner) === Plan::None) {
             return 'Choose a plan to create posts.';
         }
 
@@ -196,6 +196,10 @@ class PostQuota
     {
         if ($owner->hasGiftedPlan()) {
             return 'Gifted';
+        }
+
+        if ($owner->hasUnlimitedPlan()) {
+            return 'Unlimited';
         }
 
         return $this->accountQuota->currentPlan($owner)->label();

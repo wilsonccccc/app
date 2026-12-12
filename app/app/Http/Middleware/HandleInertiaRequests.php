@@ -19,6 +19,7 @@ use App\Models\PostReview;
 use App\Models\Space;
 use App\Models\User;
 use App\Services\AccountQuota;
+use App\Services\Billing;
 use App\Services\FreeTrial;
 use App\Services\Media\MediaLimits;
 use App\Services\OAuth\AccountScopes;
@@ -314,6 +315,8 @@ class HandleInertiaRequests extends Middleware
                 ->whereHas('posts', fn ($query) => $query->where('status', PostStatus::Error))
                 ->exists(),
             'impersonating' => $request->session()->has('impersonate_admin_id'),
+            /** False on an install with no Stripe key: everyone is uncapped and the billing screens are hidden. */
+            'billing_enabled' => Billing::enabled(),
             /**
              * The free trial, for an owner EnsurePlanAccess let in so they can
              * start it: the shell shows it as an offer they cannot dismiss.
@@ -376,7 +379,8 @@ class HandleInertiaRequests extends Middleware
                 $quota = app(AccountQuota::class);
                 $postQuota = app(PostQuota::class);
                 $plan = $quota->currentPlan($owner);
-                $subscription = $owner->subscription('default');
+                /** With billing off, a subscription left from when it was on drives no trial or payment banner. */
+                $subscription = Billing::enabled() ? $owner->subscription('default') : null;
                 $accountsUsed = $quota->accountsUsed($owner);
 
                 return [
@@ -441,7 +445,7 @@ class HandleInertiaRequests extends Middleware
      */
     private function planPicker(?User $user): ?array
     {
-        if ($user === null || $this->trialOffer($user) !== null) {
+        if ($user === null || ! Billing::enabled() || $this->trialOffer($user) !== null) {
             return null;
         }
 

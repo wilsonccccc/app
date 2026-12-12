@@ -1,5 +1,6 @@
 <?php
 
+use App\Services\Billing;
 use Illuminate\Support\Facades\Schedule;
 
 Schedule::command('oauth:refresh')->daily();
@@ -19,4 +20,5 @@ Schedule::command('model:prune')->daily();
 Schedule::command('queue:prune-failed', ['--hours' => 2160])->daily();
 Schedule::command('users:prune-inactive')->daily()->withoutOverlapping();
 Schedule::command('team-memberships:reconcile')->everyMinute()->withoutOverlapping();
-Schedule::command('trials:reconcile')->daily()->withoutOverlapping();
+/** Asks Stripe about every overdue trial, so it only runs where billing is on. */
+Schedule::command('trials:reconcile')->daily()->withoutOverlapping()->when(fn (): bool => Billing::enabled());

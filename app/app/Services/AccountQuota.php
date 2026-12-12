@@ -59,10 +59,11 @@ class AccountQuota
     /**
      * Whether the user may use the app as an owner: a paid plan, a gift, or the
      * legacy Free plan. Everyone else is sent to billing by EnsurePlanAccess.
+     * On an install that does not bill (see Billing), that is every user.
      */
     public function hasPlanAccess(User $user): bool
     {
-        return $user->hasGiftedPlan() || $this->currentPlan($user) !== Plan::None;
+        return $user->hasUnlimitedPlan() || $this->currentPlan($user) !== Plan::None;
     }
 
     /**
@@ -90,18 +91,19 @@ class AccountQuota
     }
 
     /**
-     * Client connect links are a paid feature: any subscription or a gift.
+     * Client connect links are a paid feature: any subscription or a gift, and
+     * everyone on an install that does not bill.
      * The legacy Free plan does not qualify. Judged against the space owner,
      * whose plan the space runs on.
      */
     public function allowsConnectLinks(User $owner): bool
     {
-        return $owner->hasGiftedPlan() || $owner->onPaidPlan();
+        return $owner->hasUnlimitedPlan() || $owner->onPaidPlan();
     }
 
     public function maxConnectableAccounts(User $user): ?int
     {
-        if ($user->hasGiftedPlan()) {
+        if ($user->hasUnlimitedPlan()) {
             return null;
         }
 
@@ -127,7 +129,7 @@ class AccountQuota
 
     public function requiresUpgradeToConnect(User $user): bool
     {
-        if ($user->hasGiftedPlan()) {
+        if ($user->hasUnlimitedPlan()) {
             return false;
         }
 

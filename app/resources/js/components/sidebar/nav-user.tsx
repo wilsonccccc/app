@@ -1,4 +1,4 @@
-import { Link, router } from "@inertiajs/react";
+import { Link, router, usePage } from "@inertiajs/react";
 import { Avatar, AvatarFallback } from "@zilfu/ui/avatar";
 import {
   DropdownMenu,
@@ -47,6 +47,7 @@ export function NavUser() {
   const { isMobile } = useSidebar();
   const { user } = useSession();
   const { isOwner, canManageTeam } = usePermissions();
+  const { billing_enabled } = usePage().props;
   const initials = useInitials(user?.name ?? "");
   const [appearance, setAppearance] = useAppearance();
   const { start: startTour } = useProductTour();
@@ -162,7 +163,7 @@ export function NavUser() {
                     </Link>
                   </DropdownMenuItem>
                 )}
-                {isOwner && (
+                {isOwner && billing_enabled && (
                   <DropdownMenuItem asChild>
                     <Link href="/settings/subscription">
                       <CreditCard />

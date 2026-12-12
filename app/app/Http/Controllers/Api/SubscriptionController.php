@@ -6,6 +6,7 @@ use App\Enums\Plan;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Services\AccountQuota;
+use App\Services\Billing;
 use App\Services\FreeTrial;
 use App\Services\PlanSwapper;
 use App\Services\PostQuota;
@@ -23,7 +24,9 @@ class SubscriptionController extends Controller
      * Get subscription details.
      *
      * Returns the user's current plan, account usage, plan catalog, billing
-     * state and trial status.
+     * state and trial status. When `billing_enabled` is false the server has
+     * no payment provider set up: plans cannot be bought and the limits are
+     * `null`, which means unlimited.
      */
     public function show(Request $request, AccountQuota $quota, PostQuota $postQuota): JsonResponse
     {
@@ -60,6 +63,8 @@ class SubscriptionController extends Controller
         $accountsUsed = $quota->accountsUsed($user);
 
         return [
+            /** False when this install has no Stripe key: plans cannot be bought and every limit is lifted. */
+            'billing_enabled' => Billing::enabled(),
             'subscribed' => $user->onPaidPlan(),
             'is_gifted' => $user->hasGiftedPlan(),
             'plan' => $plan->value,

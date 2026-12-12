@@ -119,8 +119,8 @@ Route::delete('/organizations/{organization}/invitations/{invitation}', [Organiz
 Route::post('/organizations/{organization}/invitations/{invitation}/resend', [OrganizationInvitationController::class, 'resend'])->middleware('throttle:invite-resend')->name('organizations.invitations.resend');
 
 Route::get('/subscription', [SubscriptionController::class, 'show'])->name('subscription.show');
-Route::post('/subscription/checkout', [SubscriptionController::class, 'checkout'])->name('subscription.checkout');
-Route::post('/subscription/swap', [SubscriptionController::class, 'swap'])->name('subscription.swap');
-Route::post('/subscription/portal', [SubscriptionController::class, 'portal'])->name('subscription.portal');
-Route::post('/subscription/cancel', [SubscriptionController::class, 'cancel'])->name('subscription.cancel');
-Route::post('/subscription/resume', [SubscriptionController::class, 'resume'])->name('subscription.resume');
+Route::post('/subscription/checkout', [SubscriptionController::class, 'checkout'])->middleware('billing')->name('subscription.checkout');
+Route::post('/subscription/swap', [SubscriptionController::class, 'swap'])->middleware('billing')->name('subscription.swap');
+Route::post('/subscription/portal', [SubscriptionController::class, 'portal'])->middleware('billing')->name('subscription.portal');
+Route::post('/subscription/cancel', [SubscriptionController::class, 'cancel'])->middleware('billing')->name('subscription.cancel');
+Route::post('/subscription/resume', [SubscriptionController::class, 'resume'])->middleware('billing')->name('subscription.resume');
