@@ -11,6 +11,7 @@ use App\Models\Space;
 use App\Models\User;
 use App\Services\AccountQuota;
 use App\Services\Comments\UnsubscribeCommentWebhooks;
+use App\Services\Publishing\PinterestBoards;
 use App\Services\WebhookDispatcher;
 use App\Traits\RespondsToInertia;
 use Illuminate\Http\JsonResponse;
@@ -20,7 +21,6 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\Http;
 
 class AccountController extends Controller
 {
@@ -39,27 +39,13 @@ class AccountController extends Controller
     /**
      * List Pinterest boards.
      */
-    public function boards(Space $space, Account $account): JsonResponse
+    public function boards(Space $space, Account $account, PinterestBoards $boards): JsonResponse
     {
         Gate::authorize('editPosts', $space);
 
         $account = $space->accounts()->findOrFail($account->id);
 
-        $session = json_decode($account->session, true);
-
-        $response = Http::withToken($session['access_token'])
-            ->get('https://api.pinterest.com/v5/boards')
-            ->throw()
-            ->json();
-
-        $boards = collect($response['items'] ?? [])->map(fn (array $board) => [
-            'id' => $board['id'],
-            'name' => $board['name'],
-            'description' => $board['description'] ?? null,
-            'image' => $board['media']['image_cover_url'] ?? null,
-        ]);
-
-        return response()->json(['data' => $boards]);
+        return response()->json(['data' => $boards->for($account)]);
     }
 
     /**
