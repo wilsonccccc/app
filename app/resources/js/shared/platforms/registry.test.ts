@@ -24,7 +24,7 @@ describe("platform registry", () => {
   });
 
   // Every platform in the registry has a driver behind it, so every one of them
-  // can be composed for the moment its rollout flag flips server-side.
+  // can be composed for as soon as its OAuth keys are set on the server.
   it("gives every platform a character limit", () => {
     for (const platform of PLATFORMS) {
       expect(CHARACTER_LIMITS[platform.id], platform.id).toBeGreaterThan(0);
