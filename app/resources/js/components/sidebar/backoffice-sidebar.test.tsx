@@ -35,7 +35,6 @@ it("keeps account details out of the backoffice sidebar", () => {
         email: "admin@example.com",
         email_verified_at: null,
         is_admin: true,
-        is_app_owner: true,
       },
       spaces: [],
     },

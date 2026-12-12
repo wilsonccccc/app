@@ -29,7 +29,6 @@ function signIn(connectSocials?: string[]) {
         email: "ada@example.com",
         email_verified_at: null,
         is_admin: false,
-        is_app_owner: false,
       },
       spaces: [{ id: 1, name: "Space", is_owner: true, permissions: [] }],
     },

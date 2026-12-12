@@ -173,7 +173,7 @@ export function NavUser() {
               </>
             )}
             {/* A group of its own: those are this account's settings, this is
-                the whole product's. Gated on the app owner. */}
+                the whole product's. Gated on administrators. */}
             {user.is_admin && (
               <>
                 <DropdownMenuSeparator />

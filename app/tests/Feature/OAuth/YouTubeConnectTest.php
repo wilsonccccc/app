@@ -25,11 +25,11 @@ beforeEach(function () {
     ]);
 });
 
-it('refuses a youtube connect while its keys are unset, even for the app owner', function () {
+it('refuses a youtube connect while its keys are unset, even for an administrator', function () {
     disableSocial('youtube');
 
-    foreach ([false, true] as $isAppOwner) {
-        $user = $isAppOwner ? User::factory()->appOwner()->create() : User::factory()->create();
+    foreach ([false, true] as $isAdmin) {
+        $user = $isAdmin ? User::factory()->admin()->create() : User::factory()->create();
         $space = Space::factory()->for($user)->create();
 
         $response = $this->actingAs($user)

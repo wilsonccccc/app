@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Mail;
 
 /**
- * A space belonging to an ordinary customer. The inbox carries no app-owner
+ * A space belonging to an ordinary customer. The inbox carries no extra
  * gate, so the whole suite runs as one — reaching it needs nothing but `view`
  * on the space, and mutating it nothing but `editPosts`.
  */

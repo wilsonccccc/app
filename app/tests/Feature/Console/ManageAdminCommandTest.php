@@ -3,7 +3,7 @@
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 
-it('grants administrator and app-owner access only to the specified user', function () {
+it('grants administrator access only to the specified user', function () {
     $user = User::factory()->create();
     $other = User::factory()->create();
 
@@ -12,22 +12,20 @@ it('grants administrator and app-owner access only to the specified user', funct
         ->assertSuccessful();
 
     expect($user->fresh()->isAdmin())->toBeTrue()
-        ->and($user->fresh()->isAppOwner())->toBeTrue()
         ->and($other->fresh()->isAdmin())->toBeFalse();
 
     $this->actingAs($user->fresh())->get('/backoffice')
         ->assertRedirectToRoute('backoffice.users');
 });
 
-it('revokes administrator and app-owner access', function () {
+it('revokes administrator access', function () {
     $user = User::factory()->admin()->create();
 
     $this->artisan('app:admin', ['user' => $user->id, '--revoke' => true])
         ->expectsOutputToContain('Administrator access revoked')
         ->assertSuccessful();
 
-    expect($user->fresh()->isAdmin())->toBeFalse()
-        ->and($user->fresh()->isAppOwner())->toBeFalse();
+    expect($user->fresh()->isAdmin())->toBeFalse();
 
     $this->actingAs($user->fresh())->get('/backoffice')->assertForbidden();
 });
@@ -59,6 +57,5 @@ it('defaults existing users to unprivileged when applying the migration', functi
     $migration->down();
     $migration->up();
 
-    expect($user->fresh()->isAdmin())->toBeFalse()
-        ->and($user->fresh()->isAppOwner())->toBeFalse();
+    expect($user->fresh()->isAdmin())->toBeFalse();
 });

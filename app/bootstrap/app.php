@@ -28,7 +28,6 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'space' => \App\Http\Middleware\ResolveCurrentSpace::class,
             'admin' => \App\Http\Middleware\EnsureAdmin::class,
-            'app-owner' => \App\Http\Middleware\EnsureAppOwner::class,
             'writer' => \App\Http\Middleware\EnsureWriter::class,
             'plan' => \App\Http\Middleware\EnsurePlanAccess::class,
         ]);

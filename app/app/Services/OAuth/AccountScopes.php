@@ -67,8 +67,8 @@ class AccountScopes
      * Every capability this account is known to have lost that is worth naming
      * in a reconnect prompt.
      *
-     * This used to take the viewer, because the inbox was app-owner-only and
-     * naming it to a customer pointed at a page they could not open. Every
+     * This used to take the viewer, because the inbox was once closed to
+     * customers and naming it to one pointed at a page they could not open. Every
      * nameable capability is now reachable by anyone who can see the account,
      * so the answer no longer depends on who is asking.
      *

@@ -102,11 +102,6 @@ class UserFactory extends Factory
         ]);
     }
 
-    public function appOwner(): static
-    {
-        return $this->admin();
-    }
-
     public function google(): static
     {
         return $this->state(fn (array $attributes) => [

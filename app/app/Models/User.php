@@ -222,11 +222,6 @@ class User extends Authenticatable
         return (bool) $this->is_admin;
     }
 
-    public function isAppOwner(): bool
-    {
-        return $this->isAdmin();
-    }
-
     public function hasGiftedPlan(): bool
     {
         return (bool) $this->is_gifted;
