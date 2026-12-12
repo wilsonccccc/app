@@ -25,6 +25,7 @@ class BackofficeUserResource extends JsonResource
             'last_activity_at' => $this->last_activity_at?->toISOString(),
             'plan_label' => $this->quota['plan_label'],
             'is_gifted' => $this->quota['is_gifted'],
+            'subscription_status' => $this->quota['subscription_status'],
             'subscribed' => $this->quota['subscribed'],
             'accounts_count' => $this->accounts_count,
             'max_connectable_accounts' => $this->quota['max_connectable_accounts'],

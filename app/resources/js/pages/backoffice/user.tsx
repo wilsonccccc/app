@@ -18,6 +18,7 @@ import {
   DetailSection,
   DetailShell,
   FactList,
+  PlanBadge,
   PostsList,
   TabRail,
   UserOrganizations,
@@ -107,9 +108,7 @@ function User({
       meta={
         <>
           <span className="truncate">{user.email}</span>
-          <Badge variant={billing.is_gifted ? "secondary" : "outline"} className="font-normal">
-            {billing.is_gifted ? "Gifted" : billing.plan_label}
-          </Badge>
+          <PlanBadge plan={billing} />
           <Badge variant="outline" className="font-normal">
             {role}
           </Badge>

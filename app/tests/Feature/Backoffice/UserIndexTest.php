@@ -96,6 +96,39 @@ test('users listing filters by plan and connected accounts', function () {
         ->assertInertia(fn ($page) => expect(listedUserIds($page))->not->toContain($gifted->id));
 });
 
+test('users listing carries the subscription status beside the plan', function () {
+    config(['stripe.prices.pro' => 'price_pro']);
+    $admin = User::factory()->admin()->create();
+    $subscribe = fn (User $user, string $status, array $extra = []) => $user->subscriptions()->create([
+        'type' => 'default',
+        'stripe_id' => 'sub_'.fake()->uuid(),
+        'stripe_price' => 'price_pro',
+        'stripe_status' => $status,
+        ...$extra,
+    ]);
+
+    $trialing = User::factory()->create(['email' => 'trialing@example.com']);
+    $subscribe($trialing, 'trialing', ['trial_ends_at' => now()->addDays(7)]);
+    $pastDue = User::factory()->create(['email' => 'pastdue@example.com']);
+    $subscribe($pastDue, 'past_due');
+    User::factory()->create(['email' => 'nosubscription@example.com']);
+
+    $this->actingAs($admin);
+
+    $this->get('/backoffice/users?search=trialing@example.com')
+        ->assertInertia(fn ($page) => $page
+            ->where('users.data.0.plan_label', 'Pro')
+            ->where('users.data.0.subscription_status', 'trialing'));
+
+    $this->get('/backoffice/users?search=pastdue@example.com')
+        ->assertInertia(fn ($page) => $page
+            ->where('users.data.0.subscription_status', 'past_due'));
+
+    $this->get('/backoffice/users?search=nosubscription@example.com')
+        ->assertInertia(fn ($page) => $page
+            ->where('users.data.0.subscription_status', null));
+});
+
 test('users listing rejects invalid sort and filter values', function () {
     $admin = User::factory()->admin()->create();
 

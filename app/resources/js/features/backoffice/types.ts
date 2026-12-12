@@ -122,6 +122,8 @@ export type BackofficeUserRow = {
   last_activity_at: string | null;
   plan_label: string;
   is_gifted: boolean;
+  /** Stripe's status for the subscription, null without one. */
+  subscription_status: string | null;
   /** On a paid plan: bulk delete skips these, so they cannot be selected. */
   subscribed: boolean;
   accounts_count: number;

@@ -1,5 +1,4 @@
 import { Link, router, usePage } from "@inertiajs/react";
-import { Badge } from "@zilfu/ui/badge";
 import { Button } from "@zilfu/ui/button";
 import { Checkbox } from "@zilfu/ui/checkbox";
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@zilfu/ui/empty";
@@ -23,7 +22,7 @@ import {
 } from "@/components/data-table";
 import { PAGE_SHELL_FLUSH_SCROLLER, PageShell } from "@/components/page-shell";
 import { SingleSelectFilter } from "@/components/single-select-filter";
-import { SortableTableHead, UserRoleTabs, useDeleteUsers } from "@/features/backoffice";
+import { PlanBadge, SortableTableHead, UserRoleTabs, useDeleteUsers } from "@/features/backoffice";
 import type {
   BackofficeUserFilters,
   BackofficeUserRole,
@@ -311,7 +310,7 @@ function Users({ users, counts, filters, sort, plans }: Props) {
           </Empty>
         ) : (
           <div className="min-w-0">
-            <Table aria-label="Users" className={cn("min-w-[74rem]", DATA_TABLE_CLASS)}>
+            <Table aria-label="Users" className={cn("min-w-[78rem]", DATA_TABLE_CLASS)}>
               <TableHeader className={DATA_TABLE_HEADER_CLASS}>
                 <TableRow>
                   <TableHead className="w-11">
@@ -323,7 +322,7 @@ function Users({ users, counts, filters, sort, plans }: Props) {
                     />
                   </TableHead>
                   {head("name", "User")}
-                  <TableHead className="w-28">Plan</TableHead>
+                  <TableHead className="w-44">Plan</TableHead>
                   {head("accounts", "Accounts", "w-28 text-right")}
                   <TableHead
                     className="w-32 text-right"
@@ -377,12 +376,9 @@ function Users({ users, counts, filters, sort, plans }: Props) {
                         </div>
                       </TableCell>
                       <TableCell>
-                        <Badge
-                          variant={user.is_gifted ? "secondary" : "outline"}
-                          className="font-normal"
-                        >
-                          {user.is_gifted ? "Gifted" : user.plan_label}
-                        </Badge>
+                        <div className="flex items-center gap-1.5">
+                          <PlanBadge plan={user} />
+                        </div>
                       </TableCell>
                       <Usage
                         used={user.accounts_count}
