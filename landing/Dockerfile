@@ -33,7 +33,7 @@ FROM dependencies AS build
 COPY packages/ui/src ./packages/ui/src
 COPY packages/telemetry/src ./packages/telemetry/src
 COPY packages/telemetry/consent.json ./packages/telemetry/consent.json
-COPY openapi.json ./
+COPY openapi.json CHANGELOG.md ./
 COPY app/public/openapi.json ./app/public/openapi.json
 COPY landing/app ./landing/app
 COPY landing/content ./landing/content

@@ -1,5 +1,6 @@
 import { EnumChangefreq, SitemapStream, streamToPromise, type SitemapItemLoose } from "sitemap";
 import { getBlogSitemapEntries } from "~/lib/blog.server";
+import { getChangelogUpdatedAt } from "~/lib/changelog.server";
 import { getDocsSitemapEntries } from "~/lib/docs.server";
 import { getLegalPage } from "~/lib/legal.server";
 import { siteOrigin } from "~/lib/meta";
@@ -66,6 +67,8 @@ const pages: Page[] = [
 ];
 
 function links(): SitemapItemLoose[] {
+  const changelogUpdatedAt = getChangelogUpdatedAt();
+
   return [
     ...pages.map(([url, lastmod, priority, changefreq]) => {
       return { url, lastmod, priority, changefreq };
@@ -78,6 +81,10 @@ function links(): SitemapItemLoose[] {
         changefreq: monthly,
       };
     }),
+    // Listed once there is a release to show, dated by the newest one.
+    ...(changelogUpdatedAt
+      ? [{ url: "/changelog", lastmod: changelogUpdatedAt, priority: 0.6, changefreq: weekly }]
+      : []),
     ...getDocsSitemapEntries().map(({ slug, updatedAt }) => {
       return {
         url: `/docs/${slug}`,

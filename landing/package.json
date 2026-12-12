@@ -12,7 +12,8 @@
     "dev": "NODE_USE_SYSTEM_CA=1 react-router dev",
     "start": "react-router-serve ./build/server/index.js",
     "pretypecheck": "node ../scripts/api-spec.mjs --ensure",
-    "typecheck": "react-router typegen && tsc"
+    "typecheck": "react-router typegen && tsc",
+    "test": "vitest run"
   },
   "dependencies": {
     "@react-router/node": "^8.4.0",
@@ -42,6 +43,7 @@
     "satori": "0.29.0",
     "tailwindcss": "^4.2.2",
     "typescript": "^5.9.3",
-    "vite": "^8.0.3"
+    "vite": "^8.0.3",
+    "vitest": "^4.1.10"
   }
 }
