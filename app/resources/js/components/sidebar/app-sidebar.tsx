@@ -5,6 +5,7 @@ import {
   FileTextIcon,
   LinkIcon,
   MessagesSquareIcon,
+  SparklesIcon,
   TriangleAlertIcon,
 } from "lucide-react";
 import { useEffect, useMemo } from "react";
@@ -25,7 +26,10 @@ import { cn } from "@/shared/lib/utils";
 
 export function AppSidebar({ className, ...props }: React.ComponentProps<typeof Sidebar>) {
   const page = usePage();
-  const { approval_waiting, failed_posts, inbox_unanswered, sidebar_accounts } = page.props;
+
+  const { approval_waiting, failed_posts, features, inbox_unanswered, sidebar_accounts } =
+    page.props;
+
   const { setOpenMobile } = useSidebar();
   const { isReadOnly, canManageAccounts, canApprove, canEdit, canManageContent } = usePermissions();
 
@@ -115,6 +119,12 @@ export function AppSidebar({ className, ...props }: React.ComponentProps<typeof 
         : []),
       { title: "Analytics", url: "/analytics", icon: BarChart3Icon, tour: "nav-analytics" },
       ...(canEdit ? [{ title: "Link in Bio", url: "/bio", icon: LinkIcon }] : []),
+      // Behind a feature flag while it is tried out. Once the flag is on it is
+      // listed even where the server has no AI key: the page then says what
+      // turns it on.
+      ...(features?.assistant
+        ? [{ title: "Assistant", url: "/assistant", icon: SparklesIcon }]
+        : []),
     ];
 
     // Accounts and the developer tools now live together in the Settings panel
@@ -129,6 +139,7 @@ export function AppSidebar({ className, ...props }: React.ComponentProps<typeof 
     canEdit,
     canManageContent,
     failed_posts,
+    features?.assistant,
     inbox_unanswered,
     isReadOnly,
     isReviewer,

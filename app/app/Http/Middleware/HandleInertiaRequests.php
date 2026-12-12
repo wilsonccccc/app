@@ -8,6 +8,7 @@ use App\Enums\OrganizationRole;
 use App\Enums\Plan;
 use App\Enums\PostStatus;
 use App\Enums\SpacePermission;
+use App\Features\AssistantChat;
 use App\Http\Resources\AccountResource;
 use App\Http\Resources\SlotResource;
 use App\Http\Resources\WebhookResource;
@@ -30,6 +31,7 @@ use App\Support\ApiSettingsProps;
 use App\Support\Branding;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
+use Laravel\Pennant\Feature;
 
 class HandleInertiaRequests extends Middleware
 {
@@ -313,6 +315,9 @@ class HandleInertiaRequests extends Middleware
                 ?->accounts()
                 ->whereHas('posts', fn ($query) => $query->where('status', PostStatus::Error))
                 ->exists(),
+            'features' => fn (): array => [
+                'assistant' => $request->user() !== null && Feature::for($request->user())->active(AssistantChat::class),
+            ],
             'impersonating' => $request->session()->has('impersonate_admin_id'),
             /**
              * The free trial, for an owner EnsurePlanAccess let in so they can

@@ -50,6 +50,7 @@ function renderSidebar({
   failedPosts = false,
   approvalWaiting = 0,
   showTrigger = false,
+  assistant = false,
 }: {
   isOwner?: boolean;
   role?: OrganizationRole | null;
@@ -58,6 +59,7 @@ function renderSidebar({
   failedPosts?: boolean;
   approvalWaiting?: number;
   showTrigger?: boolean;
+  assistant?: boolean;
   accounts?: Array<{
     id: number;
     social: string;
@@ -86,6 +88,7 @@ function renderSidebar({
     account_alerts: alerts,
     failed_posts: failedPosts,
     approval_waiting: approvalWaiting,
+    features: { assistant },
   });
 
   return render(
@@ -450,4 +453,16 @@ it("uses the panel menu and account roster in the mobile drawer", async () => {
     "href",
     "/oauth/redirect?social=instagram&reconnect=17",
   );
+});
+
+/** The assistant is behind a feature flag, so the row is there only for the
+ * people it has been turned on for. */
+it("lists the assistant only when its feature flag is on", () => {
+  const { unmount } = renderSidebar();
+
+  expect(screen.queryByRole("link", { name: "Assistant" })).toBeNull();
+  unmount();
+
+  renderSidebar({ assistant: true });
+  expect(screen.getByRole("link", { name: "Assistant" }).getAttribute("href")).toBe("/assistant");
 });
