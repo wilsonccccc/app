@@ -84,7 +84,9 @@ pnpm --dir packages/cli typecheck   # after the SDK build
 - Keep each pull request to one change.
 - The title follows the commit rules. A squash merge uses it as the commit on `main`, and the release notes list it, so write it for the people who use Zilfu.
 - Write the description in the format below, and leave out the sections that don't apply.
+- Under Changes, Product and Technical are subheadings, not list items. Lists are fine inside them.
 - Checks lists only what you ran. Leave unticked anything you couldn't run, with the reason.
+- Never link to an agent's session, such as a Claude Code session URL, in a description, commit or comment.
 
 ```markdown
 ## Summary
@@ -93,8 +95,13 @@ pnpm --dir packages/cli typecheck   # after the SDK build
 
 ## Changes
 
-- **Product:** <What people see or can do differently. "None" for internal changes.>
-- **Technical:** <What changed in the code and why it's built this way: files, routes, migrations, settings.>
+### Product
+
+<What people see or can do differently. "None" for internal changes.>
+
+### Technical
+
+<What changed in the code and why it's built this way: files, routes, migrations, settings.>
 
 ## Breaking changes
 
