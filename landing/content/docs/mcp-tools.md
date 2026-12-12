@@ -3,7 +3,7 @@ title: Tool reference
 description: Every tool the Zilfu MCP server offers, with its inputs, limits, and an example call.
 section: AI agents
 order: 530
-updated_at: 2026-12-04
+updated_at: 2026-12-12
 ---
 
 Assistants read this list on their own when they connect. Use this page to check what a tool accepts, or to write instructions for an agent.
@@ -24,6 +24,9 @@ A workspace is called a **space** in every tool, and a posting time is called a 
 | `list-posts-tool`             | Lists posts, filtered by status, account, or date      |
 | `get-post-tool`               | Returns one post with its replies and media            |
 | `create-posts-tool`           | Creates drafts, schedules posts, or publishes now      |
+| `update-post-tool`            | Changes a post that has not gone out yet               |
+| `delete-post-tool`            | Deletes a post                                         |
+| `retry-post-tool`             | Publishes a failed post again                          |
 | `request-upload-tool`         | Returns a link where you can upload media              |
 | `get-upload-tool`             | Returns the files uploaded through that link           |
 | `list-account-analytics-tool` | Returns a short analytics summary for each account     |
@@ -92,6 +95,39 @@ Add `comment` to the call to post a [first comment](/docs/first-comments) after 
 
 `delay_minutes` is between 1 and 10080 (seven days). One comment covers every item in the call. Accounts on networks without follow-up comments are created without one.
 
+## Change a post
+
+`update-post-tool` changes one post. Send `space_id`, `post_id`, and only the fields you want to change. This call moves a post to a new time:
+
+```json
+{ "space_id": 42, "post_id": 9001, "at": 1796979600000 }
+```
+
+| Field      | What it changes                                                  |
+| ---------- | ---------------------------------------------------------------- |
+| `content`  | The text                                                         |
+| `at`       | The time it goes out                                             |
+| `is_draft` | `true` makes it a draft again. `false` schedules it for `at`     |
+| `media`    | Replaces all images and videos                                   |
+| `children` | Replaces all replies in the thread                               |
+| `metadata` | Replaces all network settings, so include the ones you want kept |
+
+> `is_draft: false` without `at` **publishes the post immediately**.
+
+You can change a post only if you wrote it, and only while it is a draft, scheduled, or failed. A post that is published or waiting for a reviewer can't be changed. If your role cannot publish, you can edit your drafts but not schedule them.
+
+## Delete a post
+
+`delete-post-tool` takes `space_id` and `post_id`. It removes the post and its replies from Zilfu, and it can't be undone. A scheduled post will not go out. A post that is already published stays on the social network.
+
+Your role needs permission to delete posts.
+
+## Retry a failed post
+
+`retry-post-tool` takes `space_id` and `post_id`, and publishes the post again right away. It works on your own posts with the status `Error`. Replies that already went out are not sent twice.
+
+If the post failed because of its content or media, fix it with `update-post-tool` first. If the account is disconnected, reconnect it in Zilfu first.
+
 ## Attach media
 
 Files can't travel through the chat, so the person uploads them in a browser:
@@ -99,7 +135,7 @@ Files can't travel through the chat, so the person uploads them in a browser:
 1. Call `request-upload-tool`. It returns a `token` and a `url`.
 2. Show the URL to the person. It works for one hour.
 3. When they are done, call `get-upload-tool` with the token.
-4. Pass the returned `items` to `create-posts-tool` as `media`.
+4. Pass the returned `items` to `create-posts-tool` or `update-post-tool` as `media`.
 
 ## Find posts
 
