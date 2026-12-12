@@ -143,6 +143,8 @@ jobs:
           API_SPEC_PREGENERATED: "1"
           VITE_APP_URL: https://app.zilfu.app
 
+      - run: pnpm --dir ../landing test
+
       - run: pnpm --dir ../landing build
         env:
           API_SPEC_PREGENERATED: "1"

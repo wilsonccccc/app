@@ -38,6 +38,7 @@ pnpm test
 
 # Repository root, for the other projects you changed
 pnpm --dir landing typecheck
+pnpm --dir landing test
 pnpm --dir landing build
 pnpm --filter @zilfu/telemetry typecheck
 pnpm --filter @zilfu/telemetry test
@@ -70,7 +71,7 @@ pnpm --dir packages/cli typecheck   # after the SDK build
   - `fix`, `perf`, `refactor`, `chore(deps)` and `build(deps)` make a patch release.
   - `docs`, `test`, `ci`, `style`, other `build` and other `chore` commits release nothing.
   - A `!` before the colon, as in `feat(app)!: drop the old api`, or a `BREAKING CHANGE:` footer, makes a major release. Use either only when the maintainers agree.
-- Never bump versions, tag or write release notes: the release workflow does it.
+- Never bump versions, tag, write release notes or edit `CHANGELOG.md`: the release workflow does it. The landing site's changelog page is built from that file.
 - Pull requests are merged by squash or rebase, so every commit message ends up on `main`.
 
 ### Commits

@@ -63,6 +63,9 @@ export default function AppLayout() {
                 <Link to="/blog">Blog</Link>
               </li>
               <li>
+                <Link to="/changelog">Changelog</Link>
+              </li>
+              <li>
                 <Link to="/tools">Free tools</Link>
               </li>
               <li>

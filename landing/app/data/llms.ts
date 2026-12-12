@@ -308,4 +308,12 @@ export const llmsSections = {
     },
   ],
   Blog: [{ path: "/blog", label: "Blog index", blurb: "All articles." }],
+  Changelog: [
+    {
+      path: "/changelog.md",
+      label: "Changelog",
+      blurb:
+        "New features and fixes in each release, newest first, as Markdown. The same list is an Atom feed at /changelog.xml.",
+    },
+  ],
 } satisfies Record<string, LlmsPage[]>;
