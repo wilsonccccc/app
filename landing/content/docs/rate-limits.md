@@ -15,6 +15,7 @@ Rate limits stop a runaway script from slowing things down for everyone. Normal 
 | Every API request                                                     | 120 requests per minute | Token       |
 | Every MCP request                                                     | 120 requests per minute | Token       |
 | Creating, updating, and retrying posts, and adding follow-up comments | 30 requests per minute  | Person      |
+| Inviting team members                                                 | 20 requests per minute  | Person      |
 
 A request that creates a post counts towards both its own limit and the limit of 30.
 

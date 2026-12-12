@@ -114,7 +114,7 @@ Route::patch('/organizations/{organization}/members/{user}', [OrganizationMember
 Route::delete('/organizations/{organization}/members/{user}', [OrganizationMemberController::class, 'destroy'])->name('organizations.members.destroy');
 
 Route::get('/organizations/{organization}/invitations', [OrganizationInvitationController::class, 'index'])->name('organizations.invitations.index');
-Route::post('/organizations/{organization}/invitations', [OrganizationInvitationController::class, 'store'])->name('organizations.invitations.store');
+Route::post('/organizations/{organization}/invitations', [OrganizationInvitationController::class, 'store'])->middleware('throttle:invite')->name('organizations.invitations.store');
 Route::delete('/organizations/{organization}/invitations/{invitation}', [OrganizationInvitationController::class, 'destroy'])->name('organizations.invitations.destroy');
 Route::post('/organizations/{organization}/invitations/{invitation}/resend', [OrganizationInvitationController::class, 'resend'])->middleware('throttle:invite-resend')->name('organizations.invitations.resend');
 

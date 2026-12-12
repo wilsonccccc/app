@@ -171,6 +171,23 @@ it('owner can resend an invitation', function () {
     Mail::assertQueued(OrganizationInvitationMail::class);
 });
 
+it('throttles sending invitations after 20 calls per minute and isolates other users', function () {
+    Mail::fake();
+
+    $organization = invitationOrganization();
+    $otherOrganization = invitationOrganization();
+    $invite = fn (Organization $to, int $i) => $this->actingAs($to->user)
+        ->postJson("/api/organizations/{$to->id}/invitations", ['email' => "guest{$i}@example.test", 'role' => 'admin']);
+
+    // The team quota may turn some of these away; the limit counts them all the same.
+    for ($i = 0; $i < 20; $i++) {
+        expect($invite($organization, $i)->status())->not->toBe(429);
+    }
+
+    $invite($organization, 20)->assertStatus(429);
+    expect($invite($otherOrganization, 0)->status())->not->toBe(429);
+});
+
 it('throttles resend after 3 calls per minute', function () {
     $organization = invitationOrganization();
     $invitation = OrganizationInvitation::factory()->for($organization)->create();
