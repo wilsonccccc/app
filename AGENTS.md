@@ -56,7 +56,7 @@ pnpm --dir packages/cli typecheck   # after the SDK build
 - Every behavior change comes with a test: Pest in `app/tests` for PHP, and a Vitest file next to the code for TypeScript.
 - Comments explain why, not what.
 - Never change a migration that is already on `main`. Add a new one.
-- Package guides live in `app/.claude/skills/`, with copies for other agents in `app/.agents/skills/`. Read the matching one before you work with Cashier, Passport, Pennant, Socialite, MCP, Inertia, Tailwind, shadcn or Pest.
+- Package guides live in `app/.claude/skills/`, with copies for other agents in `app/.agents/skills/`. Read the matching one before you work with Cashier, Passport, Pennant, Socialite, MCP, Inertia, Tailwind, shadcn or tests.
 - To run the app and check a change end to end, follow `app/.claude/skills/verify/SKILL.md`.
 - A new setting goes in `app/.env.example` with a blank or safe default.
 - User docs in `landing/content/docs/` are for people who are not developers: short sentences, plain words. Update `updated_at` in a page's front matter whenever you change it. A new page also needs `title`, `description`, `section` and `order`.
