@@ -1,8 +1,7 @@
 name: Release
 
+# Run by hand: one release covers every commit merged to main since the last one.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:

@@ -2,6 +2,9 @@ name: App CI
 
 on:
   workflow_call:
+  # Releases are run by hand, so this is what checks main after each merge.
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
     paths:
