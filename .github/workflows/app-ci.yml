@@ -5,22 +5,10 @@ on:
   # Releases are run by hand, so this is what checks main after each merge.
   push:
     branches: [main]
+  # No path filter: these jobs are required checks on main, and a pull request
+  # they never start on could not be merged.
   pull_request:
     branches: [main]
-    paths:
-      - "app/**"
-      - "landing/**"
-      - "packages/telemetry/**"
-      - "packages/ui/**"
-      - "package.json"
-      - "pnpm-workspace.yaml"
-      - "pnpm-lock.yaml"
-      - ".oxfmtrc.json"
-      - ".oxlintrc.json"
-      - ".github/workflows/app-ci.yml"
-      - ".github/actions/export-api-spec/**"
-      - "scripts/api-spec.mjs"
-      - ".github/workflows/publish-images.yml"
 
 defaults:
   run:
