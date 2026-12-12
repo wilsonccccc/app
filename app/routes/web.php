@@ -176,9 +176,11 @@ Route::get('/link-preview', LinkPreviewController::class)
 
 /** Inbox mutations (web-only; explicit space binding; authorized per-space by editPosts) */
 Route::middleware(['auth', 'plan'])->group(function () {
-    Route::post('/spaces/{space}/inbox/{inboxComment}/reply', [InboxController::class, 'reply'])->name('inbox.reply');
+    /** A reply goes out to the network like a post does, so it spends the same budget. */
+    Route::post('/spaces/{space}/inbox/{inboxComment}/reply', [InboxController::class, 'reply'])->middleware('throttle:publish')->name('inbox.reply');
     Route::post('/spaces/{space}/inbox/replies/{reply}/retry', [InboxController::class, 'retry'])
         ->whereNumber('reply')
+        ->middleware('throttle:publish')
         ->name('inbox.reply.retry');
     Route::patch('/spaces/{space}/inbox/bulk', [InboxController::class, 'bulkUpdate'])->name('inbox.bulk');
     Route::patch('/spaces/{space}/inbox/{inboxComment}', [InboxController::class, 'update'])->name('inbox.update');
