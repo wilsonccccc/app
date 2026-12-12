@@ -300,3 +300,24 @@ export type BackofficeWebhookEvent = {
   payload: unknown;
   created_at: string | null;
 };
+
+/** A feature flag as the flags page lists it. */
+export interface BackofficeFlag {
+  name: string;
+  label: string;
+  description: string;
+  /** On for everyone, whatever each user's own flag says. */
+  everyone: boolean;
+  /** How many users it was turned on for by name. */
+  people: number;
+}
+
+/** A feature flag as one user's page lists it. */
+export interface BackofficeUserFlag {
+  name: string;
+  label: string;
+  description: string;
+  everyone: boolean;
+  /** The user's own flag, apart from `everyone`. */
+  enabled: boolean;
+}

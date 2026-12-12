@@ -10,6 +10,7 @@ export { IntegrationsPanel } from "./components/integrations-panel";
 export { PlanBadge } from "./components/plan-badge";
 export { PostsList } from "./components/posts-list";
 export { TabRail, type TabRailItem } from "./components/tab-rail";
+export { UserFlags } from "./components/user-flags";
 export { UserOrganizations } from "./components/user-organizations";
 export { organizationAttention, userAttention } from "./domain/attention";
 export { useDetailTab } from "./use-cases/use-detail-tab";
@@ -31,6 +32,7 @@ export { useDeleteUser } from "./use-cases/use-delete-user";
 export { useDeleteUsers } from "./use-cases/use-delete-users";
 export { useFetchSpaceAnalytics } from "./use-cases/use-fetch-space-analytics";
 export { useImpersonateUser } from "./use-cases/use-impersonate-user";
+export { useSetFlag } from "./use-cases/use-set-flag";
 export { useToggleUserGift } from "./use-cases/use-toggle-user-gift";
 export type * from "./types";
 

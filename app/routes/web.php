@@ -11,6 +11,7 @@ use App\Http\Controllers\Auth\GoogleAuthController;
 use App\Http\Controllers\Auth\SigninController;
 use App\Http\Controllers\Auth\SignoutController;
 use App\Http\Controllers\Auth\SignupController;
+use App\Http\Controllers\Backoffice\FlagController as BackofficeFlagController;
 use App\Http\Controllers\Backoffice\OrganizationController as BackofficeOrganizationController;
 use App\Http\Controllers\Backoffice\PostController as BackofficePostController;
 use App\Http\Controllers\Backoffice\SpaceController as BackofficeSpaceController;
@@ -559,6 +560,9 @@ Route::middleware(['auth', 'admin'])->prefix('backoffice')->group(function () {
     Route::delete('/users', [BackofficeUserController::class, 'destroyMany'])->name('backoffice.users.destroy-many');
     Route::delete('/users/{user}', [BackofficeUserController::class, 'destroy'])->name('backoffice.users.destroy');
     Route::get('/webhooks', [BackofficeWebhookHealthController::class, 'index'])->name('backoffice.webhooks');
+    Route::get('/flags', [BackofficeFlagController::class, 'index'])->name('backoffice.flags');
+    Route::post('/flags/{flag}', [BackofficeFlagController::class, 'update'])->name('backoffice.flags.update');
+    Route::post('/users/{user}/flags/{flag}', [BackofficeFlagController::class, 'updateForUser'])->name('backoffice.users.flags.update');
 });
 
 Route::middleware('auth')->post('/backoffice/impersonate/stop', [BackofficeUserController::class, 'stopImpersonate'])->name('backoffice.impersonate.stop');

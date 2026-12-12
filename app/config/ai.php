@@ -27,12 +27,6 @@ return [
 
     'model' => env('AI_MODEL'),
 
-    'assistant' => [
-        // The assistant is a feature flag, off until it is turned on for a
-        // person with `php artisan feature:assistant`. This opens it to all.
-        'everyone' => (bool) env('ASSISTANT_FOR_EVERYONE', false),
-    ],
-
     /*
     |--------------------------------------------------------------------------
     | Providers
