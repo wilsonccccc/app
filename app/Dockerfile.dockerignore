@@ -10,7 +10,6 @@
 !packages/telemetry/package.json
 !packages/telemetry/consent.json
 !packages/telemetry/src
-!docker/app
 !app/artisan
 !app/composer.json
 !app/composer.lock
@@ -20,6 +19,7 @@
 !app/bootstrap
 !app/config
 !app/database
+!app/docker
 !app/public
 !app/resources
 !app/routes

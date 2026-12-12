@@ -103,8 +103,8 @@ ENV APP_ENV=production APP_DEBUG=false LOG_CHANNEL=stderr LOG_LEVEL=info
 # Port 8080 needs no bind capability, and Caddy's state dirs must be writable as www-data.
 RUN setcap -r /usr/local/bin/frankenphp \
     && chown -R www-data:www-data /data/caddy /config/caddy
-COPY docker/app/php-production.ini /usr/local/etc/php/conf.d/zz-production.ini
-COPY docker/app/Caddyfile /etc/frankenphp/Caddyfile
+COPY app/docker/php-production.ini /usr/local/etc/php/conf.d/zz-production.ini
+COPY app/docker/Caddyfile /etc/frankenphp/Caddyfile
 COPY --from=application-build --chown=www-data:www-data /workspace/app ./
 COPY --from=application-build /workspace/packages/telemetry/consent.json /workspace/packages/telemetry/consent.json
 USER www-data
