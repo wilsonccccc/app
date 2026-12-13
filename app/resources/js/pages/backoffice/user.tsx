@@ -21,6 +21,7 @@ import {
   PlanBadge,
   PostsList,
   TabRail,
+  UserFlags,
   UserOrganizations,
   UserStatCard,
   useDeleteUser,
@@ -39,6 +40,7 @@ import type {
   BackofficePostTotals,
   BackofficeRecentPost,
   BackofficeUserDetail,
+  BackofficeUserFlag,
 } from "@/features/backoffice";
 import { BackofficeLayout } from "@/layouts/backoffice-layout";
 import { formatDate, relativeTime } from "@/shared/lib/dates";
@@ -46,6 +48,7 @@ import { formatDate, relativeTime } from "@/shared/lib/dates";
 interface Props {
   user: BackofficeUserDetail;
   billing: BackofficeBilling;
+  flags: BackofficeUserFlag[];
   stats: BackofficePostTotals & { spaces: number; accounts: number };
   owned_organizations: BackofficeOwnedOrganization[];
   memberships: BackofficeMembership[];
@@ -62,6 +65,7 @@ type Tab = (typeof TABS)[number];
 function User({
   user,
   billing,
+  flags,
   stats,
   owned_organizations,
   memberships,
@@ -231,6 +235,8 @@ function User({
               <AccountsTable accounts={accounts} />
             </DetailSection>
           )}
+
+          <UserFlags userId={user.id} flags={flags} />
         </>
       )}
 

@@ -1,5 +1,12 @@
 import { Link, router } from "@inertiajs/react";
-import { ArrowLeftIcon, FileTextIcon, ShieldIcon, UsersIcon, WebhookIcon } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  FileTextIcon,
+  FlagIcon,
+  ShieldIcon,
+  UsersIcon,
+  WebhookIcon,
+} from "lucide-react";
 import { useEffect } from "react";
 import { NavMain } from "@/components/sidebar/nav-main";
 import type { NavGroup } from "@/components/sidebar/nav-main";
@@ -32,6 +39,7 @@ const groups: NavGroup[] = [
       },
       { title: "Posts", url: "/backoffice/posts", icon: FileTextIcon },
       { title: "Webhooks", url: "/backoffice/webhooks", icon: WebhookIcon },
+      { title: "Feature flags", url: "/backoffice/flags", icon: FlagIcon },
     ],
   },
 ];

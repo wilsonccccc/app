@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Backoffice;
 
 use App\Actions\DeleteUser;
+use App\Features\Flags;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Backoffice\DestroyUsersRequest;
 use App\Http\Requests\Backoffice\IndexUserRequest;
@@ -123,6 +124,7 @@ class UserController extends Controller
                 'created_at' => $user->created_at->toISOString(),
             ],
             'billing' => $profile->billing($user),
+            'flags' => Flags::forUser($user),
             'stats' => [
                 ...$profile->postStats($posts),
                 'spaces' => count($spaceIds),

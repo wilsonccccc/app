@@ -8,6 +8,7 @@ use App\Enums\OrganizationRole;
 use App\Enums\Plan;
 use App\Enums\PostStatus;
 use App\Enums\SpacePermission;
+use App\Features\AssistantChat;
 use App\Http\Resources\AccountResource;
 use App\Http\Resources\SlotResource;
 use App\Http\Resources\WebhookResource;
@@ -31,6 +32,7 @@ use App\Support\ApiSettingsProps;
 use App\Support\Branding;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
+use Laravel\Pennant\Feature;
 
 class HandleInertiaRequests extends Middleware
 {
@@ -314,6 +316,9 @@ class HandleInertiaRequests extends Middleware
                 ?->accounts()
                 ->whereHas('posts', fn ($query) => $query->where('status', PostStatus::Error))
                 ->exists(),
+            'features' => fn (): array => [
+                'assistant' => $request->user() !== null && Feature::for($request->user())->active(AssistantChat::class),
+            ],
             'impersonating' => $request->session()->has('impersonate_admin_id'),
             /** False on an install with no Stripe key: everyone is uncapped and the billing screens are hidden. */
             'billing_enabled' => Billing::enabled(),

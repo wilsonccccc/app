@@ -1,3 +1,25 @@
+## [1.23.0](https://github.com/zilfu/app/compare/v1.22.0...v1.23.0) (2026-12-12)
+
+### Features
+
+* **app:** add follow-up comments to linkedin posts ([521eabc](https://github.com/zilfu/app/commit/521eabca149ee648e21d36eef80c3f8cb392efd1))
+* **app:** let ai assistants edit, delete and retry posts ([6ccf712](https://github.com/zilfu/app/commit/6ccf7121db81b88045bd835c18c218c683516dc7))
+* **app:** let ai assistants use free slots, boards and first comments ([0da515a](https://github.com/zilfu/app/commit/0da515a3b29d09636eb252e759956bf495f7edac))
+* **landing:** add a changelog page with a feed ([744541b](https://github.com/zilfu/app/commit/744541b8cdfdadc3d0f7807528b828f63c97f312))
+* **landing:** show that zilfu is open source ([2ec4ee5](https://github.com/zilfu/app/commit/2ec4ee5dcf91fe0245adf9459f414ec3062be47a))
+
+### Bug Fixes
+
+* **cli:** stop warning that linkedin drops follow-up comments ([30131a5](https://github.com/zilfu/app/commit/30131a507ea2762505948a09d25a94267e706227))
+
+### Refactors
+
+* **app:** drop the post import rollout list ([d3c7adb](https://github.com/zilfu/app/commit/d3c7adbcf76c55c8ff204e45a16418a283aad25b))
+* **app:** move post updating and retrying out of the controller ([251f8d3](https://github.com/zilfu/app/commit/251f8d3161c53c12def56363c7dac41dc12b00cd))
+* **app:** move the queue, boards and comment logic into services ([21e33c5](https://github.com/zilfu/app/commit/21e33c5dd801cde1ede3e65993290bbb76f83d80))
+* **app:** remove the app owner role ([de0f816](https://github.com/zilfu/app/commit/de0f81689395d7804e9d190499549c6ad221d402))
+* **app:** stop requesting facebook read_insights ([e09512e](https://github.com/zilfu/app/commit/e09512e546206c3c7406cf8582d873c3845f3599))
+
 ## [1.22.0](https://github.com/zilfu/app/compare/v1.21.0...v1.22.0) (2026-12-12)
 
 ### Features

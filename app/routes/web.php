@@ -2,6 +2,7 @@
 
 use App\Enums\BioTheme;
 use App\Enums\PostStatus;
+use App\Features\AssistantChat;
 use App\Http\Controllers\Api\ApiTokenController;
 use App\Http\Controllers\Api\SubscriptionController;
 use App\Http\Controllers\Auth\CliAuthController;
@@ -10,6 +11,7 @@ use App\Http\Controllers\Auth\GoogleAuthController;
 use App\Http\Controllers\Auth\SigninController;
 use App\Http\Controllers\Auth\SignoutController;
 use App\Http\Controllers\Auth\SignupController;
+use App\Http\Controllers\Backoffice\FlagController as BackofficeFlagController;
 use App\Http\Controllers\Backoffice\OrganizationController as BackofficeOrganizationController;
 use App\Http\Controllers\Backoffice\PostController as BackofficePostController;
 use App\Http\Controllers\Backoffice\SpaceController as BackofficeSpaceController;
@@ -26,6 +28,7 @@ use App\Http\Controllers\Web\AnalyticsAvatarController;
 use App\Http\Controllers\Web\AnalyticsExportController;
 use App\Http\Controllers\Web\AnalyticsPageController;
 use App\Http\Controllers\Web\ApprovalsPageController;
+use App\Http\Controllers\Web\AssistantController;
 use App\Http\Controllers\Web\CheckoutCompleteController;
 use App\Http\Controllers\Web\DevToolsController;
 use App\Http\Controllers\Web\LinkPreviewController;
@@ -53,6 +56,7 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Laravel\Cashier\Http\Controllers\PaymentController;
 use Laravel\Cashier\Http\Controllers\WebhookController as CashierWebhookController;
+use Laravel\Pennant\Middleware\EnsureFeaturesAreActive;
 
 Route::redirect('/', '/posts')->name('home');
 
@@ -359,6 +363,13 @@ Route::middleware(['auth', 'plan'])->group(function () {
 
     Route::get('/analytics', AnalyticsPageController::class)->middleware('space')->name('analytics');
 
+    Route::middleware(EnsureFeaturesAreActive::using(AssistantChat::class))->group(function () {
+        Route::get('/assistant', [AssistantController::class, 'show'])->middleware('space')->name('assistant');
+        Route::post('/assistant/messages', [AssistantController::class, 'store'])
+            ->middleware(['space', 'throttle:assistant'])
+            ->name('assistant.messages');
+    });
+
     Route::get('/analytics/accounts/{account}/avatar', AnalyticsAvatarController::class)
         ->whereNumber('account')
         ->middleware('space')
@@ -550,6 +561,9 @@ Route::middleware(['auth', 'admin'])->prefix('backoffice')->group(function () {
     Route::delete('/users', [BackofficeUserController::class, 'destroyMany'])->name('backoffice.users.destroy-many');
     Route::delete('/users/{user}', [BackofficeUserController::class, 'destroy'])->name('backoffice.users.destroy');
     Route::get('/webhooks', [BackofficeWebhookHealthController::class, 'index'])->name('backoffice.webhooks');
+    Route::get('/flags', [BackofficeFlagController::class, 'index'])->name('backoffice.flags');
+    Route::post('/flags/{flag}', [BackofficeFlagController::class, 'update'])->name('backoffice.flags.update');
+    Route::post('/users/{user}/flags/{flag}', [BackofficeFlagController::class, 'updateForUser'])->name('backoffice.users.flags.update');
 });
 
 Route::middleware('auth')->post('/backoffice/impersonate/stop', [BackofficeUserController::class, 'stopImpersonate'])->name('backoffice.impersonate.stop');

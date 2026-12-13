@@ -78,6 +78,8 @@ declare module "@inertiajs/core" {
       /** Confirmed provider incidents relevant to accounts in the current space. */
       platform_incidents: PlatformIncident[];
       failed_posts: boolean;
+      /** Feature flags that are on for the signed-in person. */
+      features: { assistant: boolean };
       /** Posts currently waiting for a decision in the active space. */
       approval_waiting: number;
       /** Conversations still waiting on a reply — the same set as the inbox's "Needs reply" tab. */
