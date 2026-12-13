@@ -193,7 +193,7 @@ it('sends an unverified new owner to confirm, mailing the link once', function (
 it('skips confirming the email where verification is switched off', function () {
     Queue::fake();
     fakeStripeTrials();
-    config(['auth.verify_email_before_trial' => false]);
+    config(['auth.verify_email' => false]);
     $user = User::factory()->withoutPlan()->unverified()->create();
 
     $this->actingAs($user)->get('/paywall')->assertRedirect(route('posts', ['upgrade' => 'pro']));

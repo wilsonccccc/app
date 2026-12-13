@@ -3,7 +3,7 @@ title: Contributing
 description: Report a problem, improve these docs, or run Zilfu on your computer to change the code.
 section: Developers
 order: 660
-updated_at: 2026-12-12
+updated_at: 2026-12-13
 ---
 
 Zilfu is developed in the open on [GitHub](https://github.com/zilfu/app). You do not have to write code to help.
@@ -52,7 +52,7 @@ php artisan passport:keys
 composer dev
 ```
 
-Open `http://localhost:8000` and sign up. Your copy has no billing: with `STRIPE_SECRET` left empty in `app/.env`, every account can use everything with no limits.
+Open `http://localhost:8000` and sign up. Zilfu asks you to confirm your email address: the link is in `app/storage/logs/laravel.log`, or set `AUTH_VERIFY_EMAIL=false` in `app/.env` to skip this step. Your copy has no billing: with `STRIPE_SECRET` left empty in `app/.env`, every account can use everything with no limits.
 
 To work on billing, set the `STRIPE_` values in `app/.env` to your Stripe test keys. Plans and the paywall then switch on. To give one account free access in that mode, run this in a second terminal:
 

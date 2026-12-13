@@ -237,21 +237,23 @@ class FreeTrial
     }
 
     /**
-     * An owner the trial is waiting for, behind email verification: they are
-     * sent to confirm rather than into the app.
+     * Whoever is sent to confirm their email rather than into the app: an
+     * owner the trial is waiting for, or, on an install that does not bill
+     * (see Billing) and so has no trial to hold back, any unconfirmed user.
      */
-    public function mustVerifyForTrial(User $user): bool
+    public function mustVerifyEmail(User $user): bool
     {
-        return $this->eligible($user) && $this->awaitsVerification($user);
+        return (! Billing::enabled() || $this->eligible($user)) && $this->awaitsVerification($user);
     }
 
     /**
      * Whether this user still has to confirm their email before the trial is
-     * theirs to start. Off only where config says so (local development).
+     * theirs to start or, with billing off, before they may use the app. Off
+     * only where config says so (AUTH_VERIFY_EMAIL).
      */
     public function awaitsVerification(User $user): bool
     {
-        return config('auth.verify_email_before_trial') && ! $user->hasVerifiedEmail();
+        return config('auth.verify_email') && ! $user->hasVerifiedEmail();
     }
 
     /**

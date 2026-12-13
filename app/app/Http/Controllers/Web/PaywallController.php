@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Billing\StartPaywallCheckoutRequest;
 use App\Models\User;
 use App\Services\AccountQuota;
+use App\Services\Billing;
 use App\Services\FreeTrial;
 use App\Services\SubscriptionCheckout;
 use Illuminate\Http\JsonResponse;
@@ -41,7 +42,19 @@ class PaywallController extends Controller
     public function show(Request $request, AccountQuota $quota, FreeTrial $trial): RedirectResponse
     {
         $user = $request->user();
-        $upgrading = $user->subscription('default')?->onTrial() ?? false;
+        /** With billing off there is nothing to upgrade to, whatever subscription is left over. */
+        $upgrading = Billing::enabled() && ($user->subscription('default')?->onTrial() ?? false);
+
+        /**
+         * First, because with billing off an unconfirmed user already has
+         * access and would otherwise be sent on. With billing on it reorders
+         * nothing: whoever must confirm for the trial has no access yet.
+         */
+        if ($trial->mustVerifyEmail($user)) {
+            $this->sendVerificationOnce($user);
+
+            return redirect()->route('verification.notice');
+        }
 
         /**
          * intended() so that an account created from an OAuth consent screen
@@ -50,12 +63,6 @@ class PaywallController extends Controller
          */
         if ($quota->mayUseApp($user) && ! $upgrading) {
             return redirect()->intended(route('posts'));
-        }
-
-        if ($trial->mustVerifyForTrial($user)) {
-            $this->sendVerificationOnce($user);
-
-            return redirect()->route('verification.notice');
         }
 
         /**

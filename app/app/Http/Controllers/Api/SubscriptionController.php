@@ -58,7 +58,8 @@ class SubscriptionController extends Controller
      */
     public function payload(User $user, AccountQuota $quota, PostQuota $postQuota): array
     {
-        $subscription = $user->subscription();
+        /** With billing off, a subscription left from when it was on reports no trial or payment state. */
+        $subscription = Billing::enabled() ? $user->subscription() : null;
         $plan = $quota->currentPlan($user);
         $accountsUsed = $quota->accountsUsed($user);
 

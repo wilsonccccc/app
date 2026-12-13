@@ -19,5 +19,7 @@ Schedule::command('media:prune-objects')->daily();
 Schedule::command('model:prune')->daily();
 Schedule::command('queue:prune-failed', ['--hours' => 2160])->daily();
 Schedule::command('team-memberships:reconcile')->everyMinute()->withoutOverlapping();
+/** With billing off nobody can subscribe again, so accounts a lapse paused come back here. */
+Schedule::command('accounts:unpark')->hourly()->withoutOverlapping()->when(fn (): bool => ! Billing::enabled());
 /** Asks Stripe about every overdue trial, so it only runs where billing is on. */
 Schedule::command('trials:reconcile')->daily()->withoutOverlapping()->when(fn (): bool => Billing::enabled());

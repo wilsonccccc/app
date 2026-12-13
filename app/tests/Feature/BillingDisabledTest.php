@@ -1,5 +1,6 @@
 <?php
 
+use App\Mail\Account\VerifyEmailAddress;
 use App\Models\Account;
 use App\Models\Space;
 use App\Models\User;
@@ -9,6 +10,7 @@ use App\Services\FreeTrial;
 use App\Services\PostQuota;
 use App\Services\TeamMemberQuota;
 use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Support\Facades\Mail;
 use Inertia\Testing\AssertableInertia;
 
 /** An install with no Stripe secret: nobody can pay, so nobody is asked to. */
@@ -143,19 +145,82 @@ it('closes the billing routes when billing is off', function (string $method, st
     'stripe webhook' => ['POST', '/stripe/webhook'],
 ]);
 
+it('reports no trial on the subscription api for a subscription left from when billing was on', function () {
+    $user = User::factory()->withoutPlan()->onFreeTrial()->create();
+    withoutBilling();
+
+    $this->actingAs($user)
+        ->getJson('/api/subscription')
+        ->assertOk()
+        ->assertJson(['billing_enabled' => false, 'on_trial' => false, 'trial_ends_at' => null, 'past_due' => false]);
+});
+
+it('sends a leftover trialist on from the paywall address rather than to an upgrade', function () {
+    $user = User::factory()->withoutPlan()->onFreeTrial()->create();
+    Space::factory()->for($user)->create();
+    withoutBilling();
+
+    $this->actingAs($user)
+        ->withSession(['url.intended' => 'https://zilfu.test/oauth/authorize?client_id=1'])
+        ->get('/paywall')
+        ->assertRedirect('https://zilfu.test/oauth/authorize?client_id=1');
+});
+
+it('asks an unconfirmed user for their email before the app when billing is off', function () {
+    Mail::fake();
+    withoutBilling();
+    $user = User::factory()->withoutPlan()->unverified()->create();
+    Space::factory()->for($user)->create();
+
+    $this->actingAs($user)->get('/posts')->assertRedirect(route('paywall'));
+    $this->actingAs($user)->get('/paywall')->assertRedirect(route('verification.notice'));
+    $this->actingAs($user)->getJson('/api/spaces')->assertForbidden();
+
+    Mail::assertQueued(VerifyEmailAddress::class, fn ($mail) => $mail->hasTo($user->email));
+});
+
+it('lets an unconfirmed user in when billing and email verification are both off', function () {
+    withoutBilling();
+    config(['auth.verify_email' => false]);
+    $user = User::factory()->withoutPlan()->unverified()->create();
+    Space::factory()->for($user)->create();
+
+    $this->actingAs($user)->get('/posts')->assertOk();
+});
+
+it('switches plan-paused accounts back on when billing is off', function () {
+    $user = planlessUser();
+    $space = $user->spaces()->first();
+    $parked = Account::factory()->for($space)->create(['is_active' => false, 'quota_parked_at' => now()->subDay()]);
+    $switchedOff = Account::factory()->for($space)->create(['is_active' => false]);
+
+    $this->artisan('accounts:unpark')->assertSuccessful();
+
+    expect($parked->fresh()->is_active)->toBeFalse();
+
+    withoutBilling();
+    $this->artisan('accounts:unpark')->assertSuccessful();
+
+    expect($parked->fresh()->is_active)->toBeTrue()
+        ->and($parked->fresh()->quota_parked_at)->toBeNull()
+        ->and($switchedOff->fresh()->is_active)->toBeFalse();
+});
+
 it('sends the paywall address into the app when billing is off', function () {
     withoutBilling();
 
     $this->actingAs(planlessUser())->get('/paywall')->assertRedirect(route('posts'));
 });
 
-it('reconciles trials on schedule only when billing is on', function () {
-    $event = collect(app(Schedule::class)->events())
-        ->first(fn ($event) => str_contains($event->command, 'trials:reconcile'));
+it('schedules the stripe trial check only with billing on and the unpark only with it off', function () {
+    $scheduled = fn (string $command) => collect(app(Schedule::class)->events())
+        ->first(fn ($event) => str_contains($event->command, $command));
 
-    expect($event->filtersPass(app()))->toBeTrue();
+    expect($scheduled('trials:reconcile')->filtersPass(app()))->toBeTrue()
+        ->and($scheduled('accounts:unpark')->filtersPass(app()))->toBeFalse();
 
     withoutBilling();
 
-    expect($event->filtersPass(app()))->toBeFalse();
+    expect($scheduled('trials:reconcile')->filtersPass(app()))->toBeFalse()
+        ->and($scheduled('accounts:unpark')->filtersPass(app()))->toBeTrue();
 });
