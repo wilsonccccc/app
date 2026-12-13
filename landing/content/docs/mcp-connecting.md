@@ -3,7 +3,7 @@ title: Connect an assistant
 description: Connect Claude, Claude Code, Cursor, Codex, VS Code, Gemini CLI, or any MCP client to Zilfu.
 section: AI agents
 order: 510
-updated_at: 2026-12-04
+updated_at: 2026-12-13
 ---
 
 Every assistant connects to the same address:
@@ -186,6 +186,7 @@ It should reply with the workspaces in your account. Then try one of the [exampl
 | --------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | `401 Unauthorized`                | The key is missing, mistyped, or was rotated. Copy the current one from [Settings → AI agents](/settings/ai-agents). |
 | `402`, or "Choose a plan"         | The account has no active plan or trial. See [Plans and billing](/docs/billing).                                     |
+| `403`, or "Confirm your email"    | Sign in to Zilfu in a browser and follow the link we email you.                                                      |
 | `404`, or the connector won't add | Check that the address starts with `app.zilfu.app` and has no slash at the end.                                      |
 | Tools don't appear                | Restart the client after editing its settings.                                                                       |
 | The assistant doesn't use Zilfu   | Allow tool use in that conversation. Some clients ask every time.                                                    |

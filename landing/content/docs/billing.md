@@ -70,4 +70,4 @@ When you choose a plan again, your accounts switch back on and your team gets ac
 
 A copy of Zilfu with no Stripe key has no billing. There are no plans, no trial and no limits, and **Plan & billing** is not in the menu. Everyone who signs up can use everything, once they confirm their email address.
 
-If your copy had billing before, cancel every subscription in Stripe before you remove the key. Without the key, people cannot cancel from Zilfu, and Stripe keeps charging them. Accounts that were paused when a plan ended switch back on within an hour.
+If your copy had billing before, cancel every subscription in Stripe before you remove the key. Without the key, people cannot cancel from Zilfu, and Stripe keeps charging them. Accounts that were paused when a plan ended stay paused. To switch them back on, run `php artisan accounts:unpark` in the `app` folder.

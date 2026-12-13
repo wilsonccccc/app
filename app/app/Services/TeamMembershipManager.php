@@ -86,6 +86,18 @@ class TeamMembershipManager
 
     private function activateMemberships(User $owner): int
     {
+        /**
+         * With billing off everyone has access, but nobody paid for it: only
+         * the suspensions are lifted. The grandfathering stamps stay, so an
+         * install whose Stripe key goes missing for a while still knows who
+         * was grandfathered once the key is back.
+         */
+        if (! Billing::enabled()) {
+            return $this->membershipsFor($owner)
+                ->whereNotNull('quota_suspended_at')
+                ->update(['quota_suspended_at' => null, 'updated_at' => now()]);
+        }
+
         return $this->membershipsFor($owner)
             ->where(function (Builder $memberships): void {
                 $memberships

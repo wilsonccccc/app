@@ -2,6 +2,7 @@
 
 use App\Mail\Account\VerifyEmailAddress;
 use App\Models\Account;
+use App\Models\OrganizationMember;
 use App\Models\Space;
 use App\Models\User;
 use App\Services\AccountQuota;
@@ -10,6 +11,7 @@ use App\Services\FreeTrial;
 use App\Services\PostQuota;
 use App\Services\TeamMemberQuota;
 use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Inertia\Testing\AssertableInertia;
 
@@ -207,7 +209,7 @@ it('lets an unconfirmed user in when billing and email verification are both off
     $this->actingAs($user)->get('/posts')->assertOk();
 });
 
-it('switches plan-paused accounts back on when billing is off', function () {
+it('switches plan-paused accounts back on when the operator asks, with billing off', function () {
     $user = planlessUser();
     $space = $user->spaces()->first();
     $parked = Account::factory()->for($space)->create(['is_active' => false, 'quota_parked_at' => now()->subDay()]);
@@ -225,21 +227,50 @@ it('switches plan-paused accounts back on when billing is off', function () {
         ->and($switchedOff->fresh()->is_active)->toBeFalse();
 });
 
-it('sends the paywall address into the app when billing is off', function () {
+it('lifts team suspensions with billing off and keeps the grandfathering', function () {
+    $owner = planlessUser();
+    $organization = $owner->currentOrganization();
+    $grandfathered = OrganizationMember::factory()->for($organization)->create(['free_plan_grandfathered_at' => now()]);
+    $suspended = OrganizationMember::factory()->for($organization)->create(['quota_suspended_at' => now()]);
     withoutBilling();
 
-    $this->actingAs(planlessUser())->get('/paywall')->assertRedirect(route('posts'));
+    $this->artisan('team-memberships:reconcile')->assertSuccessful();
+
+    expect($grandfathered->fresh()->free_plan_grandfathered_at)->not->toBeNull()
+        ->and($suspended->fresh()->quota_suspended_at)->toBeNull();
 });
 
-it('schedules the stripe trial check only with billing on and the unpark only with it off', function () {
+it('warns when billing is off while subscriptions are still live', function () {
+    User::factory()->withoutPlan()->onFreeTrial()->create();
+    User::factory()->withoutPlan()->trialEnded()->create();
+
+    Log::spy();
+    $this->artisan('billing:check')->assertSuccessful();
+    Log::shouldNotHaveReceived('warning');
+
+    withoutBilling();
+    $this->artisan('billing:check')->assertSuccessful();
+    Log::shouldHaveReceived('warning')->once()->withArgs(fn (string $message) => str_contains($message, '1 subscription(s)'));
+});
+
+it('stays quiet when billing is off and nobody is subscribed', function () {
+    User::factory()->withoutPlan()->trialEnded()->create();
+    withoutBilling();
+
+    Log::spy();
+    $this->artisan('billing:check')->assertSuccessful();
+    Log::shouldNotHaveReceived('warning');
+});
+
+it('schedules the stripe trial check only with billing on, and never the unpark', function () {
     $scheduled = fn (string $command) => collect(app(Schedule::class)->events())
         ->first(fn ($event) => str_contains($event->command, $command));
 
     expect($scheduled('trials:reconcile')->filtersPass(app()))->toBeTrue()
-        ->and($scheduled('accounts:unpark')->filtersPass(app()))->toBeFalse();
+        ->and($scheduled('accounts:unpark'))->toBeNull()
+        ->and($scheduled('billing:check'))->not->toBeNull();
 
     withoutBilling();
 
-    expect($scheduled('trials:reconcile')->filtersPass(app()))->toBeFalse()
-        ->and($scheduled('accounts:unpark')->filtersPass(app()))->toBeTrue();
+    expect($scheduled('trials:reconcile')->filtersPass(app()))->toBeFalse();
 });

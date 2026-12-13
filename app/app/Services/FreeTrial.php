@@ -255,7 +255,8 @@ class FreeTrial
      */
     public function mustVerifyEmail(User $user): bool
     {
-        return $this->neverHadAccess($user) && $this->awaitsVerification($user);
+        /** The cheap check first: neverHadAccess() queries, and this runs on every request with billing off. */
+        return $this->awaitsVerification($user) && $this->neverHadAccess($user);
     }
 
     /**

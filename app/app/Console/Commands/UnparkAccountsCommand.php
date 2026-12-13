@@ -12,9 +12,12 @@ use Illuminate\Console\Command;
  *
  * A lapsed owner normally gets them back by subscribing again, which arrives
  * through Stripe. On an install whose billing was switched off (see Billing)
- * that road is closed while every limit is lifted, so the schedule runs this
- * instead. Where billing is on it changes nothing a subscription would not:
- * AccountParker::unpark() only restores what the owner's plan covers.
+ * that road is closed while every limit is lifted, so the operator runs this
+ * once instead. It is not scheduled on purpose: nothing pauses the accounts
+ * again when billing comes back, so a Stripe key that goes missing for an
+ * hour must not hand them out. Where billing is on it changes nothing a
+ * subscription would not: AccountParker::unpark() only restores what the
+ * owner's plan covers.
  */
 class UnparkAccountsCommand extends Command
 {
