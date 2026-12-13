@@ -59,7 +59,6 @@ class User extends Authenticatable
         // response; what the front end needs is derived into a prop of its own
         // in HandleInertiaRequests instead.
         'metadata',
-        'inactivity_warned_at',
     ];
 
     protected static function booted(): void
@@ -325,7 +324,7 @@ class User extends Authenticatable
     }
 
     /**
-     * Solo users eligible for pruning: for INACTIVE_DAYS they have not used
+     * Solo users the backoffice lists as inactive: for INACTIVE_DAYS they have not used
      * the app (no authenticated request) or authored a post (imports don't
      * count), and nothing sits in their queue. Never matches admins, gifted
      * accounts, organization owners or members (deleting a member cascades
@@ -443,7 +442,6 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'onboarded_at' => 'datetime',
             'last_activity_at' => 'datetime',
-            'inactivity_warned_at' => 'datetime',
             'password' => 'hashed',
             'is_admin' => 'boolean',
             'is_gifted' => 'boolean',

@@ -27,7 +27,7 @@ class DeleteUser
     /**
      * handle() for a selection, in one statement per table rather than a
      * delete pair per user. All or nothing, so keep it to an admin's explicit
-     * selection; the nightly prune deletes one user at a time.
+     * selection.
      *
      * A query delete fires no model events, so the Resend contact removal the
      * User::deleted hook would queue is queued here, after the commit.
