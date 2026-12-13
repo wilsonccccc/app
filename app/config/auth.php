@@ -135,11 +135,10 @@ return [
     | with billing off there is no trial, so the address is confirmed before
     | the app can be used at all. Turn it off on a development machine, where
     | mail only reaches the log, or on an install with no mail set up. Never
-    | off where billing is on in production. AUTH_VERIFY_EMAIL_BEFORE_TRIAL is
-    | the setting's former name and is still read.
+    | off where billing is on in production.
     |
     */
 
-    'verify_email' => (bool) env('AUTH_VERIFY_EMAIL', env('AUTH_VERIFY_EMAIL_BEFORE_TRIAL', true)),
+    'verify_email' => (bool) env('AUTH_VERIFY_EMAIL', true),
 
 ];
