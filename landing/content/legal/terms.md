@@ -1,7 +1,7 @@
 ---
 title: Terms of Service
 description: Terms of Service for Zilfu. Please read these terms carefully before using our platform.
-updated_at: 2026-11-24
+updated_at: 2026-12-13
 ---
 
 Welcome to Zilfu ("the Platform"). These Terms and Conditions ("Terms") constitute a legally binding agreement between you and Zilfu governing your access to and use of our social media management platform, including any associated services, features, and content.
@@ -53,7 +53,7 @@ Zilfu offers various subscription options. By selecting a plan, you agree to:
 
 We reserve the right to suspend or terminate accounts that violate these terms, without prior notice. You may cancel your subscription at any time, understanding that access to Zilfu will cease immediately upon termination.
 
-Accounts without an active paid or complimentary plan are deleted after 90 days of inactivity, meaning no sign-in or use of the Service, no new posts, and nothing scheduled in that time. We email the account address 14 days before deleting an inactive account, and signing in before then keeps it. Accounts that own or belong to a team with other members are not deleted this way.
+We do not close accounts automatically for inactivity. Your account stays open until you ask us to close it or we terminate it under these Terms.
 
 ## 7. Intellectual Property Rights
 

@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
 description: Privacy Policy for Zilfu. Learn how we collect, use, and protect your personal information.
-updated_at: 2026-11-24
+updated_at: 2026-12-13
 ---
 
 Welcome to Zilfu ("we," "our," or "us"). This Privacy Policy explains how we collect, use, and protect information when you use our social media management platform at [https://zilfu.app](https://zilfu.app). By accessing or using our Service, you agree to the terms outlined in this policy.
@@ -92,9 +92,7 @@ We keep information only for as long as it is needed to provide the Service:
 - **Posts and media:** retained while your account is open, so you keep your history and scheduled queue, and deleted when you delete them or when your account is closed
 - **Performance figures:** retained while the related account remains connected
 - **Account and billing records:** retained while your account is open, and afterwards only where we are legally required to keep them, such as for tax and accounting purposes
-- **Inactive accounts:** closed automatically, as described below
-
-Accounts without an active paid or complimentary plan are deleted after 90 days of inactivity, meaning no sign-in or use of the Service, no new posts, and nothing scheduled in that time. We email the account address 14 days before deleting an inactive account, and signing in before then keeps it. Accounts that own or belong to a team with other members are not deleted this way. Closing an inactive account deletes its data as described above.
+- **Inactive accounts:** not closed automatically. Your account and its data are kept until you ask us to close it
 
 You can disconnect any connected social account, and delete your posts, media, and workspaces, directly in the product at any time. To close your Zilfu account entirely, write to [info@zilfu.app](mailto:info@zilfu.app) and we will delete your personal information and platform data, except where we must retain records to comply with a legal obligation. Encrypted backups are rotated on a rolling schedule, and deleted data falls out of them as that rotation completes.
 
