@@ -10,11 +10,12 @@ use Illuminate\Support\Facades\RateLimiter;
 use Inertia\Response;
 
 /**
- * Confirming an email address, which is what unlocks the free trial.
+ * Confirming an email address, which is what unlocks the free trial or, on
+ * an install with billing off, the app.
  *
- * Verification gates the trial and nothing else: the app is not behind the
- * `verified` middleware, so customers from before this existed keep working
- * unverified. Every way out of here goes back through the paywall, which is
+ * Verification gates only a new owner (FreeTrial::mustVerifyEmail()): the app
+ * is not behind the `verified` middleware, so customers from before this
+ * existed keep working unverified. Every way out of here goes back through the paywall, which is
  * the one place that decides what a verified account gets next.
  */
 class EmailVerificationController extends Controller

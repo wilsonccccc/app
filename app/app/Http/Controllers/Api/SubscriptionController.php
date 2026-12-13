@@ -66,7 +66,7 @@ class SubscriptionController extends Controller
         return [
             /** False when this install has no Stripe key: plans cannot be bought and every limit is lifted. */
             'billing_enabled' => Billing::enabled(),
-            'subscribed' => $user->onPaidPlan(),
+            'subscribed' => Billing::enabled() && $user->onPaidPlan(),
             'is_gifted' => $user->hasGiftedPlan(),
             'plan' => $plan->value,
             'plans' => Plan::catalog(),
@@ -79,7 +79,7 @@ class SubscriptionController extends Controller
             'on_trial' => $subscription?->onTrial() ?? false,
             'trial_ends_at' => $subscription?->trial_ends_at,
             /** A trial with a card on file converts by itself when it ends. */
-            'has_payment_method' => $user->hasDefaultPaymentMethod(),
+            'has_payment_method' => Billing::enabled() && $user->hasDefaultPaymentMethod(),
             /**
              * @deprecated Kept for API and SDK clients typed against them.
              * Checkout no longer carries a trial, so nobody is eligible there;

@@ -53,7 +53,16 @@ class FreeTrial
      */
     public function eligible(User $user): bool
     {
-        return ! $user->hasUnlimitedPlan()
+        return Billing::enabled() && $this->neverHadAccess($user);
+    }
+
+    /**
+     * An owner no plan, gift, trial or team has ever let in: the conditions
+     * above, whether or not this install bills.
+     */
+    private function neverHadAccess(User $user): bool
+    {
+        return ! $user->hasGiftedPlan()
             && ! $user->hasLegacyFreePlan()
             && ! $user->hasUsedTrial()
             && ! $user->subscriptions()->exists()
@@ -238,12 +247,15 @@ class FreeTrial
 
     /**
      * Whoever is sent to confirm their email rather than into the app: an
-     * owner the trial is waiting for, or, on an install that does not bill
-     * (see Billing) and so has no trial to hold back, any unconfirmed user.
+     * owner the trial is waiting for. An install that does not bill (see
+     * Billing) has no trial to hold back, so there it is the app itself that
+     * waits, for the same people. Whoever already had access some other way
+     * (a gift, the legacy Free plan, a past subscription, a team) is never
+     * asked, so nobody who was using the app is locked out of it.
      */
     public function mustVerifyEmail(User $user): bool
     {
-        return (! Billing::enabled() || $this->eligible($user)) && $this->awaitsVerification($user);
+        return $this->neverHadAccess($user) && $this->awaitsVerification($user);
     }
 
     /**

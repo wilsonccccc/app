@@ -152,7 +152,14 @@ it('reports no trial on the subscription api for a subscription left from when b
     $this->actingAs($user)
         ->getJson('/api/subscription')
         ->assertOk()
-        ->assertJson(['billing_enabled' => false, 'on_trial' => false, 'trial_ends_at' => null, 'past_due' => false]);
+        ->assertJson([
+            'billing_enabled' => false,
+            'subscribed' => false,
+            'plan' => 'none',
+            'on_trial' => false,
+            'trial_ends_at' => null,
+            'past_due' => false,
+        ]);
 });
 
 it('sends a leftover trialist on from the paywall address rather than to an upgrade', function () {
@@ -178,6 +185,18 @@ it('asks an unconfirmed user for their email before the app when billing is off'
 
     Mail::assertQueued(VerifyEmailAddress::class, fn ($mail) => $mail->hasTo($user->email));
 });
+
+it('never asks an unconfirmed user who already had access for their email', function (callable $arrange) {
+    withoutBilling();
+    $user = $arrange();
+    Space::factory()->for($user)->create();
+
+    $this->actingAs($user)->get('/posts')->assertOk();
+})->with([
+    'gifted' => [fn () => User::factory()->withoutPlan()->gifted()->unverified()->create()],
+    'legacy free plan' => [fn () => User::factory()->unverified()->create()],
+    'past customer' => [fn () => User::factory()->withoutPlan()->trialEnded()->unverified()->create()],
+]);
 
 it('lets an unconfirmed user in when billing and email verification are both off', function () {
     withoutBilling();

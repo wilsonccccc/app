@@ -389,7 +389,7 @@ class HandleInertiaRequests extends Middleware
                 $accountsUsed = $quota->accountsUsed($owner);
 
                 return [
-                    'subscribed' => $owner->onPaidPlan(),
+                    'subscribed' => Billing::enabled() && $owner->onPaidPlan(),
                     'is_gifted' => $owner->hasGiftedPlan(),
                     'plan' => $plan->value,
                     'plan_label' => $plan->label(),
@@ -421,7 +421,7 @@ class HandleInertiaRequests extends Middleware
                     'trial_ends_at' => $subscription?->onTrial() && ! $subscription->onGracePeriod()
                         ? $subscription->trial_ends_at?->toIso8601String()
                         : null,
-                    'has_payment_method' => $owner->hasDefaultPaymentMethod(),
+                    'has_payment_method' => Billing::enabled() && $owner->hasDefaultPaymentMethod(),
                     'past_due' => $subscription?->pastDue() ?? false,
                 ];
             },
